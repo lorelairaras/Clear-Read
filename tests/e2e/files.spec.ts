@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow } from 'docx';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { degrees, PDFDocument, StandardFonts } from 'pdf-lib';
 import { addFiles, counts, row } from './helpers';
 
 async function makePdf() {
@@ -114,4 +114,27 @@ test('a scan with one line of real text is still read, and drawn shapes are not 
   await expect(page.locator('.blocks')).toContainText('Distribute the materials.');
   await page.getByRole('link', { name: 'Next' }).click();
   await expect(page.getByText('Text on this page could not be read.')).toBeVisible();
+});
+
+test('real PDFs with columns, form entries and a turned page keep facts together', async ({ page }) => {
+  const pdf = await PDFDocument.create();
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const columns = pdf.addPage([595, 842]);
+  for (const [left, right, y] of [['You must pay', 'Children under 5', 700], ['the full fee.', 'do not pay.', 686]] as const) { columns.drawText(left, { x: 50, y, size: 11, font }); columns.drawText(right, { x: 320, y, size: 11, font }); }
+  const field = pdf.getForm().createTextField('Amount owed');
+  field.setText('PHP 9,000');
+  field.addToPage(columns, { x: 50, y: 600, width: 200, height: 20 });
+  const turned = pdf.addPage([842, 595]);
+  turned.setRotation(degrees(90));
+  // Drawn so that it reads normally once the page is turned.
+  for (const [text, line, along] of [['Adult', 0, 0], ['PHP 500', 0, 250], ['Child', 1, 0], ['Free', 1, 250]] as const) turned.drawText(text, { x: 100 + line * 30, y: 60 + along, size: 12, font, rotate: degrees(90) });
+  await page.goto('./');
+  await addFiles(page, [{ name: 'columns.pdf', buffer: Buffer.from(await pdf.save()) }]);
+  await expect(row(page, 'columns')).toContainText('Ready');
+  await page.getByRole('link', { name: 'columns' }).click();
+  const cells = page.locator('.blocks th, .blocks td');
+  await expect(cells).toHaveText(['You must pay', 'Children under 5', 'the full fee.', 'do not pay.']);
+  await expect(page.locator('.source-text').filter({ hasText: 'PHP 9,000' })).toContainText('Amount owed: PHP 9,000');
+  await page.getByRole('link', { name: 'Next' }).click();
+  await expect(cells).toHaveText(['Adult', 'PHP 500', 'Child', 'Free']);
 });

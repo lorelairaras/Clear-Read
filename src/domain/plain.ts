@@ -27,7 +27,7 @@ export interface PlainOptions {
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
 const compile = (rules: readonly WordingRule[]) => ({
-  pattern: new RegExp(`(?<![\\p{L}\\p{N}-])(?:${rules.map((rule) => escape(rule.from)).join('|')})(?![\\p{L}\\p{N}-])`, 'giu'),
+  pattern: new RegExp(`(?<![\\p{L}\\p{N}_-])(?:${rules.map((rule) => escape(rule.from)).join('|')})(?![\\p{L}\\p{N}_-])`, 'giu'),
   lookup: new Map(rules.map((rule) => [rule.from, rule])),
 });
 const RULES = { en: compile(ENGLISH_RULES), fil: compile(FILIPINO_RULES) };
@@ -56,7 +56,9 @@ function reword(text: string, language: 'en' | 'fil'): { text: string; changes: 
     return `\u0001${starts && /^\p{Lu}/u.test(match) ? capitalize(rule.to) : rule.to}`;
   });
   // Keep "a" and "an" right in front of a swapped word.
-  result = result.replace(/\b(a|an)(\s+)\u0001(\p{L}+)/giu, (_all, article: string, space: string, letter: string) => {
+  result = result.replace(/\b(a|an)(\s+)\u0001(\p{L}+)/giu, (all: string, article: string, space: string, letter: string, offset: number) => {
+    // "Form A" and "Vitamin A" are names. Only a sentence can start with a capital article.
+    if (article !== article.toLowerCase() && !/^[\s\d.)(]*$/.test(result.slice(0, offset))) return all;
     const fixed = /^(?:[aeio]|u(?!s|ni))/i.test(letter) ? 'an' : 'a';
     return `${/^A/.test(article) ? capitalize(fixed) : fixed}${space}${letter}`;
   });

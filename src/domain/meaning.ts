@@ -127,8 +127,8 @@ export function names(text: string): Set<string> {
   return found;
 }
 
-const ADDRESS = /[^\s<>()"“”]*(?:@|:\/\/|\bwww\.)[^\s<>()"“”]*|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|gov|edu|ph|info|io|example)\b[^\s<>()"“”]*/gi;
-/** Where email and web addresses are. One changed letter could send private papers to a stranger. */
+const ADDRESS = /[^\s<>()"“”]*(?:@|:\/\/|\bwww\.)[^\s<>()"“”]*|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|gov|edu|ph|info|io|example)\b[^\s<>()"“”]*|\b[\w-]+\.(?:pdf|docx?|xlsx?|jpe?g|png|txt|zip)\b/gi;
+/** Where email addresses, web addresses and file names are. One changed letter could send private papers to a stranger. */
 export const addressRanges = (text: string) => [...text.matchAll(ADDRESS)].map((match) => [match.index, match.index + match[0].length] as const);
 const addresses = (text: string) => (text.match(ADDRESS) ?? []).map((value) => value.replace(/[.,;:!?]+$/, '').toLowerCase()).sort().join(' ');
 

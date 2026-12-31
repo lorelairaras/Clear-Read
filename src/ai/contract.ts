@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { detectLanguage } from '../domain/language';
 import { compareMeaning } from '../domain/meaning';
 import type { CheckedClaim, MeaningProblem, Segment } from '../domain/types';
 
@@ -94,7 +95,10 @@ export function checkReply(raw: string, segments: readonly Segment[], sourceLang
       continue;
     }
     const text = sources.map((source) => source!.text).join(' ');
-    const translated = sourceLanguage !== target;
+    // Skip the one-language checks only when the source is clearly in the other language.
+    const own = detectLanguage(text);
+    const from = own === 'en' || own === 'fil' ? own : sourceLanguage;
+    const translated = (from === 'en' || from === 'fil') && from !== target;
     const problems = [...new Set([...compareMeaning(text, claim, { translated }), ...strays(text, claim, !translated)])];
     if (problems.some((problem) => SERIOUS.has(problem))) ids.forEach((id) => failed.set(id, problems));
     else claims.push({ claim, sourceSegmentIds: ids, status: problems.length ? 'uncertain' : 'passed', problems });

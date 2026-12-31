@@ -10,6 +10,8 @@ const theme = (page: Page, name: string) => page.evaluate((value) => { document.
 
 for (const name of ['light', 'dark', 'contrast']) {
   test(`automated accessibility checks, ${name} colors`, async ({ page }) => {
+    // About twelve full-page scans and one text recognition. Slow machines need more than the usual limit.
+    test.slow();
     await page.goto('./');
     await theme(page, name);
     await scan(page, 'empty library');

@@ -1,5 +1,6 @@
 import type { Worker } from 'tesseract.js';
 import type { PageRecord } from '../domain/types';
+import { itemNumber, startsItem } from './lines';
 
 const vendor = new URL(`${import.meta.env.BASE_URL}vendor/ocr/`, window.location.href).href;
 /** Below this score a word is marked for the reader to check. The score is Tesseract's own, not a probability. */
@@ -20,16 +21,18 @@ export function ocrPage(number: number, lines: readonly OcrLine[], confidence: n
   const uncertain = new Set<string>();
   const out: string[] = [];
   let previous: OcrLine | null = null;
+  let last: number | null = null;
   const heights = lines.map((line) => line.y1 - line.y0).sort((a, b) => a - b);
   const height = heights[Math.floor(heights.length / 2)] ?? 0;
   for (const line of lines) {
     const text = line.words.map((word) => word.text).join(' ').trim();
     if (!text) continue;
     for (const word of line.words) if (word.confidence < WORD_LIMIT && /[\p{L}\p{N}]/u.test(word.text)) uncertain.add(word.text);
-    const item = /^(?:[•*-]\s+|\d{1,2}[.)]\s)/.test(text);
     const gap = previous ? line.y0 - previous.y1 : 0;
     // A line that starts in lower case after an unfinished sentence belongs to it, even with wide spacing.
     // Cutting there could separate a rule from its exception.
+    const item = startsItem(text, previous?.text ?? null, last, gap > height * 0.9);
+    if (item) last = itemNumber(text);
     const unfinished = previous && /[\p{L}\p{N},]$/u.test(previous.text.trim()) && /^\p{Ll}/u.test(text);
     if (previous && !item && gap < height * (unfinished ? 3 : 0.9) && out.length) out[out.length - 1] += ` ${text}`;
     else out.push(...(item ? [text] : ['', text]));

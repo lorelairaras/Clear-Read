@@ -113,7 +113,7 @@ test('backup and restore bring everything back, and a bad backup changes nothing
   await expect(page.getByText('This is not a ClearRead backup file.')).toBeVisible();
   expect((await counts(page)).documents).toBe(0);
   await addFiles(page, [{ name: 'backup.json', buffer: backup }]);
-  await expect(page.getByText('1 documents added, 0 already here.')).toBeVisible();
+  await expect(page.getByText('1 documents added, 0 already here.', { exact: false })).toBeVisible();
   const after = await counts(page);
   expect({ documents: after.documents, files: after.files, versions: after.versions, marks: after.marks }).toEqual({ documents: before.documents, files: before.files, versions: before.versions, marks: before.marks });
 });

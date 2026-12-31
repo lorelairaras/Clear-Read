@@ -12,4 +12,4 @@ Only the newest version on the website is supported.
 
 ## What is protected, and what is not
 
-See [docs/privacy-and-threat-model_v1.0.0.md](docs/privacy-and-threat-model_v1.0.0.md).
+See [docs/privacy-and-threat-model_v1.1.0.md](docs/privacy-and-threat-model_v1.0.0.md).

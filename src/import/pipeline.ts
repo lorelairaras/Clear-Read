@@ -83,14 +83,14 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
       const page = await pdf.getPage(number);
       let record: PageRecord;
       try {
-        const text = await pageText(page);
+        const { text, doubtful } = await pageText(page);
         // A scan can carry a line or two of real text, such as a stamp or a page number.
         const letters = countLetters(text);
         const { anything, picture, hiddenText } = await drawn(page);
         const scan = letters < 20 ? anything : letters < 200 && picture > 0.3 && !hiddenText;
         if (!scan && picture > 0.1 && !hiddenText) unreadPictures = true;
         if (scan) scans.push(number);
-        record = { number, text, status: text ? 'read' : 'blank', method: 'text-layer', uncertainWords: [] };
+        record = { number, text, status: doubtful ? 'uncertain' : text ? 'read' : 'blank', method: 'text-layer', uncertainWords: [] };
       } catch {
         // One bad page must not hide the rest. It is listed as unread.
         record = { number, text: '', status: 'unread', method: 'text-layer', uncertainWords: [] };
