@@ -21,6 +21,7 @@ Status: `1.0.0-rc.1`, a release candidate. It is a reading aid. It does not give
 
 - Simpler wording comes from a short list of fixed rules, not from an AI model. Most sentences stay as written, because a wrong change is worse than a hard sentence.
 - Software checks the result. No person has. Check the original before you act.
+- Tables in PDFs and scans can be read wrongly. Compare amounts with the page picture.
 - No native Filipino speaker has reviewed the Filipino wording yet.
 - Question search matches words. In testing it put the right passage first for 9 of 30 new questions, and in the first three for 16 of 30.
 - No study with readers has been done, so there is no proof yet that it improves understanding.

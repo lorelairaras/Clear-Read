@@ -52,6 +52,15 @@ describe('text layout of a PDF page', () => {
   it('does not take a narrow row of amounts for stretched text', () => {
     expect(grid([[50, 'Zone'], [85, 'Bus'], [115, 'Van'], [145, 'Taxi']], [[50, 'East'], [85, '500'], [115, '600'], [145, '700']], [[50, 'West'], [85, '510'], [145, '710']])).toBe('| Zone | Bus | Van | Taxi |\n| East | 500 | 600 | 700 |\n| West | 510 | – | 710 |');
   });
+  it('never merges the rows of a short bill, even when the total is set apart', () => {
+    expect(layoutText([at('Water', 50, 700), at('300.00', 200, 700), at('Tax', 50, 686), at('20.00', 200, 686), at('Total', 50, 668), at('320.00', 200, 668)])).toBe('| Water | 300.00 |\n| Tax | 20.00 |\n| Total | 320.00 |');
+    expect(layoutText([at('Water', 50, 700), at('300.00', 200, 700), at('Tax', 50, 686), at('Total', 50, 658), at('300.00', 200, 658)])).toBe('| Water | 300.00 |\n| Tax | – |\n| Total | 300.00 |');
+    expect(layoutText([at('Trip', 50, 730), at('Adult', 200, 730), at('Child', 300, 730), at('Bus', 50, 710), at('50.00', 200, 710), at('Ferry', 50, 696), at('90.00', 300, 696)])).toContain('| Bus | 50.00 | – |\n| Ferry | – | 90.00 |');
+  });
+  it('does not move a paragraph into rows above and below it', () => {
+    const text = layoutText([at('City Office', 50, 780), at('We looked at the papers that you sent to us last week.', 50, 700), at('We have no record of a visit.', 50, 686), at('Page 1', 50, 60), at('June 5', 400, 780), at('Form 7', 400, 60)]);
+    expect(text).toContain('We looked at the papers that you sent to us last week. We have no record of a visit.');
+  });
   it('separates side-by-side text on one line, and columns set at different heights', () => {
     expect(layoutText([at('Adults must pay the fee', 50, 700), at('Children do not pay the fee', 300, 700)])).toBe('| Adults must pay the fee | Children do not pay the fee |');
     expect(layoutText([at('Adults must', 50, 700), at('Children do', 300, 693), at('pay the fee.', 50, 686), at('not pay it.', 300, 679)])).toBe('Adults must pay the fee.\n\nChildren do not pay it.');

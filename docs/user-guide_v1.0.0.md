@@ -49,7 +49,7 @@ They are stored in this browser only. Clearing browser data deletes them. Go to 
 |---|---|
 | "Locked with a password" | Open the file in its own program and save a copy without a password |
 | Photo text is wrong | Take a flat, bright, sharp photo, or correct the text |
-| Lines are in the wrong order | The page may have columns. Read the page picture |
+| Amounts or lines are in the wrong place | The page may have a table or columns. Choose **See the page picture** and compare |
 | Storage is full | Delete documents, or free space on the device |
 | No voice when you press Listen | Your device has no voice for that language |
 

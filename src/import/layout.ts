@@ -59,22 +59,30 @@ function restoreRows(lines: Line[], body: number): Line[] {
     return words <= 2 && (shared.length > 1 || inside.every((cell) => isAmountOnly(cell.text)));
   });
   const tables = shared.filter((row) => row.some((line) => line.cells.some((cell) => narrow.some((column) => overlap(column, cell) > 0))));
-  const merged = new Map(tables.map((row) => [row[0]!, { ...row[0]!, cells: row.flatMap((line) => line.cells).sort((a, b) => a.x - b.x) }]));
+  const merged = tables.map((row) => ({ from: row, line: { ...row[0]!, cells: row.flatMap((line) => line.cells).sort((a, b) => a.x - b.x) } })).sort((a, b) => a.line.y - b.line.y);
   const taken = new Set(tables.flat());
-  const out: Line[] = [];
-  // Restored rows, and the lines that lie between them, go where the first one was.
-  const first = lines.findIndex((line) => taken.has(line));
-  if (first < 0) return lines;
-  const top = Math.min(...tables.map((row) => row[0]!.y));
-  const bottom = Math.max(...tables.map((row) => row[0]!.y));
-  const columns = findColumns([...merged.values()].flatMap((line) => line.cells));
-  const between = lines.filter((line) => !taken.has(line) && line.y > top && line.y < bottom + body * 1.6 && line.cells.every((cell) => columns.filter((column) => overlap(column, cell) > 0).length === 1));
-  const moved = new Set([...taken, ...between]);
-  lines.forEach((line, index) => {
-    if (index === first) out.push(...[...merged.values(), ...between].sort((a, b) => a.y - b.y));
-    if (!moved.has(line)) out.push(line);
-  });
-  return out;
+  const reachesAcross = (line: Line, columns: { x: number; right: number }[]) => line.cells.some((cell) => columns.filter((column) => overlap(column, cell) > 0).length !== 1);
+  // Rows form one table only when they are near each other and no full-width line stands between them.
+  const runs: (typeof merged)[] = [];
+  for (const row of merged) {
+    const run = runs.at(-1);
+    const last = run?.at(-1);
+    const columns = last ? findColumns([...last.line.cells, ...row.line.cells]) : [];
+    if (last && row.line.y - last.line.y < body * 5 && !lines.some((line) => !taken.has(line) && line.y > last.line.y && line.y < row.line.y && reachesAcross(line, columns))) run!.push(row);
+    else runs.push([row]);
+  }
+  const placed = new Map<Line, Line[]>();
+  const moved = new Set<Line>(taken);
+  for (const run of runs) {
+    const columns = findColumns(run.flatMap((row) => row.line.cells));
+    // A row with only one cell has no partner on its height, but it still belongs between its neighbors.
+    const between = lines.filter((line) => !moved.has(line) && line.y > run[0]!.line.y && !reachesAcross(line, columns)
+      && (line.y < run.at(-1)!.line.y || (line.y < run.at(-1)!.line.y + body * 1.6 && line.cells.every((cell) => isAmountOnly(cell.text)))));
+    between.forEach((line) => moved.add(line));
+    const members = [...run.flatMap((row) => row.from), ...between];
+    placed.set(lines.find((line) => members.includes(line))!, [...run.map((row) => row.line), ...between].sort((a, b) => a.y - b.y));
+  }
+  return lines.flatMap((line) => placed.get(line) ?? (moved.has(line) ? [] : [line]));
 }
 
 /** Where the columns of a table are. The narrowest cells decide, so a wide title cannot join two columns. */
@@ -200,6 +208,8 @@ export function layoutLines(input: readonly Line[], lone: 'cells' | 'unread' = '
     };
     const steps = lines.slice(at + 1, end + 1).map((line, index) => line.y - lines[at + index]!.y).sort((a, b) => a - b);
     const rowStep = steps[Math.floor(steps.length * 0.75)] ?? usual;
+    /** Lines set clearly closer than the rows. One wide gap is not enough: it may only set a total apart. */
+    const close = (step: number, label: boolean) => (label ? step * 1.5 <= rowStep && steps.filter((other) => other >= step * 1.5).length > 1 : step * 1.25 <= rowStep);
     for (; lines[end + 1]?.cells.length === 1; end++) {
       const cell = lines[end + 1]!.cells[0]!;
       const label = columnOf(cell) === 0;
@@ -232,14 +242,14 @@ export function layoutLines(input: readonly Line[], lone: 'cells' | 'unread' = '
       }
       // A merged cell covers several columns. Without a mark it would seem to be about the first one only.
       for (const cell of line.cells) {
-        if (placed.includes(cell.text)) columns.forEach((column, index) => {
-          if (!placed[index] && overlap(column, cell) > (column.right - column.x) * 0.2) placed[index] = COVERED;
+        if (placed.indexOf(cell.text) > 0) columns.forEach((column, index) => {
+          if (index > 0 && !placed[index] && overlap(column, cell) > (column.right - column.x) * 0.2) placed[index] = COVERED;
         });
       }
       const above = row;
       const step = line.y - rowY;
-      // Lines set closer than the rows are wrapped text. With even spacing only a cell with nothing beside it can be.
-      const wrapped = step * 1.25 <= rowStep;
+      // Wrapped text has fewer cells than its row and no amount of its own. Anything else is a new row.
+      const wrapped = line.cells.length < above.filter((text) => text).length && !line.cells.some((cell) => isAmountOnly(cell.text)) && close(step, placed[0] !== '');
       const inside = line.cells.length === 1 && !placed[0] && step <= usual * 1.5
         && placed.every((text, column) => !text || (continues(above[column] ?? '', text) && wordCount(above[column] ?? '') > 1));
       if (above.length && !placed.includes(COVERED) && !above.includes(COVERED) && (wrapped || inside)) {

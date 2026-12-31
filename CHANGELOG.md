@@ -25,3 +25,6 @@ First version. The repository was empty before this, so nothing is upgraded or r
 - Scanned pages with a little real text were not read, and nothing said so.
 - Documents could not be added in private windows in Safari's engine.
 - A stopped run could hold up the next one.
+- Amounts in PDF tables could appear under the wrong heading, columns could be mixed, and footnote numbers could join an amount.
+- What someone typed in a PDF form was lost. Passwords in forms are never kept.
+- Saving in another tab could stop a request to the local model.

@@ -11,6 +11,7 @@ Version 1.0.0 | 2027-01-01 | Owner: Lorelai Raras
 | R1 | Add PDF, Word, text, Markdown and picture files, or paste text | Tested: `files.spec`, `reading.spec` |
 | R2 | Refuse wrong, broken, locked or unsafe files, and say why | Tested: `files.spec`, `zip.test` |
 | R3 | Read text in scans and mark unsure words | Tested: `files.spec`, `ocr.test` |
+| R3b | Keep table cells, columns, form entries and footnote numbers apart, and tell the reader to check tables | Tested: `pdf.test`, `files.spec`. **Open:** real documents |
 | R4 | Correct the text without losing the older text | Tested: `recovery.spec`, `storage.test` |
 | R5 | Show original and simpler wording side by side, or one at a time | Tested: `reading.spec` |
 | R6 | Every simpler sentence shows its exact source and each changed word | Tested: `reading.spec` |

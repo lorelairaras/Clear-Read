@@ -173,8 +173,8 @@ function anyLanguageNumbers(text: string): string {
   for (const word of text.toLowerCase().replace(/['’]t\s+/g, '-').match(/\d[\d,.:/-]*|\p{L}+(?:-\p{L}+)*/gu) ?? []) {
     const whole = WORD_VALUES.get(word);
     const values = /\d/.test(word) ? [cleanNumber(word)] : whole !== undefined ? [whole] : word.split('-').map((part) => (part === 'one' || part === 'isa' || part === 'isang' ? 1 : WORD_VALUES.get(part))).filter((value) => value !== undefined);
-    // "one-time" and "one" say nothing here. "Twenty-one" does.
-    if (values.length === 1 && values[0] === 1) continue;
+    // "One" and "one-time" say nothing here. "Twenty-one" and "twenty one" do.
+    if (!values.length || (values.length === 1 && values[0] === 1 && !tens)) { tens = 0; continue; }
     for (const value of values) {
       if (tens && typeof value === 'number' && value > 0 && value < 10) { found[found.length - 1] = String(tens + value); tens = 0; continue; }
       tens = typeof value === 'number' && value >= 20 && value < 100 ? value : 0;
