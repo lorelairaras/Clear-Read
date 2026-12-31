@@ -1,3 +1,4 @@
+import type { Worker } from 'tesseract.js';
 import { detectLanguage } from '../domain/language';
 import { isWorking } from '../domain/state';
 import type { DocumentRecord, PageRecord } from '../domain/types';
@@ -6,7 +7,8 @@ import { toParts } from './text';
 import { decodeText, detectFormat, hashBytes, ImportError, MAX_FILE_BYTES, type ImportErrorCode } from './validate';
 
 const running = new Map<string, AbortController>();
-const lockName = (id: string) => `clearread-job-${id}`;
+/** One lock per run, not per document, so a stopped run can never hold up the next one. */
+const lockName = (jobId: string) => `clearread-job-${jobId}`;
 
 const toErrorCode = (error: unknown): ImportErrorCode => {
   if (error instanceof ImportError) return error.code;
@@ -20,7 +22,8 @@ export interface Added { id: string; duplicate: boolean }
 export async function addFile(file: File, options: { sample?: boolean; title?: string } = {}): Promise<Added> {
   if (file.size === 0) throw new ImportError('empty');
   if (file.size > MAX_FILE_BYTES) throw new ImportError('too-large');
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  const buffer = await file.arrayBuffer();
+  const bytes = new Uint8Array(buffer);
   const { format, mimeType } = detectFormat(file.name, bytes);
   const contentHash = await hashBytes(bytes);
   const existing = await store.findByHash(contentHash);
@@ -33,7 +36,7 @@ export async function addFile(file: File, options: { sample?: boolean; title?: s
     favorite: false, archived: false, tags: [], sample: options.sample ?? false,
   };
   try {
-    await store.createDocument(document, new Blob([bytes], { type: mimeType }));
+    await store.createDocument(document, buffer);
   } catch (error) {
     throw new ImportError(toErrorCode(error));
   }
@@ -47,6 +50,24 @@ interface JobContext { signal: AbortSignal; ocrStarts: () => Promise<void>; prog
 const stopIfCancelled = (signal: AbortSignal) => {
   if (signal.aborted) throw new DOMException('cancelled', 'AbortError');
 };
+
+/** Runs work with a text recognizer. Stopping the run ends the wait at once, even if its files are still loading. */
+async function withOcr<T>(signal: AbortSignal, work: (worker: Worker) => Promise<T>): Promise<T> {
+  const { startOcr } = await import('./ocr');
+  const starting = startOcr();
+  const end = () => void starting.then((worker) => worker.terminate()).catch(() => undefined);
+  let stop!: () => void;
+  const stopped = new Promise<never>((_, reject) => { stop = () => reject(new DOMException('cancelled', 'AbortError')); });
+  signal.addEventListener('abort', stop, { once: true });
+  if (signal.aborted) stop();
+  try {
+    const worker = await Promise.race([starting.catch(() => { throw new ImportError('ocr-failed'); }), stopped]);
+    return await Promise.race([work(worker), stopped]);
+  } finally {
+    signal.removeEventListener('abort', stop);
+    end();
+  }
+}
 
 async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
   const { openPdf, pageText, hasPicture, renderPage } = await import('./pdf');
@@ -74,10 +95,9 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
     }
     if (scans.length) {
       await job.ocrStarts();
-      const { startOcr, recognize } = await import('./ocr');
-      const worker = await startOcr().catch(() => { throw new ImportError('ocr-failed'); });
+      const { recognize } = await import('./ocr');
       const canvas = document.createElement('canvas');
-      try {
+      await withOcr(job.signal, async (worker) => {
         for (const [index, number] of scans.entries()) {
           stopIfCancelled(job.signal);
           try {
@@ -88,10 +108,7 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
           }
           await job.progress(index + 1, scans.length);
         }
-      } finally {
-        canvas.width = 0;
-        await worker.terminate();
-      }
+      }).finally(() => { canvas.width = 0; });
     }
   } finally {
     await pdf.loadingTask.destroy();
@@ -101,15 +118,9 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
 
 async function readImage(blob: Blob, job: JobContext): Promise<Reading> {
   await job.ocrStarts();
-  const { startOcr, recognize } = await import('./ocr');
-  const worker = await startOcr().catch(() => { throw new ImportError('ocr-failed'); });
-  try {
-    stopIfCancelled(job.signal);
-    const page = await recognize(worker, 1, blob).catch(() => { throw new ImportError('corrupt'); });
-    return { pages: [page], hasRealPages: true, warnings: [] };
-  } finally {
-    await worker.terminate();
-  }
+  const { recognize } = await import('./ocr');
+  const page = await withOcr(job.signal, (worker) => recognize(worker, 1, blob).catch(() => { throw new ImportError('corrupt'); }));
+  return { pages: [page], hasRealPages: true, warnings: [] };
 }
 
 async function read(document: DocumentRecord, blob: Blob, job: JobContext): Promise<Reading> {
@@ -126,11 +137,12 @@ async function read(document: DocumentRecord, blob: Blob, job: JobContext): Prom
 
 export async function processDocument(id: string): Promise<void> {
   const jobId = crypto.randomUUID();
-  if (!(await store.startJob(id, jobId))) return;
-  const controller = new AbortController();
-  running.set(id, controller);
   // The lock tells other tabs this run is alive. It goes away by itself if the tab closes.
-  await navigator.locks.request(lockName(id), async () => {
+  // It is taken before the document is marked as working, so no tab can mistake a new run for a dead one.
+  await navigator.locks.request(lockName(jobId), async () => {
+    if (!(await store.startJob(id, jobId))) return;
+    const controller = new AbortController();
+    running.set(id, controller);
     try {
       const document = await store.getDocument(id);
       const blob = await store.getFile(id);
@@ -174,7 +186,8 @@ export async function removeDocument(id: string): Promise<void> {
 export async function recoverInterrupted(): Promise<void> {
   for (const document of await store.listDocuments()) {
     if (!isWorking(document.state) || running.has(document.id)) continue;
-    await navigator.locks.request(lockName(document.id), { ifAvailable: true }, async (lock) => {
+    // No run yet means the tab closed right after adding the file. If the run does start later, it takes over from "interrupted".
+    await navigator.locks.request(lockName(document.jobId ?? `none-${document.id}`), { ifAvailable: true }, async (lock) => {
       if (lock) await store.advanceJob(document.id, document.jobId, { state: 'failed', errorCode: 'interrupted', jobId: null, progress: null });
     });
   }

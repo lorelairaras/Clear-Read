@@ -1,0 +1,189 @@
+import { ArrowLeft, ChevronLeft, ChevronRight, Focus, Printer, Settings2, Volume2, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { plainSentence } from '../domain/plain';
+import { segmentPages } from '../domain/segment';
+import type { DocumentRecord, MarkRecord, PositionRecord, ReadingView, VersionRecord } from '../domain/types';
+import { getDocument, getPosition, getVersion, listMarks, savePosition, updateDocument } from '../storage/repository';
+import { groupBlocks, PageBlocks } from './Blocks';
+import { Await, Choice, Dialog, Notice, StatusBadge, useAnnounce } from './components';
+import { useMedia, usePageTitle, useStored } from './hooks';
+import { useT, type Key } from './i18n';
+import { hasPictures, PagePicture } from './PagePicture';
+import { ReadingPrefs } from './ReadingPrefs';
+import { go, href, type Route } from './router';
+import { ToolBody, toolLabel, TOOLS, type Tool } from './Tools';
+import { useSpeech } from './useSpeech';
+
+export function Reader({ route }: { route: Route }) {
+  const t = useT();
+  const asked = Number(route.query.get('v')) || null;
+  const stored = useStored(async () => {
+    const document = await getDocument(route.id);
+    if (!document) return null;
+    const [version, marks, position] = await Promise.all([getVersion(route.id, asked ?? document.currentVersion), listMarks(route.id), getPosition(route.id)]);
+    return { document, version, marks, position };
+  }, `read:${route.id}:${asked}`);
+  const id = route.id;
+  useEffect(() => { void updateDocument(id, { lastOpenedAt: new Date().toISOString() }).catch(() => undefined); }, [id]);
+  return (
+    <Await value={stored}>{(data) => {
+      if (!data) return <Missing title={t('missing')} body={t('missingBody')} />;
+      if (!data.version) return <Missing title={t('notReadable')} body={data.document.title} badge={data.document} />;
+      return <ReaderPage key={`${id}:${data.version.version}`} route={route} document={data.document} version={data.version} marks={data.marks} position={data.position} />;
+    }}</Await>
+  );
+}
+
+export function Missing({ title, body, badge }: { title: string; body: string; badge?: DocumentRecord }) {
+  const t = useT();
+  usePageTitle(title);
+  return <div className="empty"><h1>{title}</h1><p>{body}</p>{badge && <p><StatusBadge document={badge} /></p>}<a className="button" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a></div>;
+}
+
+function ReaderPage({ route, document: record, version, marks, position }: { route: Route; document: DocumentRecord; version: VersionRecord; marks: MarkRecord[]; position: PositionRecord | undefined }) {
+  const t = useT();
+  const announce = useAnnounce();
+  usePageTitle(record.title);
+  const wide = useMedia('(min-width: 70rem)');
+  const segments = useMemo(() => segmentPages(version.pages), [version]);
+  const total = version.pages.length;
+  const isCurrent = version.version === record.currentVersion;
+
+  // Decided once, when the document opens. Later saves must not move the reader around.
+  const [opened] = useState(() => {
+    const usable = position && position.version === version.version && position.page <= total ? position : null;
+    const fromLink = route.query.has('page');
+    return { page: fromLink ? null : (usable?.page ?? 1), segment: fromLink ? null : (usable?.segmentId ?? null), view: position?.view ?? 'compare', resumed: Boolean(!fromLink && usable && (usable.page > 1 || (usable.segmentId && usable.segmentId !== segments[0]?.id))) };
+  });
+  const page = Math.min(total, Math.max(1, Math.floor(Number(route.query.get('page'))) || opened.page || 1));
+  const target = route.query.get('s');
+  const [view, setView] = useState<ReadingView>(opened.view);
+  const [picture, setPicture] = useState(false);
+  const [tool, setTool] = useState<Tool | null>(null);
+  const [settings, setSettings] = useState(false);
+  const [focus, setFocus] = useState(false);
+  const [resumed, setResumed] = useState(opened.resumed);
+  const [located, setLocated] = useState<string | null>(null);
+  const { speaking, start, stop } = useSpeech();
+  const heading = useRef<HTMLParagraphElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const label = t(record.hasRealPages ? 'page' : 'part');
+
+  const pageRecord = version.pages[page - 1]!;
+  const pageSegments = useMemo(() => segments.filter((segment) => segment.page === page), [segments, page]);
+  const blocks = useMemo(() => groupBlocks(pageSegments), [pageSegments]);
+  const plain = useMemo(() => new Map(pageSegments.map((segment) => [segment.id, plainSentence(segment, record.language)])), [pageSegments, record.language]);
+  const pageMarks = useMemo(() => marks.filter((mark) => mark.version === version.version && mark.page === page), [marks, version, page]);
+  const outline = useMemo(() => segments.filter((segment) => segment.kind === 'heading'), [segments]);
+  const anyChange = [...plain.values()].some((sentence) => sentence.status === 'reworded');
+  const link = useCallback((to: number, segment?: string) => href('read', record.id, { page: to, s: segment, v: isCurrent ? null : version.version }), [record.id, isCurrent, version.version]);
+
+  const show = useCallback((id: string, focusIt: boolean) => {
+    const element = content.current?.querySelector<HTMLElement>(`[data-segment="${CSS.escape(id)}"]`);
+    if (!element) return;
+    element.scrollIntoView({ block: 'center' });
+    if (focusIt) { setLocated(id); element.focus({ preventScroll: true }); }
+  }, []);
+
+  // Go to the passage a link points at, or back to where reading stopped.
+  const first = useRef(true);
+  useEffect(() => {
+    const opening = first.current;
+    first.current = false;
+    setLocated(null);
+    if (target) { setPicture(false); requestAnimationFrame(() => show(target, true)); }
+    else if (opening) { if (opened.segment) requestAnimationFrame(() => show(opened.segment!, false)); }
+    else { window.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }); }
+  }, [page, target, show, opened.segment]);
+
+  // Remember the first passage in view.
+  useEffect(() => {
+    let timer = 0;
+    const remember = () => {
+      const visible = [...(content.current?.querySelectorAll<HTMLElement>('[data-segment]') ?? [])].find((element) => element.getBoundingClientRect().bottom > 120);
+      const atTop = window.scrollY < 40;
+      void savePosition({ documentId: record.id, version: version.version, page, segmentId: atTop ? null : (visible?.dataset.segment ?? null), view, updatedAt: new Date().toISOString() }).catch(() => undefined);
+    };
+    const later = () => { window.clearTimeout(timer); timer = window.setTimeout(remember, 400); };
+    const leaving = () => { if (window.document.visibilityState === 'hidden') remember(); };
+    later();
+    window.addEventListener('scroll', later, { passive: true });
+    window.document.addEventListener('visibilitychange', leaving);
+    return () => { window.clearTimeout(timer); window.removeEventListener('scroll', later); window.document.removeEventListener('visibilitychange', leaving); };
+  }, [record.id, version.version, page, view]);
+
+  useEffect(() => stop, [page, view, stop]);
+  useEffect(() => {
+    window.document.documentElement.toggleAttribute('data-focus', focus);
+    if (!focus) return;
+    const leave = (event: KeyboardEvent) => { if (event.key === 'Escape' && !window.document.querySelector('dialog[open]')) setFocus(false); };
+    window.addEventListener('keydown', leave);
+    return () => { window.removeEventListener('keydown', leave); window.document.documentElement.removeAttribute('data-focus'); };
+  }, [focus]);
+
+  const listen = () => {
+    if (speaking) return stop();
+    const parts = pageSegments.map((segment) => ({ id: segment.id, text: view === 'simplified' ? plain.get(segment.id)!.lines.join(' ') : segment.text }));
+    if (!start(parts, record.language === 'fil' ? 'fil' : 'en')) announce(t('noVoice'));
+  };
+  const onShow = useCallback((to: number, segment: string) => {
+    if (!wide) setTool(null);
+    const next = link(to, segment);
+    // The same link twice does not change the address, so move there directly.
+    if (window.location.hash === next) { setPicture(false); requestAnimationFrame(() => show(segment, true)); } else go(next);
+  }, [wide, link, show]);
+
+  const toolProps = { document: record, version: version.version, segments, pageSegments, marks, onShow };
+  const showingPicture = picture && view === 'original' && hasPictures(record);
+  const pager = (
+    <nav className="pager" aria-label={label}>
+      {page > 1 ? <a className="button" href={link(page - 1)}><ChevronLeft aria-hidden />{t('previous')}</a> : <span />}
+      <label><span className="sr-only">{t('goTo', { label })}</span><select value={page} onChange={(event) => go(link(Number(event.target.value)))}>{version.pages.map((item) => <option key={item.number} value={item.number}>{t('pageOf', { label, n: item.number, total })}</option>)}</select></label>
+      {page < total ? <a className="button" href={link(page + 1)}>{t('next')}<ChevronRight aria-hidden /></a> : <span />}
+    </nav>
+  );
+
+  return (
+    <div className={`reader ${tool && wide ? 'with-tool' : ''}`}>
+      <div className="reader-head">
+        <a className="back" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a>
+        <h1>{record.title}</h1>
+        {resumed && <p className="resumed" role="status">{t('resumed', { place: t('pageOf', { label, n: page, total }) })} <a href={link(1)} onClick={() => setResumed(false)}>{t('startOver')}</a></p>}
+        {!isCurrent && <Notice actions={<a className="button" href={href('read', record.id)}>{t('newest')}</a>}>{t('oldVersion', { n: version.version })}</Notice>}
+        {record.warnings.map((warning) => <Notice key={warning}>{t(`warn_${warning}` as Key)}</Notice>)}
+        <div className="toolbar">
+          <Choice label={t('view')} hideLabel className="tabs" value={view} onChange={setView} options={(['original', 'compare', 'simplified'] as const).map((value) => ({ value, label: t(value) }))} />
+          <div className="toolbar-actions">
+            <button type="button" onClick={() => setSettings(true)}><Settings2 aria-hidden />{t('readingSettings')}</button>
+            <button type="button" aria-pressed={Boolean(speaking)} onClick={listen}><Volume2 aria-hidden />{t(speaking ? 'stopListening' : 'listen')}</button>
+            <button type="button" onClick={() => setFocus(true)}><Focus aria-hidden />{t('focus')}</button>
+            <button type="button" className="print-button" onClick={() => window.print()}><Printer aria-hidden />{t('print')}</button>
+          </div>
+        </div>
+        <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}>{t(toolLabel[name])}</button>)}</div>
+      </div>
+      {focus && <button type="button" className="leave-focus" onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
+      <div className="reader-grid">
+        <details className="outline" open={wide}><summary>{t('outline')}</summary>
+          {outline.length ? <ol>{outline.map((item) => <li key={item.id} className={`level-${Math.min(3, item.level)}`}><a href={link(item.page, item.id)} aria-current={item.page === page ? 'true' : undefined}>{item.text}</a></li>)}</ol> : <p className="muted">{t('noOutline')}</p>}
+        </details>
+        <div className="page" ref={content}>
+          <div className="page-head"><p className="page-label" ref={heading} tabIndex={-1}>{t('pageOf', { label, n: page, total })}</p>
+            {view === 'original' && hasPictures(record) && <button type="button" onClick={() => setPicture(!picture)}>{t(picture ? 'pageText' : 'pagePicture')}</button>}</div>
+          {pageRecord.status === 'uncertain' && <Notice tone="warn" actions={<a className="button" href={href('review', record.id, { page })}>{t('review')}</a>}>{t('uncertainPage')}</Notice>}
+          {pageRecord.status === 'unread' && <Notice tone="warn" actions={<a className="button" href={href('review', record.id, { page })}>{t('review')}</a>}>{t('unreadPage')}</Notice>}
+          {pageRecord.status === 'read' && pageRecord.method === 'ocr' && <p className="muted">{t('fromPicture')} <a href={href('review', record.id, { page })}>{t('review')}</a></p>}
+          {pageRecord.status === 'blank' && <p className="muted">{t('blankPage')}</p>}
+          {view !== 'original' && blocks.length > 0 && <p className="simple-note">{t(anyChange ? 'simplifiedNote' : 'nothingChanged')}</p>}
+          {view === 'compare' && <div className="compare-head" aria-hidden="true"><span>{t('original')}</span><span>{t('simplified')}</span></div>}
+          {showingPicture ? <PagePicture document={record} page={page} />
+            : <div className="blocks"><PageBlocks blocks={blocks} document={record} version={version.version} view={view} plain={plain} marks={pageMarks} speaking={speaking} located={located} /></div>}
+          {pager}
+        </div>
+        {tool && wide && <aside className="tool" aria-label={t(toolLabel[tool])}><header><h2>{t(toolLabel[tool])}</h2><button type="button" className="icon" aria-label={t('close')} onClick={() => setTool(null)}><X aria-hidden /></button></header><ToolBody key={tool} tool={tool} {...toolProps} /></aside>}
+      </div>
+      {tool && !wide && <Dialog title={t(toolLabel[tool])} onClose={() => setTool(null)}><ToolBody key={tool} tool={tool} {...toolProps} /></Dialog>}
+      {settings && <Dialog title={t('readingSettings')} onClose={() => setSettings(false)}><ReadingPrefs /><div className="actions"><button type="button" className="primary" onClick={() => setSettings(false)}>{t('done')}</button></div></Dialog>}
+    </div>
+  );
+}

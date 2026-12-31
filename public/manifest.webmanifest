@@ -1,0 +1,1 @@
+{ "name": "ClearRead", "short_name": "ClearRead", "description": "Read complicated documents in simpler words, beside the original.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f6f1ea", "theme_color": "#f6f1ea", "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }

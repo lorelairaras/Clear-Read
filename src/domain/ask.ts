@@ -68,6 +68,15 @@ function stem(word: string): string {
   return word.replace(/(?:ies)$/, 'y').replace(/(?:ations?|ments?|ings?|edly|ed|es|s|ly)$/, (end, offset: number) => (offset >= 4 ? '' : end)).replace(/e$/, '');
 }
 const term = (word: string) => SYNONYM.get(word) ?? SYNONYM.get(word.replace(/s$/, '')) ?? stem(word);
+/**
+ * Same word, or one built around the other. Filipino adds parts before, inside and after a root
+ * (bayad, magbayad, babayaran), which removing English endings cannot handle.
+ */
+const related = (a: string, b: string) => {
+  if (a === b) return true;
+  const [short, long] = a.length <= b.length ? [a, b] : [b, a];
+  return short.length >= 4 && !short.startsWith('~') && !/\d/.test(short) && long.length - short.length <= 6 && long.includes(short);
+};
 const terms = (text: string) => words(text).filter((word) => !STOP.has(word) && (word.length > 1 || /\d/.test(word))).map(term);
 
 const MONEY = /₱|\bphp\b|\bpesos?\b|\bpiso\b|\bP\d|\bfree\b|\blibre\b|\bno (?:fee|charge)|walang bayad/i;
@@ -83,19 +92,18 @@ function answerShape(question: string): RegExp | null {
   return null;
 }
 
-/** Share of the question's meaningful words, by weight, that a passage has to contain. */
+/** Share of the question's meaningful words, by weight, that a passage must contain to be shown as a match. */
 const STRONG = 0.5;
-const WEAK = 0.15;
 
 export function ask(question: string, segments: readonly Segment[], limit = 3): AskResult {
   const wanted = [...new Set(terms(question))];
   if (!wanted.length) return { status: 'too-short', passages: [] };
   const pool = segments.filter((segment) => segment.kind !== 'heading');
-  const indexed = pool.map((segment) => ({ segment, own: terms(segment.text), heading: new Set(terms(segment.section)) }));
+  const indexed = pool.map((segment) => ({ segment, own: terms(segment.text), heading: terms(segment.section) }));
   const average = indexed.reduce((sum, entry) => sum + entry.own.length, 0) / (indexed.length || 1) || 1;
   const weight = new Map(
     wanted.map((word) => {
-      const seen = indexed.filter((entry) => entry.own.includes(word)).length;
+      const seen = indexed.filter((entry) => entry.own.some((value) => related(value, word))).length;
       const rarity = (count: number) => Math.log(1 + (indexed.length - count + 0.5) / (count + 0.5));
       // A word the document never uses says little: people ask in their own words.
       return [word, seen ? rarity(seen) : rarity(1) * 0.55] as const;
@@ -109,13 +117,13 @@ export function ask(question: string, segments: readonly Segment[], limit = 3): 
       let covered = 0;
       const matched: string[] = [];
       for (const word of wanted) {
-        const count = own.filter((value) => value === word).length;
+        const count = own.filter((value) => related(value, word)).length;
         const value = weight.get(word)!;
         if (count) {
           score += (value * count * 2.2) / (count + 1.2 * (0.25 + (0.75 * own.length) / average));
           covered += value;
           matched.push(word);
-        } else if (heading.has(word)) {
+        } else if (heading.some((value) => related(value, word))) {
           score += value * 0.4;
           covered += value * 0.5;
         }
@@ -123,7 +131,7 @@ export function ask(question: string, segments: readonly Segment[], limit = 3): 
       if (shape && !shape.test(segment.text)) covered *= 0.6;
       return { segment, score, matched, share: totalWeight ? covered / totalWeight : 0 };
     })
-    .filter((entry) => entry.matched.length > 0 && entry.share >= WEAK)
+    .filter((entry) => entry.matched.length > 0)
     .sort((a, b) => b.share * b.score - a.share * a.score)
     .slice(0, limit);
   const status = !passages.length ? 'not-found' : passages[0]!.share >= STRONG ? 'found' : 'unsure';

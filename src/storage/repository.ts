@@ -25,13 +25,16 @@ export const listDocuments = async () =>
   (await (await database()).getAll('documents')).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 export const getDocument = async (id: string) => (await database()).get('documents', id);
 export const findByHash = async (hash: string) => (await database()).getFromIndex('documents', 'byHash', hash);
-export const getFile = async (id: string) => (await (await database()).get('files', id))?.blob;
+export async function getFile(id: string): Promise<Blob | undefined> {
+  const file = await (await database()).get('files', id);
+  return file && new Blob([file.bytes], { type: file.type });
+}
 export const getVersion = async (id: string, version: number) => (await database()).get('versions', [id, version]);
 export const listVersions = async (id: string) => (await database()).getAllFromIndex('versions', 'byDocument', id);
 
-export async function createDocument(document: DocumentRecord, blob: Blob): Promise<void> {
+export async function createDocument(document: DocumentRecord, bytes: ArrayBuffer): Promise<void> {
   const tx = (await database()).transaction(['documents', 'files'], 'readwrite');
-  await Promise.all([tx.objectStore('documents').add(document), tx.objectStore('files').add({ documentId: document.id, blob }), tx.done]);
+  await Promise.all([tx.objectStore('documents').add(document), tx.objectStore('files').add({ documentId: document.id, bytes, type: document.mimeType }), tx.done]);
   announce();
 }
 

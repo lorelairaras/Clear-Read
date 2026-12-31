@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The privacy promise depends on connect-src: nothing can be sent anywhere except this site and a model on the same computer. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self' data: blob:; img-src 'self' blob: data:; connect-src 'self' blob: data: http://localhost:11434; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Read complicated documents in simpler words, beside the original. Documents stay on your device." />
+    <meta name="theme-color" content="#f6f1ea" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>ClearRead</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>ClearRead needs JavaScript, because your documents are read on this device and not on a server.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

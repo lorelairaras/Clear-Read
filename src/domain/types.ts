@@ -74,7 +74,9 @@ export interface VersionRecord {
 
 export interface FileRecord {
   documentId: string;
-  blob: Blob;
+  /** Plain bytes, because Safari's private windows refuse to store Blob objects. */
+  bytes: ArrayBuffer;
+  type: string;
 }
 
 export type SegmentKind = 'heading' | 'text' | 'item' | 'row';

@@ -27,7 +27,11 @@ export function ocrPage(number: number, lines: readonly OcrLine[], confidence: n
     if (!text) continue;
     for (const word of line.words) if (word.confidence < WORD_LIMIT && /[\p{L}\p{N}]/u.test(word.text)) uncertain.add(word.text);
     const item = /^(?:[•*-]\s+|\d{1,2}[.)]\s)/.test(text);
-    if (previous && !item && line.y0 - previous.y1 < height * 0.9 && out.length) out[out.length - 1] += ` ${text}`;
+    const gap = previous ? line.y0 - previous.y1 : 0;
+    // A line that starts in lower case after an unfinished sentence belongs to it, even with wide spacing.
+    // Cutting there could separate a rule from its exception.
+    const unfinished = previous && /[\p{L}\p{N},]$/u.test(previous.text.trim()) && /^\p{Ll}/u.test(text);
+    if (previous && !item && gap < height * (unfinished ? 3 : 0.9) && out.length) out[out.length - 1] += ` ${text}`;
     else out.push(...(item ? [text] : ['', text]));
     previous = line;
   }
