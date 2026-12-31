@@ -7,7 +7,7 @@ test('compare, check the source, mark, resume and delete', async ({ page }) => {
   await expect(page.locator('.page-label')).toHaveText('Part 2 of 4');
   const block = page.locator('.block').filter({ hasText: 'Membership is free' });
   await expect(block.locator('.source-text')).toContainText('Applicants shall provide proof of residence unless applying for a temporary visitor pass.');
-  await expect(block.locator('.simple-text')).toContainText('Applicants must provide proof of address unless applying for a temporary visitor pass.');
+  await expect(block.locator('.simple-text')).toContainText('Applicants must provide proof of residence unless applying for a temporary visitor pass.');
 
   await block.getByRole('button', { name: /^Source and notes/ }).click();
   await expect(block.locator('.source-details')).toContainText('Part 2 · Membership');

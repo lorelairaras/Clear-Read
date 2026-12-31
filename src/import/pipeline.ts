@@ -76,6 +76,7 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
   const pdf = await openPdf(data);
   const pages: PageRecord[] = [];
   const scans: number[] = [];
+  let unreadPictures = false;
   try {
     for (let number = 1; number <= pdf.numPages; number += 1) {
       stopIfCancelled(job.signal);
@@ -85,8 +86,9 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
         const text = await pageText(page);
         // A scan can carry a line or two of real text, such as a stamp or a page number.
         const letters = countLetters(text);
-        const { anything, picture } = letters < 200 ? await drawn(page) : { anything: false, picture: 0 };
-        const scan = letters < 20 ? anything : picture > 0.3;
+        const { anything, picture, hiddenText } = await drawn(page);
+        const scan = letters < 20 ? anything : letters < 200 && picture > 0.3 && !hiddenText;
+        if (!scan && picture > 0.1 && !hiddenText) unreadPictures = true;
         if (scan) scans.push(number);
         record = { number, text, status: text ? 'read' : 'blank', method: 'text-layer', uncertainWords: [] };
       } catch {
@@ -120,7 +122,7 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
   } finally {
     await pdf.loadingTask.destroy();
   }
-  return { pages, hasRealPages: true, warnings: [] };
+  return { pages, hasRealPages: true, warnings: unreadPictures ? ['pictures-skipped'] : [] };
 }
 
 async function readImage(blob: Blob, job: JobContext): Promise<Reading> {

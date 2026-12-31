@@ -46,20 +46,23 @@ export function buildMessages(segments: readonly Segment[], language: 'en' | 'fi
 
 /** Problems that could mislead someone about what they have to do. Such a sentence is not shown. */
 const SERIOUS: ReadonlySet<MeaningProblem> = new Set([
-  'number', 'address', 'unit', 'negation', 'obligation', 'permission', 'condition', 'exception', 'limit', 'time', 'source', 'uncertainty',
+  'number', 'address', 'name', 'unit', 'negation', 'obligation', 'permission', 'condition', 'exception', 'limit', 'time', 'source', 'uncertainty',
 ]);
 
-const OPPOSITES = [['open', 'closed'], ['accept', 'reject'], ['approve', 'deny'], ['approved', 'denied'], ['include', 'exclude'], ['increase', 'decrease'], ['more', 'less'], ['first', 'last'], ['free', 'paid'], ['valid', 'invalid'], ['same', 'different'], ['bukas', 'sarado'], ['tanggap', 'tanggihan']];
+const OPPOSITES = [['open', 'closed'], ['accept', 'reject'], ['approve', 'deny'], ['approved', 'denied'], ['approved', 'refused'], ['refund', 'keep'], ['before', 'after'], ['include', 'exclude'], ['increase', 'decrease'], ['more', 'less'], ['first', 'last'], ['free', 'paid'], ['valid', 'invalid'], ['same', 'different'], ['bukas', 'sarado'], ['tanggap', 'tanggihan']];
 const COMMON = new Set('the and for are you your with this that from has have was were will can may must not should ang mga ng sa na ay at para kung'.split(' '));
 const words = (text: string) => [...new Set((text.toLowerCase().match(/\p{L}{3,}/gu) ?? []).filter((word) => !COMMON.has(word)))];
 const shares = (word: string, others: readonly string[]) => others.some((other) => other === word || (word.length > 4 && other.length > 4 && other.slice(0, 5) === word.slice(0, 5)));
 
-/** Catches a claim about something else, and a claim that says the opposite. Works in one language only. */
-function strays(source: string, claim: string): MeaningProblem[] {
+/**
+ * Catches a claim about something else (in one language only) and a claim that says the opposite.
+ * It cannot catch everything, for example who pays whom, so the screen shows the source under every claim.
+ */
+function strays(source: string, claim: string, sameLanguage: boolean): MeaningProblem[] {
   const from = words(source);
   const to = words(claim);
   const problems: MeaningProblem[] = [];
-  if (to.length && to.filter((word) => shares(word, from)).length / to.length < 0.4) problems.push('source');
+  if (sameLanguage && to.length && to.filter((word) => shares(word, from)).length / to.length < 0.4) problems.push('source');
   if (OPPOSITES.some(([a, b]) => (from.includes(a!) && to.includes(b!) && !from.includes(b!)) || (from.includes(b!) && to.includes(a!) && !from.includes(a!)))) problems.push('negation');
   return problems;
 }
@@ -92,7 +95,7 @@ export function checkReply(raw: string, segments: readonly Segment[], sourceLang
     }
     const text = sources.map((source) => source!.text).join(' ');
     const translated = sourceLanguage !== target;
-    const problems = [...new Set([...compareMeaning(text, claim, { translated }), ...(translated ? [] : strays(text, claim))])];
+    const problems = [...new Set([...compareMeaning(text, claim, { translated }), ...strays(text, claim, !translated)])];
     if (problems.some((problem) => SERIOUS.has(problem))) ids.forEach((id) => failed.set(id, problems));
     else claims.push({ claim, sourceSegmentIds: ids, status: problems.length ? 'uncertain' : 'passed', problems });
   }

@@ -1,0 +1,64 @@
+# Requirements and where they are proven
+
+Version 1.0.0 | 2027-01-01 | Owner: Lorelai Raras
+
+"Tested" means an automated test checks it. "Seen" means it was looked at in a browser. "Open" means it needs a person or has not been done.
+
+## For readers
+
+| ID | Requirement | Proof |
+|---|---|---|
+| R1 | Add PDF, Word, text, Markdown and picture files, or paste text | Tested: `files.spec`, `reading.spec` |
+| R2 | Refuse wrong, broken, locked or unsafe files, and say why | Tested: `files.spec`, `zip.test` |
+| R3 | Read text in scans and mark unsure words | Tested: `files.spec`, `ocr.test` |
+| R4 | Correct the text without losing the older text | Tested: `recovery.spec`, `storage.test` |
+| R5 | Show original and simpler wording side by side, or one at a time | Tested: `reading.spec` |
+| R6 | Every simpler sentence shows its exact source and each changed word | Tested: `reading.spec` |
+| R7 | Simpler wording never changes the meaning | Tested on listed sentences: `wording.test`. **Open:** review by people |
+| R8 | List requirements, limits, exceptions, dates, amounts and contacts | Tested: `domain.test`, `reading.spec` |
+| R9 | Find passages for a question, and say when none match | Tested. Weak on unseen questions, see the test report |
+| R10 | Bookmark, highlight, note, report a problem | Tested: `reading.spec` |
+| R11 | Come back to where reading stopped | Tested: `reading.spec` |
+| R12 | Change text size, spacing, line length, letters and colors | Tested: `reading.spec` |
+| R13 | Read aloud with a voice stored on the device | **Open:** not tested with real voices |
+| R14 | Work without a connection after the first visit | Tested in Chrome: `recovery.spec` |
+| R15 | Menus in English and Filipino | Tested for language marking. **Open:** Filipino review |
+| R16 | Delete one document or everything, and mean it | Tested: `reading.spec`, `recovery.spec` |
+
+## Safety and privacy
+
+| ID | Requirement | Proof |
+|---|---|---|
+| S1 | Documents never leave the device by themselves | Tested: `privacy.spec` |
+| S2 | Code inside a document never runs | Tested: `files.spec` |
+| S3 | A stopped, replaced or deleted run cannot save | Tested: `storage.test`, `recovery.spec` |
+| S4 | Two tabs cannot overwrite each other | Tested: `recovery.spec` |
+| S5 | Restoring a backup never replaces existing work | Tested: `storage.test` |
+| S6 | Model wording is checked before it is shown | Tested with a stand-in: `privacy.spec`. **Open:** real model |
+| S7 | Models that run online are hidden | Tested with a stand-in. **Open:** real Ollama |
+
+## Quality
+
+| ID | Requirement | Proof |
+|---|---|---|
+| Q1 | WCAG 2.2 Level AA | Automated checks pass in three color sets, on desktop and phone sizes. **Open:** checks by people |
+| Q2 | Usable at 320 pixels wide with the largest text | Tested: `access.spec` |
+| Q3 | Usable with the keyboard only | Tested: `access.spec` |
+| Q4 | Chrome, Firefox and Safari's engine | Tested: reading and file tests in all three |
+| Q5 | Test bench compares only comparable runs | Tested: `research.spec` |
+
+## Left out on purpose
+
+Accounts, sync, sharing, ads, usage tracking, scores for readers, translation without a local model, and writing answers to questions.
+
+## Standards readiness
+
+Requirement IDs and links to proof support ISO 9001 (documented information) and SOC 2 (change control). **Open:** ISO 9001 needs a named approver other than the author, or a written reason why there is only one.
+
+Confidence: high for "Tested" rows. Rows marked Open are not claims.
+
+## Changelog
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0 | 2027-01-01 | First version |

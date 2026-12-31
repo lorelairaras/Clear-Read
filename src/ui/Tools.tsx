@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { explainWithModel, ModelError, type ModelErrorCode } from '../ai/local';
 import { PROMPT_VERSION, type CheckedReply } from '../ai/contract';
 import { ask, findText, type AskResult } from '../domain/ask';
@@ -192,7 +192,7 @@ function Model({ pageSegments, document, version, onShow }: ToolProps) {
         <>
           <h3>{t('modelClaims')}</h3><p className="muted">{t('modelMade', { model: reply.model })} {t('modelSaved')}</p>
           <ul className="passages">
-            {reply.claims.map((claim, index) => <li key={index}><p lang={target}>{claim.claim}</p><p className={claim.status === 'uncertain' ? 'unsure' : 'muted'}>{t(claim.status === 'uncertain' ? 'modelUncertain' : 'modelUnverified')}</p>{claim.sourceSegmentIds.map((id) => byId.get(id) && <Place key={id} segment={byId.get(id)!} document={document} onShow={onShow} />)}</li>)}
+            {reply.claims.map((claim, index) => <li key={index}><p lang={target}>{claim.claim}</p><p className={claim.status === 'uncertain' ? 'unsure' : 'muted'}>{t(claim.status === 'uncertain' ? 'modelUncertain' : 'modelUnverified')}</p>{claim.sourceSegmentIds.map((id) => byId.get(id) && <Fragment key={id}><blockquote lang={documentLang(document)}>{byId.get(id)!.text}</blockquote><Place segment={byId.get(id)!} document={document} onShow={onShow} /></Fragment>)}</li>)}
             {reply.withheld.map(({ segmentId }) => byId.get(segmentId) && <li key={segmentId}><p className="muted">{t('modelWithheld')}</p><blockquote lang={documentLang(document)}>{byId.get(segmentId)!.text}</blockquote><Place segment={byId.get(segmentId)!} document={document} onShow={onShow} /></li>)}
           </ul>
         </>

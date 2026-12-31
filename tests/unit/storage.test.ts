@@ -2,14 +2,18 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { DocumentRecord, PageRecord } from '../../src/domain/types';
 import { makeBackup, restoreBackup } from '../../src/storage/backup';
+import { hashBytes } from '../../src/import/validate';
 import * as store from '../../src/storage/repository';
 
+/** Each document holds its own id as text, so every file is different. */
+const hashes: Record<string, string> = {};
+for (const id of ['a', 'b']) hashes[id] = await hashBytes(new TextEncoder().encode(id));
 const page = (text: string, status: PageRecord['status'] = 'read'): PageRecord => ({ number: 1, text, status, method: 'text-layer', uncertainWords: [] });
 const record = (id: string): DocumentRecord => ({
-  id, title: id, fileName: `${id}.txt`, format: 'text', mimeType: 'text/plain', size: 2, contentHash: `hash-${id}`, hasRealPages: false, currentVersion: 0, pageCount: 0, language: 'en',
+  id, title: id, fileName: `${id}.txt`, format: 'text', mimeType: 'text/plain', size: 2, contentHash: hashes[id] ?? id, hasRealPages: false, currentVersion: 0, pageCount: 0, language: 'en',
   state: 'queued', jobId: null, progress: null, errorCode: null, warnings: [], createdAt: '2027-01-01T00:00:00.000Z', updatedAt: '2027-01-01T00:00:00.000Z', lastOpenedAt: null, favorite: false, archived: false, tags: [], sample: false,
 });
-const add = (id: string) => store.createDocument(record(id), new TextEncoder().encode('hi').buffer);
+const add = (id: string) => store.createDocument(record(id), new TextEncoder().encode(id).buffer);
 const finish = async (id: string, jobId: string, text: string) => store.addVersion(id, { reason: 'import', note: '', pages: [page(text)], jobId, document: { hasRealPages: false, language: 'en', warnings: [] } });
 
 beforeEach(() => store.deleteEverything());
@@ -88,11 +92,22 @@ describe('backup', () => {
     expect((await store.getDocument('a'))!.title).toBe('Newer title');
     await store.deleteEverything();
     expect(await restoreBackup(backup)).toEqual({ added: 1, skipped: 0 });
-    expect(await (await store.getFile('a'))!.text()).toBe('hi');
+    expect(await (await store.getFile('a'))!.text()).toBe('a');
   });
   it.each([['not json', 'backup-unreadable'], ['{"format":"other"}', 'backup-invalid']])('refuses %s', async (text, error) => {
     await expect(restoreBackup(text)).rejects.toThrow(error);
     expect(await store.listDocuments()).toEqual([]);
+  });
+  it('refuses changed file bytes, and text that is missing', async () => {
+    await add('a');
+    await store.startJob('a', 'job-1');
+    await store.advanceJob('a', 'job-1', { state: 'extracting' });
+    await finish('a', 'job-1', 'One.');
+    const good = await makeBackup();
+    await store.deleteEverything();
+    await expect(restoreBackup(JSON.stringify({ ...good, files: [{ ...good.files[0], base64: btoa('other') }] }))).rejects.toThrow('backup-invalid');
+    await expect(restoreBackup(JSON.stringify({ ...good, files: [{ ...good.files[0], base64: '%%%' }] }))).rejects.toThrow('backup-invalid');
+    await expect(restoreBackup(JSON.stringify({ ...good, versions: [], documents: [{ ...good.documents[0], currentVersion: 0 }] }))).rejects.toThrow('backup-incomplete');
   });
   it('brings an unfinished run back as interrupted, ready to retry', async () => {
     await add('a');

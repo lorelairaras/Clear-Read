@@ -46,7 +46,7 @@ export function layoutText(items: readonly Item[]): string {
       current.right = lastRight;
     }
   }
-  const solid = lines.map((line) => ({ ...line, text: line.text.replace(/\s{2,}/g, ' ').trim() })).filter((line) => line.text);
+  const solid = lines.map((line) => ({ ...line, cells: line.text.trim().split(/ {3,}/), text: line.text.replace(/\s{2,}/g, ' ').trim() })).filter((line) => line.text);
   if (!solid.length) return '';
   // The most common letter size, by amount of text, is the body size.
   const weight = new Map<number, number>();
@@ -57,7 +57,17 @@ export function layoutText(items: readonly Item[]): string {
   const out: string[] = [];
   let previous: Line | null = null;
   let previousHeading = false;
-  for (const line of solid) {
+  for (const [index, line] of solid.entries()) {
+    // Text side by side on two or more lines is a table or columns. Joining it would mix two sentences into one.
+    const beside = (other: { cells: string[] } | undefined) => (other?.cells.length ?? 0) > 1;
+    if (beside(line) && (beside(solid[index - 1]) || beside(solid[index + 1]))) {
+      if (!beside(solid[index - 1])) out.push('');
+      out.push(`| ${line.cells.map((cell) => cell.trim().replaceAll('|', '/')).join(' | ')} |`);
+      if (!beside(solid[index + 1])) out.push('');
+      previous = null;
+      previousHeading = false;
+      continue;
+    }
     const heading = line.size >= body * 1.15 && line.text.length < 140 && !/[.;,]$/.test(line.text);
     const item = /^(?:[•▪◦*-]\s+|(?:\d{1,2}|[a-z])[.)]\s)/i.test(line.text);
     const gap = previous ? previous.y - line.y : Infinity;
@@ -70,7 +80,10 @@ export function layoutText(items: readonly Item[]): string {
     else {
       const last = out.length - 1;
       // A hyphen at the end of a line may be part of the word, so it stays unless a small letter follows.
-      out[last] = /\p{L}{2}-$/u.test(out[last]!) && /^\p{Ll}/u.test(text) ? `${out[last]!.slice(0, -1)}${text}` : `${out[last]} ${text}`;
+      const broken = /\p{L}{2}-$/u.test(out[last]!) && /^\p{Ll}/u.test(text);
+      // "re-sign" and "resign" are opposites, so a hyphen after a prefix stays.
+      if (broken && /(?:^|[^\p{L}])(?:re|pre|co|non|un|anti|self|ex|semi|sub|well|part|full|half|multi|inter|post|long|short)-$/iu.test(out[last]!)) out[last] += text;
+      else out[last] = broken ? `${out[last]!.slice(0, -1)}${text}` : `${out[last]} ${text}`;
     }
     previous = line;
     previousHeading = heading;
@@ -89,8 +102,8 @@ export async function pageText(page: PDFPageProxy): Promise<string> {
   return layoutText(items);
 }
 
-/** Whether anything is drawn on the page, and how much of it the largest picture covers (0 to 1). */
-export async function drawn(page: PDFPageProxy): Promise<{ anything: boolean; picture: number }> {
+/** Whether anything is drawn on the page, and how much of it pictures cover. Hidden text means a scan that was already read. */
+export async function drawn(page: PDFPageProxy): Promise<{ anything: boolean; picture: number; hiddenText: boolean }> {
   const { OPS, Util } = await import('pdfjs-dist');
   const list = await page.getOperatorList();
   const { width, height } = page.getViewport({ scale: 1, rotation: 0 });
@@ -100,6 +113,7 @@ export async function drawn(page: PDFPageProxy): Promise<{ anything: boolean; pi
   const saved: number[][] = [];
   let anything = false;
   let picture = 0;
+  let hiddenText = false;
   list.fnArray.forEach((operation, index) => {
     const values = list.argsArray[index] as unknown[] | null;
     if (operation === OPS.save || operation === OPS.paintFormXObjectBegin) saved.push(place);
@@ -108,11 +122,12 @@ export async function drawn(page: PDFPageProxy): Promise<{ anything: boolean; pi
     if (operation === OPS.paintFormXObjectBegin && Array.isArray(values?.[0])) place = Util.transform(place, values[0] as number[]);
     if (pictures.includes(operation)) {
       anything = true;
-      picture = Math.max(picture, Math.abs(place[0]! * place[3]! - place[1]! * place[2]!) / (width * height));
+      picture += Math.abs(place[0]! * place[3]! - place[1]! * place[2]!) / (width * height);
     }
     if (shapes.includes(operation)) anything = true;
+    if (operation === OPS.setTextRenderingMode && values?.[0] === 3) hiddenText = true;
   });
-  return { anything, picture };
+  return { anything, picture, hiddenText };
 }
 
 export async function renderPage(page: PDFPageProxy, canvas: HTMLCanvasElement, width: number, maxPixels = 8_000_000): Promise<void> {

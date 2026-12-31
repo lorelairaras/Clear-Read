@@ -72,6 +72,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
   const heading = useRef<HTMLParagraphElement>(null);
   const content = useRef<HTMLDivElement>(null);
   const enterFocus = useRef<HTMLButtonElement>(null);
+  const leaveFocus = useRef<HTMLButtonElement>(null);
   const label = t(record.hasRealPages ? 'page' : 'part');
 
   const pageRecord = version.pages[page - 1]!;
@@ -103,6 +104,8 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
 
   // Remember the first passage in view.
   useEffect(() => {
+    // Looking at an older text must not lose the place in the newest one.
+    if (!isCurrent) return;
     let timer = 0;
     const remember = () => {
       const visible = [...(content.current?.querySelectorAll<HTMLElement>('[data-segment]') ?? [])].find((element) => element.getBoundingClientRect().bottom > 120);
@@ -115,13 +118,14 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
     window.addEventListener('scroll', later, { passive: true });
     window.document.addEventListener('visibilitychange', leaving);
     return () => { window.clearTimeout(timer); window.removeEventListener('scroll', later); window.document.removeEventListener('visibilitychange', leaving); };
-  }, [record.id, version.version, page, view]);
+  }, [record.id, version.version, page, view, isCurrent]);
 
   useEffect(() => stop, [page, view, stop]);
   useEffect(() => {
     window.document.documentElement.toggleAttribute('data-focus', focus);
     if (!focus) return;
     const opener = enterFocus.current;
+    leaveFocus.current?.focus();
     const leave = (event: KeyboardEvent) => { if (event.key === 'Escape' && !window.document.querySelector('dialog[open]')) setFocus(false); };
     window.addEventListener('keydown', leave);
     return () => { window.removeEventListener('keydown', leave); window.document.documentElement.removeAttribute('data-focus'); opener?.focus({ preventScroll: true }); };
@@ -168,7 +172,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
         </div>
         <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}>{t(toolLabel[name])}</button>)}</div>
       </div>
-      {focus && <button type="button" className="leave-focus" ref={(button) => button?.focus()} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
+      {focus && <button type="button" className="leave-focus" ref={leaveFocus} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
       <div className="reader-grid">
         <details className="outline" open={wide}><summary>{t('outline')}</summary>
           {outline.length ? <ol lang={documentLang(record)}>{outline.map((item) => <li key={item.id} className={`level-${Math.min(3, item.level)}`}><a href={link(item.page, item.id)} aria-current={item.page === page ? 'true' : undefined}>{item.text}</a></li>)}</ol> : <p className="muted">{t('noOutline')}</p>}

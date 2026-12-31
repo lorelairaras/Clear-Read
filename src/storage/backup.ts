@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import { REPORT_KINDS } from '../domain/types';
+import { hashBytes } from '../import/validate';
 import { database } from './db';
+import { announce } from './repository';
 
 export const BACKUP_FORMAT = 'clearread-backup';
 export const BACKUP_VERSION = 1;
@@ -78,13 +80,26 @@ export async function restoreBackup(text: string): Promise<RestoreResult> {
   for (const document of backup.documents) {
     const numbers = versionsOf(document.id).map((item) => item.version).sort((a, b) => a - b);
     const complete = numbers.length === document.currentVersion && numbers.every((value, index) => value === index + 1);
-    if (!complete || !backup.files.some((file) => file.documentId === document.id)) throw new Error('backup-incomplete');
+    const claimsText = ['ready', 'needs_review'].includes(document.state);
+    if (!complete || (claimsText && !numbers.length) || !backup.files.some((file) => file.documentId === document.id)) throw new Error('backup-incomplete');
   }
-  const originals = new Map(backup.files.map((file) => [file.documentId, { documentId: file.documentId, type: file.type, bytes: fromBase64(file.base64) }]));
+  let originals: Map<string, { documentId: string; type: string; bytes: ArrayBuffer }>;
+  try {
+    originals = new Map(backup.files.map((file) => [file.documentId, { documentId: file.documentId, type: file.type, bytes: fromBase64(file.base64) }]));
+  } catch {
+    throw new Error('backup-invalid');
+  }
+  for (const document of backup.documents) if ((await hashBytes(new Uint8Array(originals.get(document.id)!.bytes))) !== document.contentHash) throw new Error('backup-invalid');
   const db = await database();
   const tx = db.transaction(['documents', 'files', 'versions', 'positions', 'marks', 'reports'], 'readwrite');
-  const existing = new Set(await tx.objectStore('documents').getAllKeys());
-  const fresh = backup.documents.filter((document) => !existing.has(document.id));
+  const here = await tx.objectStore('documents').getAll();
+  const existing = new Set(here.flatMap((document) => [document.id, document.contentHash]));
+  // The same file is not added twice, even if it has another id.
+  const fresh = backup.documents.filter((document) => {
+    if (existing.has(document.id) || existing.has(document.contentHash)) return false;
+    existing.add(document.id).add(document.contentHash);
+    return true;
+  });
   const ids = new Set(fresh.map((document) => document.id));
   const owned = <T extends { documentId: string }>(items: T[]) => items.filter((item) => ids.has(item.documentId));
   const writes: Promise<unknown>[] = [];
@@ -107,5 +122,6 @@ export async function restoreBackup(text: string): Promise<RestoreResult> {
     }
   }
   await Promise.all([...writes, tx.done]);
+  announce();
   return { added: fresh.length, skipped: backup.documents.length - fresh.length };
 }

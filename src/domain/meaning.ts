@@ -17,7 +17,8 @@ type Signal =
  * limit and does not also count as a "not". English and Filipino share the same signals.
  */
 const SIGNALS: readonly (readonly [Signal | null, RegExp])[] = [
-  [null, /\bshall (?:mean|refer to|take effect|be effective|commence)\b/g],
+  // A rule starting is not somebody's duty. "Shall commence work" is, so it stays a "must".
+  [null, /\bshall take effect\b/g],
   ['by', /\b(?:not|no) later than\b|\bon or before\b|\bnot after\b|\bat the latest\b|\bhindi (?:lalampas|lalagpas) (?:sa|ng)\b|\b(?:sa|noong) o bago(?: ang| ng)?\b/g],
   ['atLeast', /\b(?:not|no) (?:less|fewer) than\b|\bat least\b|\ba minimum of\b|\bhindi bababa sa\b/g],
   ['atMost', /\b(?:not|no) more than\b|\b(?:must|shall|may|does|do|should|will|can)?\s*not (?:to )?exceed(?:ing)?\b|\bat most\b|\bup to\b|\ba maximum of\b|\bhindi (?:hihigit|lalampas|sosobra) (?:sa|ng)\b/g],

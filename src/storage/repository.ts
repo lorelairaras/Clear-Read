@@ -10,7 +10,7 @@ type Listener = () => void;
 const listeners = new Set<Listener>();
 const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('clearread');
 channel?.addEventListener('message', () => listeners.forEach((listener) => listener()));
-const announce = () => {
+export const announce = () => {
   listeners.forEach((listener) => listener());
   channel?.postMessage('changed');
 };

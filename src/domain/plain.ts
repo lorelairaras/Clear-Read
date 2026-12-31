@@ -56,8 +56,8 @@ function reword(text: string, language: 'en' | 'fil'): { text: string; changes: 
     return `\u0001${starts && /^\p{Lu}/u.test(match) ? capitalize(rule.to) : rule.to}`;
   });
   // Keep "a" and "an" right in front of a swapped word.
-  result = result.replace(/\b(a|an)(\s+)\u0001(\p{L})/giu, (_all, article: string, space: string, letter: string) => {
-    const fixed = /[aeiou]/i.test(letter) ? 'an' : 'a';
+  result = result.replace(/\b(a|an)(\s+)\u0001(\p{L}+)/giu, (_all, article: string, space: string, letter: string) => {
+    const fixed = /^(?:[aeio]|u(?!s|ni))/i.test(letter) ? 'an' : 'a';
     return `${/^A/.test(article) ? capitalize(fixed) : fixed}${space}${letter}`;
   });
   return { text: result.replaceAll('\u0001', ''), changes };

@@ -1,0 +1,27 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
+
+## [1.0.0-rc.1] - not released yet
+
+First version. The repository was empty before this, so nothing is upgraded or replaced.
+
+### Added
+
+- Adding PDF, Word, text, Markdown and picture files, or pasted text. Everything is read on the device.
+- Text recognition for scans in English and Filipino, with a screen to check and correct the text.
+- Reading in three views: original, side by side, and simplified. Every sentence links to its source.
+- Key details, passage search, word meanings, notes, bookmarks, highlights and practice questions.
+- Reading settings, listening, focus mode, printing, and menus in English and Filipino.
+- Use without a connection after the first visit. Backup, restore and complete deletion.
+- An optional, experimental link to a model on the same computer, with checks on every reply.
+- A test bench with made-up test sets, and tests in Chrome, Firefox and Safari's engine.
+
+### Fixed before release, after independent review
+
+- Simpler wording could change the meaning of some sentences. The rules were rewritten and many were removed.
+- Email and web addresses could be changed.
+- A model that runs online could be picked from the local list.
+- Scanned pages with a little real text were not read, and nothing said so.
+- Documents could not be added in private windows in Safari's engine.
+- A stopped run could hold up the next one.
