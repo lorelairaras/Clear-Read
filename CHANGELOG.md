@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 
-## [1.0.0-rc.1] - not released yet
+## [1.0.0-rc.1] - 2027-01-01
 
 First version. The repository was empty before this, so nothing is upgraded or replaced.
 

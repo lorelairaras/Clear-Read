@@ -4,6 +4,8 @@ Read complicated documents in simpler words, beside the original.
 
 ClearRead opens notices, forms, guides and scans, and shows each sentence next to simpler wording. You can always see the exact source and which words were changed. It runs in the browser. **Your documents are not uploaded.**
 
+**Open it: <https://lorelairaras.github.io/Clear-Read/>**
+
 Status: `1.0.0-rc.1`, a release candidate. It is a reading aid. It does not give legal, medical or financial advice.
 
 ## What it does
@@ -26,7 +28,7 @@ Status: `1.0.0-rc.1`, a release candidate. It is a reading aid. It does not give
 - Question search matches words. In testing it put the right passage first for 9 of 30 new questions, and in the first three for 16 of 30.
 - No study with readers has been done, so there is no proof yet that it improves understanding.
 
-Full results: [test report](docs/test-report_v1.0.0.md).
+Full results: [test report](docs/test-report_v1.0.1.md).
 
 ## Run it
 
@@ -48,7 +50,7 @@ Every push to `main` runs all checks. If they pass, the site is published to Git
 
 ## Documents
 
-[User guide](docs/user-guide_v1.0.0.md) · [Architecture](docs/architecture_v1.0.0.md) · [Privacy and threats](docs/privacy-and-threat-model_v1.1.0.md) · [Requirements](docs/requirements-and-traceability_v1.0.0.md) · [Test report](docs/test-report_v1.0.0.md) · [Status and handover](docs/status-and-handover_v1.0.0.md) · [Document register](docs/document-register_v1.0.0.md) · [Research](research/)
+[User guide](docs/user-guide_v1.0.0.md) · [Architecture](docs/architecture_v1.0.0.md) · [Privacy and threats](docs/privacy-and-threat-model_v1.1.0.md) · [Requirements](docs/requirements-and-traceability_v1.0.0.md) · [Test report](docs/test-report_v1.0.1.md) · [Status and handover](docs/status-and-handover_v1.0.1.md) · [Document register](docs/document-register_v1.0.0.md) · [Research](research/)
 
 ## License
 
