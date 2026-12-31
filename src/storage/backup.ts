@@ -28,7 +28,7 @@ const backupShape = z.object({
   createdAt: z.string(),
   documents: z.array(documentShape),
   files: z.array(z.object({ documentId: id, type: z.string(), base64: z.string() })),
-  versions: z.array(z.object({ documentId: id, version: z.number().int().positive(), reason: z.enum(['import', 'reprocessed', 'corrected']), note: z.string(), createdAt: z.string(), pages: z.array(page) })),
+  versions: z.array(z.object({ documentId: id, version: z.number().int().positive(), reason: z.enum(['import', 'reprocessed', 'corrected']), note: z.string(), createdAt: z.string(), pages: z.array(page).min(1).refine((pages) => pages.every((item, index) => item.number === index + 1)) })),
   positions: z.array(z.object({ documentId: id, version: z.number(), page: z.number(), segmentId: z.string().nullable(), view: z.enum(['original', 'compare', 'simplified']), updatedAt: z.string() })),
   marks: z.array(z.object({ id, documentId: id, version: z.number(), page: z.number(), segmentId: z.string(), quote: z.string(), kind: z.enum(['bookmark', 'note', 'highlight']), note: z.string(), createdAt: z.string(), updatedAt: z.string() })),
   reports: z.array(z.object({ id, documentId: id, version: z.number(), segmentId: z.string().nullable(), kind: z.enum(REPORT_KINDS), comment: z.string(), source: z.string().nullable(), shown: z.string().nullable(), createdAt: z.string() })),
@@ -97,8 +97,15 @@ export async function restoreBackup(text: string): Promise<RestoreResult> {
   }
   for (const item of owned(backup.versions)) writes.push(tx.objectStore('versions').add(item));
   for (const item of owned(backup.positions)) writes.push(tx.objectStore('positions').put(item));
-  for (const item of owned(backup.marks)) writes.push(tx.objectStore('marks').put(item));
-  for (const item of owned(backup.reports)) writes.push(tx.objectStore('reports').put(item));
+  // Notes already on this device are never replaced, even if a backup reuses their ids.
+  for (const name of ['marks', 'reports'] as const) {
+    const taken = new Set(await tx.objectStore(name).getAllKeys());
+    for (const item of owned<{ id: string; documentId: string }>(backup[name])) {
+      const id = taken.has(item.id) ? crypto.randomUUID() : item.id;
+      taken.add(id);
+      writes.push(tx.objectStore(name).add({ ...item, id } as never));
+    }
+  }
   await Promise.all([...writes, tx.done]);
   return { added: fresh.length, skipped: backup.documents.length - fresh.length };
 }

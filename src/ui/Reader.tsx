@@ -4,7 +4,7 @@ import { plainSentence } from '../domain/plain';
 import { segmentPages } from '../domain/segment';
 import type { DocumentRecord, MarkRecord, PositionRecord, ReadingView, VersionRecord } from '../domain/types';
 import { getDocument, getPosition, getVersion, listMarks, savePosition, updateDocument } from '../storage/repository';
-import { groupBlocks, PageBlocks } from './Blocks';
+import { documentLang, groupBlocks, PageBlocks } from './Blocks';
 import { Await, Choice, Dialog, Notice, StatusBadge, useAnnounce } from './components';
 import { useMedia, usePageTitle, useStored } from './hooks';
 import { useT, type Key } from './i18n';
@@ -17,10 +17,14 @@ import { useSpeech } from './useSpeech';
 export function Reader({ route }: { route: Route }) {
   const t = useT();
   const asked = Number(route.query.get('v')) || null;
+  // If another tab saves a newer text, keep showing this one, so an open note or the place is not lost.
+  const open = useRef<{ id: string; version: number } | null>(null);
   const stored = useStored(async () => {
     const document = await getDocument(route.id);
     if (!document) return null;
-    const [version, marks, position] = await Promise.all([getVersion(route.id, asked ?? document.currentVersion), listMarks(route.id), getPosition(route.id)]);
+    const wanted = asked ?? (open.current?.id === route.id ? open.current.version : document.currentVersion);
+    const [version, marks, position] = await Promise.all([getVersion(route.id, wanted), listMarks(route.id), getPosition(route.id)]);
+    if (version) open.current = { id: route.id, version: version.version };
     return { document, version, marks, position };
   }, `read:${route.id}:${asked}`);
   const id = route.id;
@@ -67,6 +71,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
   const { speaking, start, stop } = useSpeech();
   const heading = useRef<HTMLParagraphElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  const enterFocus = useRef<HTMLButtonElement>(null);
   const label = t(record.hasRealPages ? 'page' : 'part');
 
   const pageRecord = version.pages[page - 1]!;
@@ -116,14 +121,15 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
   useEffect(() => {
     window.document.documentElement.toggleAttribute('data-focus', focus);
     if (!focus) return;
+    const opener = enterFocus.current;
     const leave = (event: KeyboardEvent) => { if (event.key === 'Escape' && !window.document.querySelector('dialog[open]')) setFocus(false); };
     window.addEventListener('keydown', leave);
-    return () => { window.removeEventListener('keydown', leave); window.document.documentElement.removeAttribute('data-focus'); };
+    return () => { window.removeEventListener('keydown', leave); window.document.documentElement.removeAttribute('data-focus'); opener?.focus({ preventScroll: true }); };
   }, [focus]);
 
   const listen = () => {
     if (speaking) return stop();
-    const parts = pageSegments.map((segment) => ({ id: segment.id, text: view === 'simplified' ? plain.get(segment.id)!.lines.join(' ') : segment.text }));
+    const parts = pageSegments.map((segment) => ({ id: segment.id, text: view === 'simplified' ? plain.get(segment.id)!.text : segment.text }));
     if (!start(parts, record.language === 'fil' ? 'fil' : 'en')) announce(t('noVoice'));
   };
   const onShow = useCallback((to: number, segment: string) => {
@@ -149,23 +155,23 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
         <a className="back" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a>
         <h1>{record.title}</h1>
         {resumed && <p className="resumed" role="status">{t('resumed', { place: t('pageOf', { label, n: page, total }) })} <a href={link(1)} onClick={() => setResumed(false)}>{t('startOver')}</a></p>}
-        {!isCurrent && <Notice actions={<a className="button" href={href('read', record.id)}>{t('newest')}</a>}>{t('oldVersion', { n: version.version })}</Notice>}
+        {!isCurrent && <Notice actions={<a className="button" href={href('read', record.id, { v: record.currentVersion })}>{t('newest')}</a>}>{t('oldVersion', { n: version.version })}</Notice>}
         {record.warnings.map((warning) => <Notice key={warning}>{t(`warn_${warning}` as Key)}</Notice>)}
         <div className="toolbar">
           <Choice label={t('view')} hideLabel className="tabs" value={view} onChange={setView} options={(['original', 'compare', 'simplified'] as const).map((value) => ({ value, label: t(value) }))} />
           <div className="toolbar-actions">
             <button type="button" onClick={() => setSettings(true)}><Settings2 aria-hidden />{t('readingSettings')}</button>
             <button type="button" aria-pressed={Boolean(speaking)} onClick={listen}><Volume2 aria-hidden />{t(speaking ? 'stopListening' : 'listen')}</button>
-            <button type="button" onClick={() => setFocus(true)}><Focus aria-hidden />{t('focus')}</button>
+            <button type="button" ref={enterFocus} onClick={() => setFocus(true)}><Focus aria-hidden />{t('focus')}</button>
             <button type="button" className="print-button" onClick={() => window.print()}><Printer aria-hidden />{t('print')}</button>
           </div>
         </div>
         <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}>{t(toolLabel[name])}</button>)}</div>
       </div>
-      {focus && <button type="button" className="leave-focus" onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
+      {focus && <button type="button" className="leave-focus" ref={(button) => button?.focus()} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
       <div className="reader-grid">
         <details className="outline" open={wide}><summary>{t('outline')}</summary>
-          {outline.length ? <ol>{outline.map((item) => <li key={item.id} className={`level-${Math.min(3, item.level)}`}><a href={link(item.page, item.id)} aria-current={item.page === page ? 'true' : undefined}>{item.text}</a></li>)}</ol> : <p className="muted">{t('noOutline')}</p>}
+          {outline.length ? <ol lang={documentLang(record)}>{outline.map((item) => <li key={item.id} className={`level-${Math.min(3, item.level)}`}><a href={link(item.page, item.id)} aria-current={item.page === page ? 'true' : undefined}>{item.text}</a></li>)}</ol> : <p className="muted">{t('noOutline')}</p>}
         </details>
         <div className="page" ref={content}>
           <div className="page-head"><p className="page-label" ref={heading} tabIndex={-1}>{t('pageOf', { label, n: page, total })}</p>

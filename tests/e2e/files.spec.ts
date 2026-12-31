@@ -99,3 +99,19 @@ test('the same file is added once, even when chosen twice together', async ({ pa
   await expect(page.locator('ul.documents > li')).toHaveCount(1);
   await expect(page.getByText('“b.txt” is already in your documents.')).toBeVisible();
 });
+
+test('a scan with one line of real text is still read, and drawn shapes are not called blank', async ({ page }) => {
+  const pdf = await PDFDocument.create();
+  const font = await pdf.embedFont(StandardFonts.Helvetica);
+  const scan = pdf.addPage([1000, 760]);
+  scan.drawImage(await pdf.embedPng(readFileSync('public/samples/workshop-instructions-scan.png')), { x: 0, y: 0, width: 1000, height: 720 });
+  scan.drawText('Received by the records office, page 1 of 1', { x: 40, y: 735, size: 14, font });
+  pdf.addPage([595, 842]).drawRectangle({ x: 100, y: 300, width: 300, height: 200 });
+  await page.goto('./');
+  await addFiles(page, [{ name: 'stamped.pdf', buffer: Buffer.from(await pdf.save()) }]);
+  await expect(row(page, 'stamped')).toContainText('Needs review', { timeout: 30_000 });
+  await page.getByRole('link', { name: 'stamped' }).click();
+  await expect(page.locator('.blocks')).toContainText('Distribute the materials.');
+  await page.getByRole('link', { name: 'Next' }).click();
+  await expect(page.getByText('Text on this page could not be read.')).toBeVisible();
+});

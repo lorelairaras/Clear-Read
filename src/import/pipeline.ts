@@ -4,7 +4,7 @@ import { isWorking } from '../domain/state';
 import type { DocumentRecord, PageRecord } from '../domain/types';
 import * as store from '../storage/repository';
 import { toParts } from './text';
-import { decodeText, detectFormat, hashBytes, ImportError, MAX_FILE_BYTES, type ImportErrorCode } from './validate';
+import { checkZip, decodeText, detectFormat, hashBytes, ImportError, MAX_FILE_BYTES, type ImportErrorCode } from './validate';
 
 const running = new Map<string, AbortController>();
 /** One lock per run, not per document, so a stopped run can never hold up the next one. */
@@ -25,6 +25,7 @@ export async function addFile(file: File, options: { sample?: boolean; title?: s
   const buffer = await file.arrayBuffer();
   const bytes = new Uint8Array(buffer);
   const { format, mimeType } = detectFormat(file.name, bytes);
+  if (format === 'docx') await checkZip(bytes);
   const contentHash = await hashBytes(bytes);
   const existing = await store.findByHash(contentHash);
   if (existing) return { id: existing.id, duplicate: true };
@@ -47,6 +48,7 @@ export async function addFile(file: File, options: { sample?: boolean; title?: s
 interface Reading { pages: PageRecord[]; hasRealPages: boolean; warnings: string[] }
 interface JobContext { signal: AbortSignal; ocrStarts: () => Promise<void>; progress: (done: number, total: number) => Promise<void> }
 
+const countLetters = (text: string) => text.replace(/\s/g, '').length;
 const stopIfCancelled = (signal: AbortSignal) => {
   if (signal.aborted) throw new DOMException('cancelled', 'AbortError');
 };
@@ -70,7 +72,7 @@ async function withOcr<T>(signal: AbortSignal, work: (worker: Worker) => Promise
 }
 
 async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
-  const { openPdf, pageText, hasPicture, renderPage } = await import('./pdf');
+  const { openPdf, pageText, drawn, renderPage } = await import('./pdf');
   const pdf = await openPdf(data);
   const pages: PageRecord[] = [];
   const scans: number[] = [];
@@ -81,8 +83,10 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
       let record: PageRecord;
       try {
         const text = await pageText(page);
-        const thin = text.replace(/\s/g, '').length < 20;
-        const scan = thin && (await hasPicture(page));
+        // A scan can carry a line or two of real text, such as a stamp or a page number.
+        const letters = countLetters(text);
+        const { anything, picture } = letters < 200 ? await drawn(page) : { anything: false, picture: 0 };
+        const scan = letters < 20 ? anything : picture > 0.3;
         if (scan) scans.push(number);
         record = { number, text, status: text ? 'read' : 'blank', method: 'text-layer', uncertainWords: [] };
       } catch {
@@ -102,9 +106,12 @@ async function readPdf(data: ArrayBuffer, job: JobContext): Promise<Reading> {
           stopIfCancelled(job.signal);
           try {
             await renderPage(await pdf.getPage(number), canvas, 1800);
-            pages[number - 1] = await recognize(worker, number, canvas);
+            const recognized = await recognize(worker, number, canvas);
+            const layer = pages[number - 1]!.text;
+            // Never swap real text for less text. Part of the page is still a picture, so ask for a check.
+            pages[number - 1] = countLetters(recognized.text) >= countLetters(layer) ? recognized : { ...pages[number - 1]!, status: 'uncertain' };
           } catch {
-            pages[number - 1] = { number, text: '', status: 'unread', method: 'ocr', uncertainWords: [] };
+            pages[number - 1] = { ...pages[number - 1]!, status: 'unread' };
           }
           await job.progress(index + 1, scans.length);
         }

@@ -2,7 +2,7 @@ import { Bookmark } from 'lucide-react';
 import { useState } from 'react';
 import type { MarkKind, MarkRecord } from '../domain/types';
 import { deleteMark, listDocuments, listMarks, saveMark } from '../storage/repository';
-import { NoteDialog } from './Blocks';
+import { documentLang, NoteDialog } from './Blocks';
 import { Await, useAnnounce } from './components';
 import { usePageTitle, useStored } from './hooks';
 import { useT } from './i18n';
@@ -35,7 +35,7 @@ export function Saved() {
                 return (
                   <li key={mark.id}>
                     <p className="muted">{t(`m_${mark.kind}`)} · {document.title} · {t(document.hasRealPages ? 'page' : 'part')} {mark.page}{mark.version !== document.currentVersion && ` · ${t('fromVersion', { n: mark.version })}`}</p>
-                    <blockquote><a href={href('read', document.id, { page: mark.page, s: mark.segmentId, v: mark.version === document.currentVersion ? null : mark.version })}>{mark.quote}</a></blockquote>
+                    <blockquote lang={documentLang(document)}><a href={href('read', document.id, { page: mark.page, s: mark.segmentId, v: mark.version === document.currentVersion ? null : mark.version })}>{mark.quote}</a></blockquote>
                     {mark.note && <p className="note-text">{mark.note}</p>}
                     <div className="actions small">{mark.kind === 'note' && <button type="button" onClick={() => setEditing(mark)}>{t('editNote')}</button>}<button type="button" onClick={() => void deleteMark(mark.id).then(() => announce(t('markRemoved')))}>{t('deleteMark')}<span className="sr-only">: {mark.quote.slice(0, 50)}</span></button></div>
                   </li>

@@ -17,6 +17,9 @@ export function groupBlocks(segments: readonly Segment[]): Block[] {
   return blocks;
 }
 
+/** The page can be in one language and the document in another. Screen readers need both. */
+export const documentLang = (document: DocumentRecord) => (document.language === 'fil' ? 'fil' : 'en');
+
 interface Shared {
   document: DocumentRecord;
   version: number;
@@ -39,17 +42,17 @@ export const PageBlocks = memo(function PageBlocks({ blocks, ...shared }: Shared
     while (blocks[at + 1]?.kind === block.kind) group.push(blocks[(at += 1)]!);
     out.push(block.kind === 'item'
       ? <ul className="items" key={block.index}>{group.map((item) => <li key={item.index} className={/^[\da-z]{1,5}[.)]\s/i.test(item.segments[0]!.text) ? 'numbered' : ''}><BlockRow block={item} {...shared} /></li>)}</ul>
-      : <Table key={block.index} rows={group.map((row) => row.segments[0]!)} />);
+      : <Table key={block.index} lang={documentLang(shared.document)} rows={group.map((row) => row.segments[0]!)} />);
   }
   return <>{out}</>;
 });
 
-function Table({ rows }: { rows: Segment[] }) {
+function Table({ rows, lang }: { rows: Segment[]; lang: string }) {
   const [head, ...body] = rows.map((row) => ({ id: row.id, cells: row.text.split(' | ') }));
   return (
     // The scroll area takes focus so that a wide table can be read with the keyboard.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-    <div className="table-scroll reading-text" tabIndex={0} role="group">
+    <div lang={lang} className="table-scroll reading-text" tabIndex={0} role="group">
       <table><thead><tr data-segment={head!.id}>{head!.cells.map((cell, index) => <th key={index} scope="col">{cell}</th>)}</tr></thead>
         <tbody>{body.map((row) => <tr key={row.id} data-segment={row.id}>{row.cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody></table>
     </div>
@@ -60,10 +63,11 @@ function BlockRow({ block, ...shared }: Shared & { block: Block }) {
   const { t, language } = useContext(LanguageContext);
   const [open, setOpen] = useState(false);
   const { view, plain, marks, speaking, located } = shared;
+  const lang = documentLang(shared.document);
   if (block.kind === 'heading') {
     const Tag = `h${Math.min(6, block.level + 1)}` as 'h2';
     const segment = block.segments[0]!;
-    return <Tag className={`doc-heading ${located === segment.id ? 'located' : ''}`} data-segment={segment.id} tabIndex={-1}>{segment.text}</Tag>;
+    return <Tag className={`doc-heading ${located === segment.id ? 'located' : ''}`} data-segment={segment.id} tabIndex={-1} lang={lang}>{segment.text}</Tag>;
   }
   const changed = block.segments.some((segment) => plain.get(segment.id)?.status === 'reworded');
   const look = (segment: Segment) => [
@@ -72,9 +76,8 @@ function BlockRow({ block, ...shared }: Shared & { block: Block }) {
     speaking === segment.id && 'speaking', located === segment.id && 'located',
   ].filter(Boolean).join(' ');
   const sentences = (simple: boolean, main: boolean) => block.segments.map((segment) => (
-    <span key={segment.id} data-segment={main ? segment.id : undefined} tabIndex={main ? -1 : undefined} className={look(segment)}>{simple ? plain.get(segment.id)!.lines.join(' ') : segment.text}{' '}</span>
+    <span key={segment.id} data-segment={main ? segment.id : undefined} tabIndex={main ? -1 : undefined} className={look(segment)}>{simple ? plain.get(segment.id)!.text : segment.text}{' '}</span>
   ));
-  const lang = shared.document.language === 'fil' ? 'fil' : 'en';
   const id = `source-${block.segments[0]!.id.replace('.', '-')}`;
   const count = marks.filter((mark) => block.segments.some((segment) => segment.id === mark.segmentId)).length;
   return (
@@ -110,10 +113,9 @@ function SourceDetails({ block, document, version, plain, marks }: Shared & { bl
           const has = (kind: MarkKind) => marks.some((mark) => mark.segmentId === segment.id && mark.kind === kind);
           return (
             <li key={segment.id}>
-              <blockquote>{segment.text}</blockquote>
-              {simple.status === 'reworded' && <p><strong>{t('shownAs')}:</strong> {simple.lines.join(' ')}</p>}
+              <blockquote lang={documentLang(document)}>{segment.text}</blockquote>
+              {simple.status === 'reworded' && <p><strong>{t('shownAs')}:</strong> {simple.text}</p>}
               {simple.status === 'reworded' && simple.changes.length > 0 && <p className="changes"><strong>{t('changed')}:</strong> {simple.changes.map(([from, to], index) => <span key={index}>“{from}” {t('becomes')} “{to}”</span>)}</p>}
-              {simple.lines.length > 1 && <p>{t('brokenUp')}</p>}
               <p className="muted">{t(`status_${simple.status}`, { problems: simple.problems.map((problem) => t(`p_${problem}`)).join(', ') })}</p>
               {marks.filter((mark) => mark.segmentId === segment.id && mark.kind === 'note').map((mark) => <p key={mark.id} className="note-text">{mark.note}</p>)}
               <div className="actions small">
@@ -127,7 +129,7 @@ function SourceDetails({ block, document, version, plain, marks }: Shared & { bl
         })}
       </ol>
       {noteFor && <NoteDialog quote={noteFor.text} onClose={() => setNoteFor(null)} onSave={async (note) => { await saveMark({ ...newMark(document.id, version, noteFor, 'note'), note }); setNoteFor(null); announce(t('noteSaved')); }} />}
-      {reportFor && <ReportDialog segment={reportFor} shown={plain.get(reportFor.id)!.lines.join(' ')} documentId={document.id} version={version} onClose={() => setReportFor(null)} />}
+      {reportFor && <ReportDialog segment={reportFor} shown={plain.get(reportFor.id)!.text} documentId={document.id} version={version} onClose={() => setReportFor(null)} />}
     </div>
   );
 }
@@ -147,7 +149,7 @@ export function NoteDialog({ quote, initial = '', onClose, onSave }: { quote: st
     else setError(true);
   };
   return (
-    <Dialog title={t(initial ? 'editNote' : 'note')} onClose={onClose}>
+    <Dialog title={t(initial ? 'editNote' : 'note')} onClose={onClose} unsaved={note !== initial}>
       <form onSubmit={submit}>
         <blockquote>{quote}</blockquote>
         <label className="field"><span>{t('noteLabel')}</span><textarea rows={5} maxLength={5000} value={note} aria-invalid={error} aria-describedby="note-error" onChange={(event) => { setNote(event.target.value); setError(false); }} /></label>
@@ -171,7 +173,7 @@ function ReportDialog({ segment, shown, documentId, version, onClose }: { segmen
     announce(t('reportSaved'));
   };
   return (
-    <Dialog title={t('reportTitle')} onClose={onClose}>
+    <Dialog title={t('reportTitle')} onClose={onClose} unsaved={comment !== ''}>
       <form onSubmit={submit}>
         <label className="field"><span>{t('reportKind')}</span><select value={kind} onChange={(event) => setKind(event.target.value as ReportKind)}>{REPORT_KINDS.map((value) => <option key={value} value={value}>{t(`rk_${value}`)}</option>)}</select></label>
         <label className="field"><span>{t('reportComment')}</span><textarea rows={3} maxLength={2000} value={comment} onChange={(event) => setComment(event.target.value)} /></label>

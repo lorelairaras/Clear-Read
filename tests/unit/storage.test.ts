@@ -47,7 +47,36 @@ describe('runs and versions', () => {
   });
 });
 
+describe('stopping a repeat read', () => {
+  it('puts a readable document back the way it was', async () => {
+    await add('a');
+    await store.startJob('a', 'job-1');
+    await store.advanceJob('a', 'job-1', { state: 'extracting' });
+    await finish('a', 'job-1', 'One.');
+    await store.startJob('a', 'job-2');
+    await store.cancelJob('a');
+    expect(await store.getDocument('a')).toMatchObject({ state: 'ready', currentVersion: 1 });
+  });
+});
+
 describe('backup', () => {
+  it('cannot replace a note that is already here', async () => {
+    const mark = (documentId: string, note: string) => ({ id: 'm1', documentId, version: 1, page: 1, segmentId: 'p1.1', quote: 'One.', kind: 'note' as const, note, createdAt: '2027-01-01', updatedAt: '2027-01-01' });
+    await add('b');
+    await store.startJob('b', 'job-1');
+    await store.advanceJob('b', 'job-1', { state: 'extracting' });
+    await finish('b', 'job-1', 'One.');
+    await store.saveMark(mark('b', 'REPLACED'));
+    const hostile = JSON.stringify(await makeBackup());
+    await store.deleteEverything();
+    await add('a');
+    await store.saveMark(mark('a', 'MY NOTE'));
+    await restoreBackup(hostile);
+    expect((await store.listMarks()).map((item) => item.note).sort()).toEqual(['MY NOTE', 'REPLACED']);
+    const empty = JSON.parse(hostile);
+    empty.versions[0].pages = [];
+    await expect(restoreBackup(JSON.stringify(empty))).rejects.toThrow('backup-invalid');
+  });
   it('returns the original bytes and never replaces newer work', async () => {
     await add('a');
     await store.startJob('a', 'job-1');

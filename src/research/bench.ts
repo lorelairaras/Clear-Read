@@ -21,6 +21,8 @@ export type Method = (typeof METHODS)[number];
 
 export interface Score { hits: number; total: number }
 export const METRICS = ['factsKept', 'itemsFaithful', 'sentencesReworded', 'detailsFound', 'detailsWronglyAdded', 'answerFirst', 'answerInThree', 'didNotClaimAnswer'] as const;
+/** These do not depend on the wording method, so comparing two methods on them says nothing. */
+export const SHARED_METRICS: readonly Metric[] = ['detailsFound', 'detailsWronglyAdded', 'answerFirst', 'answerInThree', 'didNotClaimAnswer'];
 export type Metric = (typeof METRICS)[number];
 
 export interface Finding { itemId: string; lang: string; area: 'fidelity' | 'details' | 'questions'; category: string; source: string; output: string; problem: string }
@@ -39,19 +41,30 @@ export interface RunRecord {
 }
 
 /** Raised when a score is counted differently. Runs with different scoring are not comparable. */
-export const SCORING_VERSION = '1.1.0';
+export const SCORING_VERSION = '2.0.0';
 
 const toSegments = (texts: readonly string[]): Segment[] =>
   texts.map((text, index) => ({ id: `p1.${index + 1}`, page: 1, block: index, kind: 'text', level: 0, text, section: '' }));
 
 const normal = (text: string) => text.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
 
+/** Finds a phrase, but not a number inside a longer number: "PHP 250" is not in "PHP 2500", but it is "PHP 250.00". */
+export function says(text: string, phrase: string): boolean {
+  const wanted = normal(phrase);
+  for (let at = text.indexOf(wanted); at >= 0; at = text.indexOf(wanted, at + 1)) {
+    const before = text.slice(0, at);
+    const after = text.slice(at + wanted.length);
+    if (!(/^\d/.test(wanted) && /\d[.,]?$/.test(before)) && !(/\d$/.test(wanted) && /^(?:\d|[.,]\d)/.test(after) && !/^\.00(?!\d)/.test(after))) return true;
+  }
+  return false;
+}
+
 export function rewrite(source: string, method: Method): { text: string; reworded: number; sentences: number } {
   const sentences = toSegments(splitSentences(source));
   if (method === 'original') return { text: source, reworded: 0, sentences: sentences.length };
   const language = detectLanguage(source);
   const plain = sentences.map((sentence) => plainSentence(sentence, language, { check: method === 'checked' }));
-  return { text: plain.flatMap((item) => item.lines).join(' '), reworded: plain.filter((item) => item.status === 'reworded').length, sentences: sentences.length };
+  return { text: plain.map((item) => item.text).join(' '), reworded: plain.filter((item) => item.status === 'reworded').length, sentences: sentences.length };
 }
 
 export function evaluate(corpus: Corpus, method: Method): Pick<RunRecord, 'scores' | 'byLanguage' | 'findings'> {
@@ -66,8 +79,8 @@ export function evaluate(corpus: Corpus, method: Method): Pick<RunRecord, 'score
   for (const item of corpus.fidelity) {
     const { text, reworded, sentences } = rewrite(item.source, method);
     const output = normal(text);
-    const missing = item.mustKeep.filter((forms) => !forms.some((form) => output.includes(normal(form))));
-    const wrong = item.mustNotSay.filter((phrase) => output.includes(normal(phrase)));
+    const missing = item.mustKeep.filter((forms) => !forms.some((form) => says(output, form)));
+    const wrong = item.mustNotSay.filter((phrase) => says(output, phrase));
     item.mustKeep.forEach((forms) => count('factsKept', !missing.includes(forms)));
     const faithful = !missing.length && !wrong.length;
     count('itemsFaithful', faithful);

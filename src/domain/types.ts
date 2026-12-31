@@ -167,6 +167,7 @@ export interface CheckedClaim {
 
 export type MeaningProblem =
   | 'number'
+  | 'address'
   | 'unit'
   | 'negation'
   | 'obligation'

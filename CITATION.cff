@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: ClearRead
+abstract: A reading app that shows complicated documents in simpler words beside the original, on the reader's own device.
+type: software
+authors:
+  - family-names: Raras
+    given-names: Lorelai
+version: 1.0.0-rc.1
+repository-code: https://github.com/lorelairaras/Clear-Read

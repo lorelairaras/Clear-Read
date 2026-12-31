@@ -27,6 +27,8 @@ const SIGNALS: readonly (readonly [Signal | null, RegExp])[] = [
   ['pending', /\bnot yet\b|\b(?:has|have) yet to\b|\bto be announced\b|\bhindi pa\b|\bwala pa(?:ng)?\b/g],
   ['only', /\bonly\b|\bsolely\b|\bexclusively\b|\blamang\b|\btanging\b/g],
   ['noDuty', /\b(?:shall|will|must)?\s*not (?:be )?(?:required|mandatory|compulsory|necessary)(?: to)?\b|\bneed not\b|\b(?:do|does|did) not (?:need|have) to\b|\b(?:hindi|di) (?:na )?(?:kailangan|kailangang|kinakailangan|kinakailangang|obligado)\b/g],
+  // "No employee is required to" frees people from a duty. It does not forbid anything.
+  ['noDuty', /\b(?:no one|no|nobody|none|neither|nor)\b(?:(?!\b(?:but|and|if)\b)[^.;:¦]){0,80}?\b(?:shall be required|required|obliged|obligated|(?:has|have|need|needs) to)\b|\b(?:walang|wala)\b[^.;:¦]{0,60}?\b(?:kinakailangang?|kailangang?|obligadong?)\b/g],
   // "may not", "must not" and "is not allowed to" all forbid something.
   ['forbid', /\bcannot\b|\b(?:shall|will|must) not be (?:allowed|permitted)(?: to)?\b|\b(?:is|are) not (?:allowed|permitted)(?: to)?\b|\b(?:must|shall|may|can) not\b|\bnot (?:allowed|permitted)\b|\b(?:prohibited|forbidden)\b|\bhindi (?:maaari|maaaring|puwede|puwedeng|pwede|pwedeng|dapat|pinapayagan|pinahihintulutan)\b|\b(?:huwag|bawal|ipinagbabawal)\b/g],
   ['not', /\b(?:not|no|never|none|without|neither|nor)\b|n['’]t\b|\b(?:hindi|wala|walang)\b/g],
@@ -124,6 +126,15 @@ export function names(text: string): Set<string> {
   return found;
 }
 
+const ADDRESS = /[^\s<>()"“”]*(?:@|:\/\/|\bwww\.)[^\s<>()"“”]*|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|gov|edu|ph|info|io|example)\b[^\s<>()"“”]*/gi;
+/** Where email and web addresses are. One changed letter could send private papers to a stranger. */
+export const addressRanges = (text: string) => [...text.matchAll(ADDRESS)].map((match) => [match.index, match.index + match[0].length] as const);
+const addresses = (text: string) => (text.match(ADDRESS) ?? []).map((value) => value.replace(/[.,;:!?]+$/, '').toLowerCase()).sort().join(' ');
+
+/** Numbers in reading order, so two amounts cannot trade places unnoticed. */
+const sequence = (text: string, words: boolean) =>
+  (text.toLowerCase().match(new RegExp(words ? `\\d[\\d,.:/-]*|${NUMBER_WORD.source}` : '\\d[\\d,.:/-]*', 'g')) ?? []).map(cleanNumber).join(' ');
+
 const differs = (a: Set<string>, b: Set<string>) => a.size !== b.size || [...a].some((value) => !b.has(value));
 
 export interface CompareOptions {
@@ -137,7 +148,9 @@ export function compareMeaning(source: string, output: string, options: CompareO
   const sourceNumbers = options.translated ? digits(numbers(source)) : numbers(source);
   const outputNumbers = options.translated ? digits(numbers(output)) : numbers(output);
   if (differs(sourceNumbers, outputNumbers)) problems.add('number');
+  if (sequence(source, !options.translated) !== sequence(output, !options.translated)) problems.add('number');
   if (differs(units(source), units(output))) problems.add('unit');
+  if (addresses(source) !== addresses(output)) problems.add('address');
 
   const before = signals(source);
   const after = signals(output);

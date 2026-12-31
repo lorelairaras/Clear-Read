@@ -71,9 +71,10 @@ test('works with the keyboard only', async ({ page, isMobile }) => {
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Simplified' })).toBeChecked();
   await page.getByRole('button', { name: 'Focus' }).press('Enter');
-  await expect(page.getByRole('button', { name: 'Leave focus' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Leave focus' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Reading settings' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Focus', exact: true })).toBeFocused();
 });
 
 test('Filipino menus set the page language and keep document text in its own language', async ({ page }) => {
@@ -84,4 +85,14 @@ test('Filipino menus set the page language and keep document text in its own lan
   await expect(page.locator('html')).toHaveAttribute('lang', 'fil');
   await expect(page.locator('.source-text').first()).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('link', { name: 'Mga dokumento', exact: true })).toBeVisible();
+});
+
+test('headings, tables and key details of a Filipino document are marked as Filipino', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: /Filipino\)/ }).click();
+  await page.getByRole('link', { name: /^Gabay sa/ }).click();
+  await expect(page.locator('.doc-heading').first()).toHaveAttribute('lang', 'fil');
+  await expect(page.locator('.outline ol')).toHaveAttribute('lang', 'fil');
+  await page.getByRole('button', { name: 'Key details', exact: true }).click();
+  await expect(page.locator('.passages li p').first()).toHaveAttribute('lang', 'fil');
 });

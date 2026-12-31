@@ -34,7 +34,7 @@ function Data() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ text: string; bad: boolean } | null>(null);
   const stored = useStored(async () => ({ reports: await listReports(), used: (await navigator.storage?.estimate?.())?.usage ?? 0 }), 'data');
-  const work = async (action: () => Promise<string | null>) => {
+  const work = async (action: () => Promise<string | null>, failed: Key = 'be_other') => {
     setBusy(true);
     setMessage(null);
     try {
@@ -42,7 +42,7 @@ function Data() {
       if (text) setMessage({ text, bad: false });
     } catch (error) {
       const key = `be_${(error as Error).message}`;
-      setMessage({ text: t((['be_backup-unreadable', 'be_backup-invalid', 'be_backup-incomplete'].includes(key) ? key : 'be_other') as Key), bad: true });
+      setMessage({ text: t((['be_backup-unreadable', 'be_backup-invalid', 'be_backup-incomplete'].includes(key) ? key : failed) as Key), bad: true });
     } finally {
       setBusy(false);
     }
@@ -55,7 +55,7 @@ function Data() {
         <>
           <p className="muted">{t('storageUsed', { used: megabytes(used) })}</p>
           <div className="actions">
-            <button type="button" disabled={busy} onClick={() => void work(async () => { saveFile(`clearread-backup-${today()}.json`, JSON.stringify(await makeBackup()), 'application/json'); return null; })}>{t('backup')}</button>
+            <button type="button" disabled={busy} onClick={() => void work(async () => { saveFile(`clearread-backup-${today()}.json`, JSON.stringify(await makeBackup()), 'application/json'); return null; }, 'backupFailed')}>{t('backup')}</button>
             <button type="button" disabled={busy} onClick={() => input.current?.click()}>{t('restore')}</button>
             <input ref={input} type="file" accept=".json,application/json" className="sr-only" tabIndex={-1} aria-label={t('restore')} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void work(async () => { const { added, skipped } = await restoreBackup(await file.text()); return t('restored', { added, skipped }); }); }} />
           </div>
@@ -68,7 +68,7 @@ function Data() {
       <div role="alert">{message?.bad && <Notice tone="warn">{message.text}</Notice>}</div>
       <button type="button" className="danger-text" onClick={() => setConfirming(true)}>{t('deleteAll')}</button>
       {confirming && <Confirm title={t('deleteAllTitle')} body={t('deleteAllBody')} action={t('deleteAll')} onClose={() => setConfirming(false)}
-        onConfirm={() => { setConfirming(false); void (async () => { for (const document of await listDocuments()) if (isWorking(document.state)) await cancelProcessing(document.id); await deleteEverything(); announce(t('deletedAll')); })(); }} />}
+        onConfirm={() => { setConfirming(false); void work(async () => { for (const document of await listDocuments()) if (isWorking(document.state)) await cancelProcessing(document.id); await deleteEverything(); announce(t('deletedAll')); return null; }, 'deleteFailed'); }} />}
     </section>
   );
 }
@@ -83,7 +83,8 @@ function LocalModel() {
     try {
       const names = await listModels();
       setModels(names);
-      if (names.length && !names.includes(prefs.model)) setPrefs({ model: names[0]! });
+      // The reader chooses. Nothing is picked for them.
+      if (!names.includes(prefs.model)) setPrefs({ model: '' });
     } catch (failure) {
       setModels(null);
       setError(failure instanceof ModelError ? failure.code : 'unreachable');
@@ -99,7 +100,7 @@ function LocalModel() {
           <button type="button" onClick={() => void find()}>{t('modelFind')}</button>
           <div role="alert">{error && <Notice tone="warn">{t(`me_${error}`)}</Notice>}</div>
           <div role="status">{models && !models.length && <p>{t('modelNone')}</p>}{!models && prefs.model && <p>{t('modelChosen', { model: prefs.model })}</p>}</div>
-          {models && models.length > 0 && <label className="field short"><span>{t('modelChoose')}</span><select value={prefs.model} onChange={(event) => setPrefs({ model: event.target.value })}>{models.map((name) => <option key={name}>{name}</option>)}</select></label>}
+          {models && models.length > 0 && <label className="field short"><span>{t('modelChoose')}</span><select value={prefs.model} onChange={(event) => setPrefs({ model: event.target.value })}><option value="">{t('modelPick')}</option>{models.map((name) => <option key={name}>{name}</option>)}</select></label>}
         </>
       )}
     </section>

@@ -33,12 +33,18 @@ async function call(path: string, init: RequestInit, limit: number, signal?: Abo
 }
 
 export async function listModels(): Promise<string[]> {
-  const reply = (await call('/api/tags', {}, 5000)) as { models?: { name?: unknown }[] };
+  const reply = (await call('/api/tags', {}, 5000)) as { models?: { name?: unknown; remote_host?: unknown; remote_model?: unknown }[] };
   if (!Array.isArray(reply?.models)) throw new ModelError('bad-reply');
-  return reply.models.map((model) => model.name).filter((name): name is string => typeof name === 'string');
+  // Some models in the list run on an online service and only pass text through this computer.
+  return reply.models
+    .filter((model) => !model.remote_host && !model.remote_model)
+    .map((model) => model.name)
+    .filter((name): name is string => typeof name === 'string' && !/(?:^|[:/-])cloud\b/i.test(name));
 }
 
 export async function explainWithModel(model: string, segments: readonly Segment[], sourceLanguage: string, target: 'en' | 'fil', signal: AbortSignal): Promise<CheckedReply> {
+  // Checked again each time, because the saved name may now belong to an online model.
+  if (!(await listModels()).includes(model)) throw new ModelError('refused');
   const body = JSON.stringify({ model, stream: false, format: replyJsonSchema, options: { temperature: 0 }, messages: buildMessages(segments, target) });
   const reply = (await call('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }, REPLY_LIMIT_MS, signal)) as { message?: { content?: unknown } };
   const content = reply?.message?.content;

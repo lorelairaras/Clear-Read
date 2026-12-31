@@ -132,3 +132,34 @@ test.describe('offline', () => {
     await expect(page.locator('.source-text').first()).toBeVisible();
   });
 });
+
+test('an open note survives a correction made in another tab', async ({ page, context }) => {
+  await openGuide(page);
+  await page.locator('.block').first().getByRole('button', { name: /^Source and notes/ }).click();
+  await page.getByRole('button', { name: /^Add a note:/ }).first().click();
+  await page.getByLabel('Your note').fill('My long note');
+  const other = await context.newPage();
+  await other.goto(page.url().replace(/#\/read\/([^?]+).*/, '#/review/$1?page=1'));
+  await other.getByRole('textbox', { name: /Text of Part 1/ }).fill('Changed.');
+  await other.getByRole('button', { name: 'Save correction' }).click();
+  await expect(other.getByText('Saved as text version 2.')).toBeVisible();
+  await expect(page.getByText('You are reading text version 1, not the newest.')).toBeAttached();
+  await expect(page.getByLabel('Your note')).toHaveValue('My long note');
+  page.once('dialog', (dialog) => void dialog.dismiss());
+  await page.keyboard.press('Escape');
+  await expect(page.getByLabel('Your note')).toHaveValue('My long note');
+  await page.getByRole('dialog').getByRole('button', { name: 'Save' }).click();
+  await expect(page.locator('.note-text')).toHaveText('My long note');
+  await page.getByRole('link', { name: 'Go to the newest version' }).click();
+  await expect(page.locator('.source-text').first()).toContainText('Changed.');
+});
+
+test('a broken link and a failed backup are explained', async ({ page }) => {
+  await page.goto('./#/read/%');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await addGuide(page);
+  await page.goto('./#/settings');
+  await page.evaluate(() => { JSON.stringify = () => { throw new RangeError('Invalid string length'); }; });
+  await page.getByRole('button', { name: 'Save a backup' }).click();
+  await expect(page.getByText('The backup could not be saved. Nothing was changed.')).toBeVisible();
+});

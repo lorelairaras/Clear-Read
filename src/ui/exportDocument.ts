@@ -18,7 +18,7 @@ export function buildExport(document: DocumentRecord, version: VersionRecord, ma
     const changed = segments.filter((segment) => segment.page === page.number).map((segment) => ({ segment, plain: plainSentence(segment, document.language) })).filter(({ plain }) => plain.status === 'reworded');
     if (changed.length) {
       lines.push('', `### ${t('simplified')}`, '');
-      for (const { segment, plain } of changed) lines.push(`- ${t('original')}: ${segment.text}`, `  ${t('simplified')}: ${plain.lines.join(' ')}`);
+      for (const { segment, plain } of changed) lines.push(`- ${t('original')}: ${segment.text}`, `  ${t('simplified')}: ${plain.text}`);
     }
   }
   if (marks.length) {

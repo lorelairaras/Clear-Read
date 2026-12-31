@@ -57,6 +57,7 @@ function PageEditor({ document, version, page, label }: { document: DocumentReco
   const [base, setBase] = useState({ version: version.version, text: page.text });
   const [text, setText] = useState(page.text);
   const [error, setError] = useState<Key | null>(null);
+  const [saving, setSaving] = useState(false);
   const dirty = text !== base.text;
   useEffect(() => {
     if (!dirty) { setBase({ version: version.version, text: page.text }); setText(page.text); }
@@ -71,9 +72,11 @@ function PageEditor({ document, version, page, label }: { document: DocumentReco
     return () => { window.removeEventListener('beforeunload', warn); setGuard(null); };
   }, [dirty, t]);
   const save = async () => {
+    setSaving(true);
     const clean = text.replace(/\r\n?/g, '\n').trimEnd();
     const pages = version.pages.map((item): PageRecord => item.number === page.number ? { ...item, text: clean, status: clean.trim() ? 'read' : 'blank', method: 'corrected', uncertainWords: [] } : item);
     const result = await addVersion(document.id, { reason: 'corrected', note: `${page.number}`, pages, basedOn: base.version, document: { language: detectLanguage(pages.map((item) => item.text).join('\n').slice(0, 20_000)) } }).catch(() => 'failed' as const);
+    setSaving(false);
     if (result === 'saved') {
       setBase({ version: base.version + 1, text: clean });
       setText(clean);
@@ -91,10 +94,10 @@ function PageEditor({ document, version, page, label }: { document: DocumentReco
       <section aria-labelledby="review-text"><h2 id="review-text">{t('extractedText')}</h2>
         {page.status === 'unread' && <Notice tone="warn">{t('unreadPage')}</Notice>}
         {page.uncertainWords.length > 0 && <Notice tone="warn" title={t('uncertainWords')}><ul className="words">{page.uncertainWords.map((word) => <li key={word}><mark>{word}</mark></li>)}</ul></Notice>}
-        <label className="field"><span>{t('textEditor', { label, n: page.number })}</span><textarea rows={16} value={text} aria-describedby="editor-help" onChange={(event) => { setText(event.target.value); setError(null); }} /></label>
+        <label className="field"><span>{t('textEditor', { label, n: page.number })}</span><textarea rows={16} readOnly={saving} value={text} aria-describedby="editor-help" onChange={(event) => { setText(event.target.value); setError(null); }} /></label>
         <p id="editor-help" className="muted">{t('editorHelp')}</p>
         <div role="alert">{error && <Notice tone="warn">{t(error)}</Notice>}</div>
-        <div className="actions"><button type="button" className="primary" disabled={!dirty && !flagged} onClick={() => void save()}>{t(dirty || !flagged ? 'saveCorrection' : 'markCorrect')}</button></div>
+        <div className="actions"><button type="button" className="primary" disabled={saving || (!dirty && !flagged)} onClick={() => void save()}>{t(dirty || !flagged ? 'saveCorrection' : 'markCorrect')}</button></div>
         <p className="muted">{t('saveNote')}</p>
       </section>
     </div>

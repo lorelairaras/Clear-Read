@@ -31,7 +31,6 @@ export function detectFormat(name: string, bytes: Uint8Array): { format: Documen
   else if (starts(bytes, [0x42, 0x4d]) && extension === 'bmp') found = { format: 'image', mimeType: 'image/bmp' };
   else if (starts(bytes, [0x50, 0x4b, 0x03, 0x04])) {
     if (extension !== 'docx') throw new ImportError('unsupported');
-    checkZip(bytes);
     found = { format: 'docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
   } else if (starts(bytes, [0xd0, 0xcf, 0x11, 0xe0])) {
     // Old Office files, and Word files locked with a password, both start this way.
@@ -46,8 +45,11 @@ export function detectFormat(name: string, bytes: Uint8Array): { format: Documen
   throw new ImportError(ACCEPT.includes(`.${extension}`) && extension ? 'mismatch' : 'unsupported');
 }
 
-/** Adds up the unpacked sizes listed in a zip before opening it, to refuse files built to fill memory. */
-export function checkZip(bytes: Uint8Array): void {
+/**
+ * Refuses zip files built to fill memory. The sizes written in a zip can lie, so each part is
+ * unpacked as a stream and counted, and nothing is kept.
+ */
+export async function checkZip(bytes: Uint8Array<ArrayBuffer>, limit = MAX_UNPACKED_BYTES): Promise<void> {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let end = -1;
   for (let at = bytes.length - 22; at >= Math.max(0, bytes.length - 65_557); at -= 1) {
@@ -59,8 +61,26 @@ export function checkZip(bytes: Uint8Array): void {
   let total = 0;
   for (let index = 0; index < count; index += 1) {
     if (at + 46 > bytes.length || view.getUint32(at, true) !== 0x02014b50) throw new ImportError('corrupt');
-    total += view.getUint32(at + 24, true);
-    if (total > MAX_UNPACKED_BYTES) throw new ImportError('unpacks-too-large');
+    if (total + view.getUint32(at + 24, true) > limit) throw new ImportError('unpacks-too-large');
+    const local = view.getUint32(at + 42, true);
+    if (local + 30 > bytes.length || view.getUint32(local, true) !== 0x04034b50) throw new ImportError('corrupt');
+    const start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+    const packed = bytes.subarray(start, start + view.getUint32(at + 20, true));
+    if (view.getUint16(at + 10, true) === 0) total += packed.length;
+    else {
+      const reader = new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      try {
+        for (let part = await reader.read(); !part.done; part = await reader.read()) {
+          total += part.value.length;
+          if (total > limit) break;
+        }
+      } catch {
+        throw new ImportError('corrupt');
+      } finally {
+        void reader.cancel().catch(() => undefined);
+      }
+    }
+    if (total > limit) throw new ImportError('unpacks-too-large');
     at += 46 + view.getUint16(at + 28, true) + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
   }
 }

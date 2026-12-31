@@ -3,10 +3,17 @@ import { useSyncExternalStore } from 'react';
 /** Addresses live after "#" because GitHub Pages can only serve real files. Links can be bookmarked. */
 export interface Route { name: string; id: string; query: URLSearchParams }
 
+const decode = (text: string) => {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+};
 export function parseRoute(hash: string): Route {
   const [path = '', search = ''] = hash.replace(/^#\/?/, '').split('?');
   const [name = '', id = ''] = path.split('/');
-  return { name: name || 'documents', id: decodeURIComponent(id), query: new URLSearchParams(search) };
+  return { name: name || 'documents', id: decode(id), query: new URLSearchParams(search) };
 }
 export const href = (name: string, id = '', query: Record<string, string | number | null | undefined> = {}) => {
   const params = new URLSearchParams(Object.entries(query).filter(([, value]) => value !== null && value !== undefined && value !== '').map(([key, value]) => [key, String(value)]));

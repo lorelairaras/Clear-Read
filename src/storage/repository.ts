@@ -83,13 +83,15 @@ export async function startJob(id: string, jobId: string): Promise<boolean> {
 }
 
 export async function cancelJob(id: string): Promise<boolean> {
-  const tx = (await database()).transaction('documents', 'readwrite');
-  const current = await tx.store.get(id);
+  const tx = (await database()).transaction(['documents', 'versions'], 'readwrite');
+  const documents = tx.objectStore('documents');
+  const current = await documents.get(id);
   const allowed = current && isWorking(current.state);
   if (allowed) {
-    // A document that was readable before stays readable: only the new run is dropped.
-    const state: DocumentState = current.currentVersion > 0 ? 'needs_review' : 'cancelled';
-    await tx.store.put({ ...current, state, jobId: null, progress: null, updatedAt: now() });
+    // A document that was readable before goes back to how it was: only the new run is dropped.
+    const kept = current.currentVersion > 0 ? await tx.objectStore('versions').get([id, current.currentVersion]) : undefined;
+    const state: DocumentState = kept ? (needsReview(kept.pages) ? 'needs_review' : 'ready') : 'cancelled';
+    await documents.put({ ...current, state, jobId: null, progress: null, updatedAt: now() });
   }
   await tx.done;
   if (allowed) announce();

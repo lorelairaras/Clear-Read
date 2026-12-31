@@ -9,6 +9,7 @@ import type { DocumentRecord, MarkRecord, Segment } from '../domain/types';
 import { listModelExplanations, saveModelExplanation } from '../storage/repository';
 import { Notice } from './components';
 import { useT, type Key } from './i18n';
+import { documentLang } from './Blocks';
 import { usePrefs } from './prefs';
 import { href } from './router';
 
@@ -28,9 +29,12 @@ function Place({ segment, document, onShow }: { segment: Pick<Segment, 'id' | 'p
   return <button type="button" className="link place" onClick={() => onShow(segment.page, segment.id)}>{t(document.hasRealPages ? 'page' : 'part')} {segment.page}{segment.section && ` · ${segment.section}`}<span className="sr-only">. {t('showPlace')}: {segment.text.slice(0, 50)}</span></button>;
 }
 
+/** Long documents can have thousands of details. Showing them in steps keeps the page quick. */
+const DETAILS_STEP = 20;
 function Details({ segments, document, onShow }: ToolProps) {
   const t = useT();
   const details = useMemo(() => findDetails(segments), [segments]);
+  const [limits, setLimits] = useState<Record<string, number>>({});
   const byId = useMemo(() => new Map(segments.map((segment) => [segment.id, segment])), [segments]);
   if (!details.length) return <p>{t('detailsNone')}</p>;
   return (
@@ -41,7 +45,8 @@ function Details({ segments, document, onShow }: ToolProps) {
         return items.length > 0 && (
           <details key={kind} open={kind !== 'condition' && kind !== 'contact'}>
             <summary><h3>{t(`k_${kind}`)}</h3><span className="muted">{items.length}</span></summary>
-            <ul className="passages">{items.map((item) => <li key={item.segmentId}><p>{item.text}</p>{item.dateUnclear && <p className="muted">{t('dateUnclear')}</p>}<Place segment={byId.get(item.segmentId)!} document={document} onShow={onShow} /></li>)}</ul>
+            <ul className="passages">{items.slice(0, limits[kind] ?? DETAILS_STEP).map((item) => <li key={item.segmentId}><p lang={documentLang(document)}>{item.text}</p>{item.dateUnclear && <p className="muted">{t('dateUnclear')}</p>}<Place segment={byId.get(item.segmentId)!} document={document} onShow={onShow} /></li>)}</ul>
+            {items.length > (limits[kind] ?? DETAILS_STEP) && <button type="button" onClick={() => setLimits({ ...limits, [kind]: (limits[kind] ?? DETAILS_STEP) + 50 })}>{t('showMore', { n: Math.min(50, items.length - (limits[kind] ?? DETAILS_STEP)) })}</button>}
           </details>
         );
       })}
@@ -187,8 +192,8 @@ function Model({ pageSegments, document, version, onShow }: ToolProps) {
         <>
           <h3>{t('modelClaims')}</h3><p className="muted">{t('modelMade', { model: reply.model })} {t('modelSaved')}</p>
           <ul className="passages">
-            {reply.claims.map((claim, index) => <li key={index}><p lang={target}>{claim.claim}</p>{claim.status === 'uncertain' && <p className="unsure">{t('modelUncertain')}</p>}{claim.sourceSegmentIds.map((id) => byId.get(id) && <Place key={id} segment={byId.get(id)!} document={document} onShow={onShow} />)}</li>)}
-            {reply.withheld.map(({ segmentId }) => byId.get(segmentId) && <li key={segmentId}><p className="muted">{t('modelWithheld')}</p><blockquote>{byId.get(segmentId)!.text}</blockquote><Place segment={byId.get(segmentId)!} document={document} onShow={onShow} /></li>)}
+            {reply.claims.map((claim, index) => <li key={index}><p lang={target}>{claim.claim}</p><p className={claim.status === 'uncertain' ? 'unsure' : 'muted'}>{t(claim.status === 'uncertain' ? 'modelUncertain' : 'modelUnverified')}</p>{claim.sourceSegmentIds.map((id) => byId.get(id) && <Place key={id} segment={byId.get(id)!} document={document} onShow={onShow} />)}</li>)}
+            {reply.withheld.map(({ segmentId }) => byId.get(segmentId) && <li key={segmentId}><p className="muted">{t('modelWithheld')}</p><blockquote lang={documentLang(document)}>{byId.get(segmentId)!.text}</blockquote><Place segment={byId.get(segmentId)!} document={document} onShow={onShow} /></li>)}
           </ul>
         </>
       )}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { comparable, METHODS, METRICS, runBench, type CorpusName, type Method, type Metric, type RunRecord, type Score } from '../research/bench';
+import { comparable, METHODS, METRICS, runBench, SHARED_METRICS, type CorpusName, type Method, type Metric, type RunRecord, type Score } from '../research/bench';
 import { loadCorpus } from '../research/corpora';
 import { deleteRun, listRuns, saveRun } from '../storage/repository';
 import { Await, Notice } from './components';
@@ -13,7 +13,7 @@ const METRIC_LABEL: Record<Metric, [string, string]> = {
   detailsFound: ['Expected key details found', 'details'], detailsWronglyAdded: ['Key details wrongly added (lower is better)', 'kinds checked'],
   answerFirst: ['Right passage shown first', 'answerable questions'], answerInThree: ['Right passage in the first three', 'answerable questions'], didNotClaimAnswer: ['Unanswerable questions not presented as answered', 'unanswerable questions'],
 };
-const percent = ({ hits, total }: Score) => (total ? `${Math.round((hits / total) * 100)}%` : 'no data');
+const percent = ({ hits, total }: Score) => (total ? `${hits === total ? 100 : Math.min(99, Math.round((hits / total) * 100))}%` : 'no data');
 /** 95% Wilson interval. The items are not a random sample, so it shows spread, not certainty. */
 export function interval({ hits, total }: Score): string {
   if (!total) return '';
@@ -58,7 +58,7 @@ export function Research() {
           <label className="field grow"><span>Method</span><select value={method} onChange={(event) => setMethod(event.target.value as Method)}>{METHODS.map((name) => <option key={name} value={name}>{METHOD_LABEL[name]}</option>)}</select></label>
           <button type="button" className="primary" disabled={busy} onClick={() => void run()}>Run the test</button>
         </div>
-        <p className="muted">{corpus === 'development' ? 'The rules were tuned on this set, so its scores are expected to be high.' : 'Written separately from the engine. The question items were scored once before the final matching change, so their score is no longer fully independent.'}</p>
+        <p className="muted">{corpus === 'development' ? 'The rules were tuned on this set, so its scores are expected to be high.' : 'Written separately from the engine. It was scored several times while the engine was being repaired, so it is no longer a fully independent check.'}</p>
         <div role="alert">{failed && <Notice tone="warn">The test could not run. Nothing was saved.</Notice>}</div>
       </section>
       <Await value={runs}>{(list) => <Compare runs={list} />}</Await>
@@ -84,7 +84,7 @@ function Compare({ runs }: { runs: RunRecord[] }) {
               <label className="field grow"><span>Candidate run</span><select value={next ? nextId : ''} onChange={(event) => setNext(event.target.value)}><option value="">Choose a run</option>{runs.map((run) => <option key={run.id} value={run.id}>{runName(run)}</option>)}</select></label>
             </div>
             <div role="status">{status && status !== 'yes' && <Notice tone="warn">{reason[status]}</Notice>}</div>
-            {status === 'yes' && <Scores runs={[base!, next!]} />}
+            {status === 'yes' && <><Scores runs={[base!, next!]} /><p className="muted">Key details and question search work the same way for every method, so they are listed under each saved run and not compared here. The original text always scores 100% for faithfulness, because nothing in it changes.</p></>}
           </>
         )}
       </section>
@@ -107,7 +107,7 @@ function Scores({ runs }: { runs: RunRecord[] }) {
     <div className="table-scroll" tabIndex={0} role="group" aria-label="Scores">
       <table>
         <thead><tr><th scope="col">Measure</th>{runs.map((run, index) => <th scope="col" key={run.id}>{runs.length === 1 ? 'Score' : index ? 'Candidate' : 'Baseline'}</th>)}{runs.length === 2 && <th scope="col">Change</th>}</tr></thead>
-        <tbody>{METRICS.map((metric) => {
+        <tbody>{METRICS.filter((metric) => runs.length === 1 || !SHARED_METRICS.includes(metric)).map((metric) => {
           const change = runs.length === 2 ? runs[1]!.scores[metric].hits - runs[0]!.scores[metric].hits : 0;
           return <tr key={metric}><th scope="row">{METRIC_LABEL[metric][0]}</th>{runs.map((run) => { const score = run.scores[metric]; return <td key={run.id}>{score.hits} of {score.total} {METRIC_LABEL[metric][1]} ({percent(score)}; 95% interval {interval(score)})</td>; })}{runs.length === 2 && <td>{change === 0 ? 'No change' : `${change > 0 ? '+' : '−'}${Math.abs(change)}`}</td>}</tr>;
         })}</tbody>

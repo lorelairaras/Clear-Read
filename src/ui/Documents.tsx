@@ -205,7 +205,7 @@ function Paste({ onClose, onAdd }: { onClose: () => void; onAdd: (file: File, ti
     onAdd(new File([text], `${title}.txt`, { type: 'text/plain' }), title);
   };
   return (
-    <Dialog title={t('pasteTitle')} onClose={onClose} wide>
+    <Dialog title={t('pasteTitle')} onClose={onClose} unsaved={text !== ''} wide>
       <form onSubmit={submit} noValidate>
         <label className="field"><span>{t('pasteName')}</span><input value={name} maxLength={200} placeholder={t('pasteDefault')} onChange={(event) => setName(event.target.value)} /></label>
         <label className="field"><span>{t('pasteText')}</span><textarea rows={10} value={text} aria-invalid={Boolean(error)} aria-describedby="paste-error" onChange={(event) => { setText(event.target.value); setError(null); }} /></label>

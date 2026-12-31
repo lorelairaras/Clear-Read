@@ -34,8 +34,10 @@ export function AnnounceProvider({ children }: { children: ReactNode }) {
 }
 
 /** Uses the browser's own dialog, which keeps focus inside, closes with Escape and returns focus. */
-export function Dialog({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Dialog({ title, onClose, children, wide = false, unsaved = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean; unsaved?: boolean }) {
   const t = useT();
+  // Escape, the backdrop and the close button are easy to hit by accident, so typed text is asked about.
+  const leave = () => { if (!unsaved || window.confirm(t('discard'))) onClose(); };
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
@@ -52,10 +54,10 @@ export function Dialog({ title, onClose, children, wide = false }: { title: stri
   return (
     // Clicking the backdrop is an extra. The close button and Escape do the same job.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <dialog ref={ref} aria-labelledby={id} className={wide ? 'wide' : ''} onCancel={(event) => { if (event.target === ref.current) { event.preventDefault(); onClose(); } }}
-      onMouseDown={(event) => { if (event.target === ref.current) onClose(); }}>
+    <dialog ref={ref} aria-labelledby={id} className={wide ? 'wide' : ''} onCancel={(event) => { if (event.target === ref.current) { event.preventDefault(); leave(); } }}
+      onMouseDown={(event) => { if (event.target === ref.current) leave(); }}>
       <div className="dialog-body">
-        <header><h2 id={id}>{title}</h2><button type="button" className="icon" onClick={onClose} aria-label={t('close')}><X aria-hidden /></button></header>
+        <header><h2 id={id}>{title}</h2><button type="button" className="icon" onClick={leave} aria-label={t('close')}><X aria-hidden /></button></header>
         {children}
       </div>
     </dialog>

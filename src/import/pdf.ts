@@ -89,12 +89,30 @@ export async function pageText(page: PDFPageProxy): Promise<string> {
   return layoutText(items);
 }
 
-/** True when a page with little text shows a picture, which usually means a scan. */
-export async function hasPicture(page: PDFPageProxy): Promise<boolean> {
-  const { OPS } = await import('pdfjs-dist');
+/** Whether anything is drawn on the page, and how much of it the largest picture covers (0 to 1). */
+export async function drawn(page: PDFPageProxy): Promise<{ anything: boolean; picture: number }> {
+  const { OPS, Util } = await import('pdfjs-dist');
   const list = await page.getOperatorList();
-  const painted: number[] = [OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject, OPS.paintImageXObjectRepeat];
-  return list.fnArray.some((operation) => painted.includes(operation));
+  const { width, height } = page.getViewport({ scale: 1, rotation: 0 });
+  const pictures: number[] = [OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject, OPS.paintImageXObjectRepeat];
+  const shapes: number[] = [OPS.constructPath, OPS.shadingFill];
+  let place = [1, 0, 0, 1, 0, 0];
+  const saved: number[][] = [];
+  let anything = false;
+  let picture = 0;
+  list.fnArray.forEach((operation, index) => {
+    const values = list.argsArray[index] as unknown[] | null;
+    if (operation === OPS.save || operation === OPS.paintFormXObjectBegin) saved.push(place);
+    if (operation === OPS.restore || operation === OPS.paintFormXObjectEnd) place = saved.pop() ?? place;
+    if (operation === OPS.transform) place = Util.transform(place, values as number[]);
+    if (operation === OPS.paintFormXObjectBegin && Array.isArray(values?.[0])) place = Util.transform(place, values[0] as number[]);
+    if (pictures.includes(operation)) {
+      anything = true;
+      picture = Math.max(picture, Math.abs(place[0]! * place[3]! - place[1]! * place[2]!) / (width * height));
+    }
+    if (shapes.includes(operation)) anything = true;
+  });
+  return { anything, picture };
 }
 
 export async function renderPage(page: PDFPageProxy, canvas: HTMLCanvasElement, width: number, maxPixels = 8_000_000): Promise<void> {

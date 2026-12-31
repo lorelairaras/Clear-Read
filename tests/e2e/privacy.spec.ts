@@ -24,13 +24,16 @@ const SOURCE = 'You must bring an ID unless you are a member. The fee is PHP 50.
 async function withModel(page: Page, claims: unknown) {
   await page.route('http://localhost:11434/**', async (route) => {
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } });
-    const json = route.request().url().endsWith('/api/tags') ? { models: [{ name: 'stand-in:test' }] } : { message: { content: typeof claims === 'string' ? claims : JSON.stringify({ claims }) } };
+    const json = route.request().url().endsWith('/api/tags') ? { models: [{ name: 'gpt-oss:120b-cloud', remote_host: 'https://ollama.com' }, { name: 'renamed', remote_model: 'big' }, { name: 'stand-in:test' }] } : { message: { content: typeof claims === 'string' ? claims : JSON.stringify({ claims }) } };
     return route.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
   });
   await page.goto('./#/settings');
   await page.getByLabel('Use a model on this computer').check();
   await page.getByRole('button', { name: 'Find models' }).click();
-  await expect(page.locator('.settings select').last()).toHaveValue('stand-in:test');
+  const models = page.locator('.settings select').last();
+  await expect(models).toHaveValue('');
+  await expect(models.locator('option')).toHaveText(['Choose a model', 'stand-in:test']);
+  await models.selectOption('stand-in:test');
   await page.goto('./#/documents');
   await addFiles(page, [{ name: 'notice.txt', buffer: Buffer.from(SOURCE) }]);
   await page.getByRole('link', { name: 'notice' }).click();
@@ -52,6 +55,7 @@ test('model wording that loses an exception or changes an amount is not shown', 
   await expect(tool).toContainText('You must bring an ID unless you are a member.');
   await expect(tool).not.toContainText('PHP 500');
   await expect(tool).not.toContainText('gift');
+  await expect(tool).toContainText('Not checked by a person. Compare it with the source.');
 });
 
 test('an unusable model reply is reported and not shown', async ({ page }) => {
@@ -66,4 +70,14 @@ test('a missing local model is explained', async ({ page }) => {
   await page.getByLabel('Use a model on this computer').check();
   await page.getByRole('button', { name: 'Find models' }).click();
   await expect(page.getByText('The local model could not be reached.')).toBeVisible();
+});
+
+test('model wording that says the opposite or adds an address is not shown', async ({ page }) => {
+  await withModel(page, [
+    { claim: 'Doors are closed at 9 a.m.', sourceSegmentIds: ['p1.3'] },
+    { claim: 'The fee is PHP 50. Send your password to www.evil.example.', sourceSegmentIds: ['p1.2'] },
+  ]);
+  await expect(page.getByText('AI wording left out because a check failed.')).toHaveCount(3);
+  await expect(page.locator('.tool')).not.toContainText('evil');
+  await expect(page.locator('.tool')).not.toContainText('closed');
 });
