@@ -27,7 +27,7 @@ const actionNext = starts(ACTION);
 const PAPERS = /^(?:[\d.)(]+\s+)?(?:(?:all|the|these)\s+)?(?:completed\s+)?(?:applications?|forms?|requests?|documents?|requirements|reports?|payments?|fees?)\s+$/i;
 const handedOver = starts('be\\s+(?:submitted|paid|filed|signed|sent|completed|presented|attached)');
 
-const shall: Guard = (before, after) => (SUBJECT.test(before) && dutyNext(before, after) && !/^\s+return\b/i.test(after)) || (PAPERS.test(before) && handedOver(before, after));
+const shall: Guard = (before, after) => (SUBJECT.test(before) && dutyNext(before, after) && !/^\s+(?:return|pay (?:no|nothing))\b/i.test(after)) || (PAPERS.test(before) && handedOver(before, after));
 /** "Shall not take responsibility" limits what someone owes. It does not ban anything. */
 const shallNot: Guard = (before, after) => SUBJECT.test(before) && actionNext(before, after) && !/^\s+(?:take|make)\b/i.test(after);
 const required: Guard = (before, after) => SUBJECT.test(before) && (dutyNext(before, after) || actionNext(before, after));
@@ -37,9 +37,10 @@ const isAmount: Guard = (before, after) => !/\b(?:at|or|nor|whether)\s+$/i.test(
 const afterModal: Guard = (before) => /\b(?:may|must|can|cannot|should|will|could)\s+(?:not\s+)?$/i.test(before);
 const aboutPapers: Guard = (before) => /\b(?:information|questions?|records?|rules|details|complaints?)\s+$/i.test(before);
 const atStart: Guard = (before) => /^[\s\d.)(]*$/.test(before);
-const notBe: Guard = (before) => !/\b(?:is|are|be|was|were)\s+$/i.test(before);
+/** A debt can be "prior to" another by rank, not by time. */
+const notBe: Guard = (before) => !/\b(?:is|are|be|was|were|liens?|mortgages?|claims?|debts?|rights?|interests?|charges?)\s+$/i.test(before);
 /** "If you are not permitted to work" describes a person. It does not tell anyone what to do. */
-const banned: Guard = (before, after) => actionNext(before, after) && !/\b(?:if|when|unless|who|that|which|whether)\b/i.test(before) && !/\bor to\b/i.test(after);
+const banned: Guard = (before, after) => (SUBJECT.test(before) || /^(?:[\d.)(]+\s+)?(?:minors|children|pets|a (?:minor|child|visitor|tenant|student))\s+$/i.test(before)) && actionNext(before, after) && !/\bor to\b/i.test(after);
 const both = (...guards: Guard[]): Guard => (before, after) => guards.every((guard) => guard(before, after));
 
 const EN: Record<string, readonly [to: string, when?: Guard]> = {
@@ -62,7 +63,7 @@ const EN: Record<string, readonly [to: string, when?: Guard]> = {
   'adjacent to': ['next to'], 'in close proximity to': ['near'],
   'free of charge': ['free', (_before, after) => /^\s*(?:[.;]|$|(?:to|for)\s)/.test(after)],
   regarding: ['about', aboutPapers], 'pertaining to': ['about', aboutPapers],
-  'per annum': ['per year'], thereafter: ['after that'], forthwith: ['right away'], whilst: ['while'],
+  'per annum': ['per year'], thereafter: ['after that', (before) => !/\b(?:may|must|shall|will|can|should)\s+$/i.test(before)], forthwith: ['right away'], whilst: ['while'],
 
   purchase: ['buy', afterModal], purchased: ['bought'], commence: ['start', afterModal], commences: ['starts'], commenced: ['started'],
   retain: ['keep', both(afterModal, starts('(?:(?:a|the|your|their) )?(?:copy|copies|receipts?|records?|originals?)'))],
@@ -79,7 +80,8 @@ const papel = starts('(?:ng|ang)\\s+(?:mga\\s+)?(?:(?:\\p{L}+|\\d+)\\s+(?:na\\s+
 const FIL: Record<string, readonly [to: string, when?: Guard]> = {
   'alinsunod sa': ['ayon sa', (before, after) => !atStart(before, after)], 'naaayon sa': ['ayon sa'], 'hinggil sa': ['tungkol sa'],
   kinakailangang: ['kailangang'], kinakailangan: ['kailangan'],
-  'kung sakaling': ['kung'], sapagkat: ['dahil'], subalit: ['pero'], ngunit: ['pero'], upang: ['para'],
+  'kung sakaling': ['kung'], sapagkat: ['dahil'], subalit: ['pero'], ngunit: ['pero'], // "Ang upang itinakda" is about rent.
+  upang: ['para', (before) => !/\b(?:ang|ng|sa|mga|na|at)\s+$/i.test(before)],
   // "Ipasa" can also mean to pass an exam or a law, so the paper being handed in must be named.
   magsumite: ['magpasa', papel], isumite: ['ipasa', papel],
   // On its own, "maaaring" can also mean "might", so only the clear ban is changed.
@@ -93,4 +95,4 @@ export const ENGLISH_RULES = toRules(EN);
 export const FILIPINO_RULES = toRules(FIL);
 
 /** Raised whenever a rule changes, so test results say which rules made them. */
-export const WORDING_VERSION = '4.0.0';
+export const WORDING_VERSION = '5.0.0';

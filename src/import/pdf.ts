@@ -1,6 +1,6 @@
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { itemNumber, joinLines, startsItem } from './lines';
+import { HARD_GAP, layoutLines, SOFT_GAP, type Cell, type Line } from './layout';
 import { ImportError } from './validate';
 
 const assets = `${import.meta.env.BASE_URL}vendor/pdfjs/`;
@@ -22,73 +22,51 @@ export async function openPdf(data: ArrayBuffer): Promise<PDFDocumentProxy> {
 }
 
 interface Item { str: string; x: number; y: number; size: number; width: number; end: boolean }
-interface Line { text: string; y: number; size: number; x: number; right: number }
 
-/** Joins the pieces of text a PDF stores into lines, paragraphs, headings and list items. */
+/** Groups the pieces of text a PDF stores into lines, then lays them out. Here `y` grows up the page. */
 export function layoutText(items: readonly Item[]): string {
   const lines: Line[] = [];
-  let current: Line | null = null;
-  let lastRight = 0;
+  let line: Line | null = null;
+  let before: Item | null = null;
   for (const item of items) {
-    if (!item.str && !item.end) continue;
-    const sameLine: boolean = current !== null && Math.abs(current.y - item.y) < Math.max(2, current.size * 0.5) && item.x >= lastRight - current.size * 2;
-    // A PDF often fills the space between columns with one wide blank. It is a gap, not a word space.
-    if (item.str && !item.str.trim() && item.width > (current?.size ?? 10) * 1.5) continue;
-    if (item.str) {
-      if (current && sameLine) {
-        const gap = item.x - lastRight;
-        const wide = gap > current.size * 2.5 && item.str.trim() && !current.text.endsWith(' ');
-        const space = gap > current.size * 0.18 && !current.text.endsWith(' ') && !item.str.startsWith(' ');
-        current.text += (wide ? '   ' : space ? ' ' : '') + item.str;
-        if (item.str.trim()) current.size = Math.max(current.size, item.size);
-      } else {
-        current = { text: item.str, y: item.y, size: item.size || 10, x: item.x, right: 0 };
-        lines.push(current);
+    // Blanks carry no meaning: the real distance to the next word decides.
+    if (!item.str.trim()) continue;
+    // Some files draw a word twice to make it bold.
+    if (before && before.str === item.str && Math.abs(before.x - item.x) < 1 && Math.abs(before.y - item.y) < 1) continue;
+    const y = -item.y;
+    const size = item.size || 10;
+    const cell: Cell | undefined = line?.cells.at(-1);
+    const gap = cell ? item.x - cell.right : 0;
+    const digits = /^\s*\d{1,2}\s*$/;
+    if (line && cell && gap > -line.size * 2 && Math.abs(line.y - y) < Math.max(2, Math.max(line.size, size) * 0.6)) {
+      const raised = line.y - y;
+      const small = Math.min(line.size, size) < Math.max(line.size, size) * 0.8;
+      if (small && size < line.size && raised > line.size * 0.12 && gap < line.size * 0.6 && digits.test(item.str)) {
+        // A raised number is a footnote mark. "PHP 500" with a small 1 must not become 5001.
+        const mark = item.str.trim();
+        cell.text += /(?:^|[\s\d])(?:m|cm|mm|km|ft|in)$/i.test(cell.text) && /^[23]$/.test(mark) ? (mark === '2' ? '²' : '³') : ` [${mark}]`;
+        cell.right = item.x + item.width;
+        before = item;
+        continue;
       }
-      lastRight = item.x + item.width;
-      current.right = lastRight;
+      if (small || Math.abs(raised) < Math.max(2, line.size * 0.5)) {
+        if (small && size > line.size && line.cells.length === 1 && digits.test(cell.text)) cell.text = `[${cell.text.trim()}] `;
+        if (gap > line.size * SOFT_GAP) line.cells.push({ text: item.str, x: item.x, right: item.x + item.width, soft: gap <= line.size * HARD_GAP });
+        else {
+          const blank = gap > line.size * 0.18 || gap < -line.size * 0.3 || (before !== null && /\s$/.test(before.str));
+          cell.text += (blank ? ' ' : '') + item.str;
+          cell.right = item.x + item.width;
+        }
+        if (size > line.size) Object.assign(line, { size, y });
+        before = item;
+        continue;
+      }
     }
+    line = { cells: [{ text: item.str, x: item.x, right: item.x + item.width }], y, size };
+    lines.push(line);
+    before = item;
   }
-  const solid = lines.map((line) => ({ ...line, cells: line.text.trim().split(/ {3,}/), text: line.text.replace(/\s{2,}/g, ' ').trim() })).filter((line) => line.text);
-  if (!solid.length) return '';
-  // The most common letter size, by amount of text, is the body size.
-  const weight = new Map<number, number>();
-  for (const line of solid) weight.set(Math.round(line.size), (weight.get(Math.round(line.size)) ?? 0) + line.text.length);
-  const body = [...weight].sort((a, b) => b[1] - a[1])[0]![0];
-  const gaps = solid.slice(1).map((line, index) => solid[index]!.y - line.y).filter((gap) => gap > 0).sort((a, b) => a - b);
-  const usual = gaps[Math.floor(gaps.length * 0.35)] ?? body * 1.3;
-  const out: string[] = [];
-  let previous: Line | null = null;
-  let previousHeading = false;
-  let last: number | null = null;
-  for (const [index, line] of solid.entries()) {
-    // Text side by side on two or more lines is a table or columns. Joining it would mix two sentences into one.
-    const beside = (other: { cells: string[] } | undefined) => (other?.cells.length ?? 0) > 1;
-    if (beside(line) && (beside(solid[index - 1]) || beside(solid[index + 1]))) {
-      if (!beside(solid[index - 1])) out.push('');
-      out.push(`| ${line.cells.map((cell) => cell.trim().replaceAll('|', '/')).join(' | ')} |`);
-      if (!beside(solid[index + 1])) out.push('');
-      previous = null;
-      previousHeading = false;
-      continue;
-    }
-    const heading = line.size >= body * 1.15 && line.text.length < 140 && !/[.;,]$/.test(line.text);
-    const gap = previous ? previous.y - line.y : Infinity;
-    const item = startsItem(line.text, previous?.text ?? null, last, gap > usual * 1.45);
-    if (item) last = itemNumber(line.text);
-    const newBlock: boolean = !previous || heading !== previousHeading || item || gap > usual * 1.45 || gap < -body;
-    const text = item ? line.text.replace(/^[•▪◦*-]\s+/, '- ') : line.text;
-    if (heading) {
-      if (previousHeading && !newBlock) out[out.length - 1] += ` ${text}`;
-      else out.push('', `${line.size >= body * 1.5 ? '#' : '##'} ${text}`);
-    } else if (newBlock) out.push(...(item ? [text] : ['', text]));
-    else {
-      out.push(joinLines(out.pop()!, text));
-    }
-    previous = line;
-    previousHeading = heading;
-  }
-  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return layoutLines(lines);
 }
 
 /** What someone typed or ticked in a PDF form. It is kept apart from the page text in the file. */
@@ -97,10 +75,14 @@ async function formEntries(page: PDFPageProxy): Promise<string[]> {
   for (const field of await page.getAnnotations()) {
     const name = String(field.alternativeText || field.fieldName || '').trim();
     if (field.subtype === 'FreeText') { const note = String(field.contentsObj?.str ?? '').replace(/\s+/g, ' ').trim(); if (note) entries.push(`- ${note}`); continue; }
-    if (field.subtype !== 'Widget' || field.pushButton) continue;
+    if (field.subtype !== 'Widget' || field.pushButton || field.hidden) continue;
+    // Never store a password, but say that something was typed there.
+    if (field.password) { if (field.fieldValue) entries.push(`- ${name}: (hidden)`); continue; }
     const ticked = field.checkBox ? field.fieldValue === field.exportValue : field.radioButton ? field.fieldValue === field.buttonValue : null;
     if (ticked !== null) { if (ticked && field.fieldValue && field.fieldValue !== 'Off') entries.push(`- ${name}: ✓ ${field.radioButton ? field.fieldValue : ''}`.trim()); continue; }
-    const value = [field.fieldValue ?? ''].flat().join(', ').replace(/\s+/g, ' ').trim();
+    // A list can store a code such as "02" for "No, cancel". The reader needs the words.
+    const shown = (value: string) => field.options?.find((option: { exportValue: string; displayValue: string }) => option.exportValue === value)?.displayValue ?? value;
+    const value = [field.fieldValue ?? ''].flat().map(shown).join(', ').replace(/\s+/g, ' ').trim();
     if (value) entries.push(`- ${name}: ${value}`);
   }
   return entries;

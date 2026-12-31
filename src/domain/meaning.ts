@@ -133,8 +133,17 @@ export const addressRanges = (text: string) => [...text.matchAll(ADDRESS)].map((
 const addresses = (text: string) => (text.match(ADDRESS) ?? []).map((value) => value.replace(/[.,;:!?]+$/, '').toLowerCase()).sort().join(' ');
 
 /** Numbers in reading order, so two amounts cannot trade places unnoticed. */
-const sequence = (text: string, words: boolean) =>
-  (text.toLowerCase().match(new RegExp(words ? `\\d[\\d,.:/-]*|${NUMBER_WORD.source}` : '\\d[\\d,.:/-]*', 'g')) ?? []).map(cleanNumber).join(' ');
+const sequence = (text: string) =>
+  (text.toLowerCase().match(new RegExp(`\\d[\\d,.:/-]*|${NUMBER_WORD.source}`, 'g')) ?? []).map(cleanNumber).join(' ');
+
+/** Number words in both languages, so "limang araw" and "ten days" can be compared. "One" is left out: it is also "a". */
+const WORD_VALUES = new Map(
+  'two dalawa dalawang=2|three tatlo tatlong=3|four apat=4|five lima limang=5|six anim=6|seven pito pitong=7|eight walo walong=8|nine siyam=9|ten sampu sampung=10|eleven labing-isa labing-isang=11|twelve labindalawa labindalawang=12|fifteen labinlima labinlimang=15|twenty dalawampu dalawampung=20|thirty tatlumpu tatlumpung=30|forty apatnapu apatnapung=40|fifty limampu limampung=50|sixty animnapu animnapung=60|ninety siyamnapu siyamnapung=90|half kalahati kalahating=half|hundred daan daang sandaan sandaang=100|thousand libo libong sanlibo sanlibong=1000'
+    .split('|').flatMap((group) => { const [names, value] = group.split('='); return names!.split(' ').map((name) => [name, value!] as const); }),
+);
+/** Every number in order. "Five (5) days" counts once. */
+const anyLanguageNumbers = (text: string) =>
+  (text.toLowerCase().match(/\d[\d,.:/-]*|[\p{L}-]+/gu) ?? []).map((word) => (/\d/.test(word) ? cleanNumber(word) : WORD_VALUES.get(word))).filter((value, index, all) => value !== undefined && value !== all.slice(0, index).findLast((earlier) => earlier !== undefined)).join(' ');
 
 const differs = (a: Set<string>, b: Set<string>) => a.size !== b.size || [...a].some((value) => !b.has(value));
 
@@ -149,7 +158,7 @@ export function compareMeaning(source: string, output: string, options: CompareO
   const sourceNumbers = options.translated ? digits(numbers(source)) : numbers(source);
   const outputNumbers = options.translated ? digits(numbers(output)) : numbers(output);
   if (differs(sourceNumbers, outputNumbers)) problems.add('number');
-  if (sequence(source, !options.translated) !== sequence(output, !options.translated)) problems.add('number');
+  if (options.translated ? anyLanguageNumbers(source) !== anyLanguageNumbers(output) : sequence(source) !== sequence(output)) problems.add('number');
   if (differs(units(source), units(output))) problems.add('unit');
   if (addresses(source) !== addresses(output)) problems.add('address');
 

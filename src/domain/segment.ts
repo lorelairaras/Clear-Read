@@ -49,7 +49,7 @@ export function parseBlocks(text: string): Block[] {
   for (const raw of text.replace(/\r\n?/g, '\n').split('\n')) {
     const line = raw.trim();
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
-    const item = line.match(/^(?:[-*•▪◦]\s+)(.+)$/) ?? line.match(/^((?:\d{1,3}|[a-z]|[ivx]{1,5})[.)]\s+.+)$/i);
+    const item = line.match(/^(?:[-*•▪◦]\s+)(.+)$/) ?? line.match(/^(\(?(?:\d{1,3}|[a-z]|[ivx]{1,5})[.)]\s+.+)$/i) ?? line.match(/^(\d{1,2}(?:\.\d{1,2})+\.?\s+\p{Lu}.+)$/u);
     if (!line) flush();
     else if (heading) {
       flush();

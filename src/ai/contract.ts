@@ -90,7 +90,8 @@ export function checkReply(raw: string, segments: readonly Segment[], sourceLang
   for (const { claim, sourceSegmentIds } of parsed.data.claims) {
     const ids = [...new Set(sourceSegmentIds)];
     const sources = ids.map((id) => byId.get(id));
-    if (sources.some((source) => !source)) {
+    // One claim for each sentence. A claim for two could leave one out without anyone noticing.
+    if (ids.length > 1 || sources.some((source) => !source)) {
       for (const id of ids) if (byId.has(id)) failed.set(id, ['source']);
       continue;
     }
@@ -103,7 +104,9 @@ export function checkReply(raw: string, segments: readonly Segment[], sourceLang
     if (problems.some((problem) => SERIOUS.has(problem))) ids.forEach((id) => failed.set(id, problems));
     else claims.push({ claim, sourceSegmentIds: ids, status: problems.length ? 'uncertain' : 'passed', problems });
   }
-  const covered = new Set(claims.flatMap((claim) => claim.sourceSegmentIds));
+  // Two claims can point at one sentence. If either is wrong, neither is shown.
+  const kept = claims.filter((claim) => !claim.sourceSegmentIds.some((id) => failed.has(id)));
+  const covered = new Set(kept.flatMap((claim) => claim.sourceSegmentIds));
   const withheld = segments.filter((segment) => !covered.has(segment.id)).map((segment) => ({ segmentId: segment.id, problems: failed.get(segment.id) ?? (['source'] as MeaningProblem[]) }));
-  return { claims, withheld };
+  return { claims: kept, withheld };
 }

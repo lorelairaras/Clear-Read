@@ -55,6 +55,11 @@ describe('sentences that must stay exactly as written', () => {
     'The tax is subsequent to the lien of the bank.',
     'In accordance with the court order, the tenant has left.',
     'Alinsunod sa batas, may karapatan kang umapela.',
+    // Fourth independent review, 2027-01-01.
+    "It is not permitted to smoke in the hall.",
+    "Members shall pay no fee.",
+    "Bayaran ang upang itinakda sa kontrata.",
+    "The bank has a lien prior to ours.",
     // Third independent review, 2027-01-01.
     'The tenant shall not make changes.',
     'The supplier shall not make any promise about delivery.',
