@@ -1,0 +1,703 @@
+{
+  "version": "2.0.0",
+  "authoring": "Written by a separate agent without access to the implementation. Synthetic. Not reviewed by a human or native speaker.",
+  "changelog": "2.0.0 (2027-01-01): new question set, replaces the questions in heldout.json 1.0.0, which had influenced the design.",
+  "questions": [
+    {
+      "id": "HR-01",
+      "lang": "en",
+      "passages": [
+        "The Barangay San Aurelio health center is open Monday to Friday, 8:00 a.m. to 4:30 p.m. It is closed on weekends and public holidays.",
+        "Consultations are given in order of arrival. Take a number at the front table. Seniors, pregnant women and persons with disability use the priority line.",
+        "Children under five are vaccinated every Wednesday morning. Bring the yellow immunization booklet so the nurse can record the dose.",
+        "Medicines for high blood pressure and diabetes are released once a month. Show your latest prescription, which must not be older than six months.",
+        "If you cannot come for your maintenance medicines, a relative may collect them with a signed letter from you and a copy of your ID.",
+        "The center does not treat severe injuries or chest pain. In these cases go directly to the emergency room of the district hospital.",
+        "A dentist visits on the first and third Thursday. Only tooth extraction and cleaning are offered, for up to twenty patients a day.",
+        "All services are free. Report anyone who asks you for payment to the barangay secretary."
+      ],
+      "question": "My mother is bedridden and can't line up for her pills anymore. Can I get them for her?",
+      "answerable": true,
+      "answerPassage": 4
+    },
+    {
+      "id": "HR-02",
+      "lang": "en",
+      "passages": [
+        "The Barangay San Aurelio health center is open Monday to Friday, 8:00 a.m. to 4:30 p.m. It is closed on weekends and public holidays.",
+        "Consultations are given in order of arrival. Take a number at the front table. Seniors, pregnant women and persons with disability use the priority line.",
+        "Children under five are vaccinated every Wednesday morning. Bring the yellow immunization booklet so the nurse can record the dose.",
+        "Medicines for high blood pressure and diabetes are released once a month. Show your latest prescription, which must not be older than six months.",
+        "If you cannot come for your maintenance medicines, a relative may collect them with a signed letter from you and a copy of your ID.",
+        "The center does not treat severe injuries or chest pain. In these cases go directly to the emergency room of the district hospital.",
+        "A dentist visits on the first and third Thursday. Only tooth extraction and cleaning are offered, for up to twenty patients a day.",
+        "All services are free. Report anyone who asks you for payment to the barangay secretary."
+      ],
+      "question": "When should I bring my two year old for her shots?",
+      "answerable": true,
+      "answerPassage": 2
+    },
+    {
+      "id": "HR-03",
+      "lang": "en",
+      "passages": [
+        "The Barangay San Aurelio health center is open Monday to Friday, 8:00 a.m. to 4:30 p.m. It is closed on weekends and public holidays.",
+        "Consultations are given in order of arrival. Take a number at the front table. Seniors, pregnant women and persons with disability use the priority line.",
+        "Children under five are vaccinated every Wednesday morning. Bring the yellow immunization booklet so the nurse can record the dose.",
+        "Medicines for high blood pressure and diabetes are released once a month. Show your latest prescription, which must not be older than six months.",
+        "If you cannot come for your maintenance medicines, a relative may collect them with a signed letter from you and a copy of your ID.",
+        "The center does not treat severe injuries or chest pain. In these cases go directly to the emergency room of the district hospital.",
+        "A dentist visits on the first and third Thursday. Only tooth extraction and cleaning are offered, for up to twenty patients a day.",
+        "All services are free. Report anyone who asks you for payment to the barangay secretary."
+      ],
+      "question": "Someone at the desk told me to give 100 pesos before I could be seen. Is that right?",
+      "answerable": true,
+      "answerPassage": 7
+    },
+    {
+      "id": "HR-04",
+      "lang": "en",
+      "passages": [
+        "The Barangay San Aurelio health center is open Monday to Friday, 8:00 a.m. to 4:30 p.m. It is closed on weekends and public holidays.",
+        "Consultations are given in order of arrival. Take a number at the front table. Seniors, pregnant women and persons with disability use the priority line.",
+        "Children under five are vaccinated every Wednesday morning. Bring the yellow immunization booklet so the nurse can record the dose.",
+        "Medicines for high blood pressure and diabetes are released once a month. Show your latest prescription, which must not be older than six months.",
+        "If you cannot come for your maintenance medicines, a relative may collect them with a signed letter from you and a copy of your ID.",
+        "The center does not treat severe injuries or chest pain. In these cases go directly to the emergency room of the district hospital.",
+        "A dentist visits on the first and third Thursday. Only tooth extraction and cleaning are offered, for up to twenty patients a day.",
+        "All services are free. Report anyone who asks you for payment to the barangay secretary."
+      ],
+      "question": "Can the health center give me a medical certificate for my new job?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-05",
+      "lang": "en",
+      "passages": [
+        "This lease covers Unit 3B for twelve months starting 1 June. The monthly rent is 14,000 pesos.",
+        "Rent is due on the fifth day of each month. A charge of 500 pesos is added for every week that payment is late.",
+        "The tenant gives a deposit equal to two months of rent. It is returned within thirty days after move-out, less unpaid bills and the cost of damage.",
+        "Water and electricity are billed separately by meter reading. The tenant pays the utility companies directly.",
+        "The landlord repairs the roof, main pipes and wiring. The tenant replaces light bulbs and clears blocked sinks.",
+        "The landlord may enter the unit only after giving notice one day ahead, except in a fire, flood or similar emergency.",
+        "No other person may rent or take over the unit without the written consent of the landlord.",
+        "A tenant who wants to leave before the twelve months are over must give sixty days written notice and pays a fee equal to one month of rent.",
+        "Loud music and karaoke must stop at 10:00 p.m."
+      ],
+      "question": "I got a job in Cebu and need to move out early, what will it cost me?",
+      "answerable": true,
+      "answerPassage": 7
+    },
+    {
+      "id": "HR-06",
+      "lang": "en",
+      "passages": [
+        "This lease covers Unit 3B for twelve months starting 1 June. The monthly rent is 14,000 pesos.",
+        "Rent is due on the fifth day of each month. A charge of 500 pesos is added for every week that payment is late.",
+        "The tenant gives a deposit equal to two months of rent. It is returned within thirty days after move-out, less unpaid bills and the cost of damage.",
+        "Water and electricity are billed separately by meter reading. The tenant pays the utility companies directly.",
+        "The landlord repairs the roof, main pipes and wiring. The tenant replaces light bulbs and clears blocked sinks.",
+        "The landlord may enter the unit only after giving notice one day ahead, except in a fire, flood or similar emergency.",
+        "No other person may rent or take over the unit without the written consent of the landlord.",
+        "A tenant who wants to leave before the twelve months are over must give sixty days written notice and pays a fee equal to one month of rent.",
+        "Loud music and karaoke must stop at 10:00 p.m."
+      ],
+      "question": "Can the owner just walk into my place while I am at work?",
+      "answerable": true,
+      "answerPassage": 5
+    },
+    {
+      "id": "HR-07",
+      "lang": "en",
+      "passages": [
+        "This lease covers Unit 3B for twelve months starting 1 June. The monthly rent is 14,000 pesos.",
+        "Rent is due on the fifth day of each month. A charge of 500 pesos is added for every week that payment is late.",
+        "The tenant gives a deposit equal to two months of rent. It is returned within thirty days after move-out, less unpaid bills and the cost of damage.",
+        "Water and electricity are billed separately by meter reading. The tenant pays the utility companies directly.",
+        "The landlord repairs the roof, main pipes and wiring. The tenant replaces light bulbs and clears blocked sinks.",
+        "The landlord may enter the unit only after giving notice one day ahead, except in a fire, flood or similar emergency.",
+        "No other person may rent or take over the unit without the written consent of the landlord.",
+        "A tenant who wants to leave before the twelve months are over must give sixty days written notice and pays a fee equal to one month of rent.",
+        "Loud music and karaoke must stop at 10:00 p.m."
+      ],
+      "question": "How long do I have to wait to get my deposit money back once I'm gone?",
+      "answerable": true,
+      "answerPassage": 2
+    },
+    {
+      "id": "HR-08",
+      "lang": "en",
+      "passages": [
+        "This lease covers Unit 3B for twelve months starting 1 June. The monthly rent is 14,000 pesos.",
+        "Rent is due on the fifth day of each month. A charge of 500 pesos is added for every week that payment is late.",
+        "The tenant gives a deposit equal to two months of rent. It is returned within thirty days after move-out, less unpaid bills and the cost of damage.",
+        "Water and electricity are billed separately by meter reading. The tenant pays the utility companies directly.",
+        "The landlord repairs the roof, main pipes and wiring. The tenant replaces light bulbs and clears blocked sinks.",
+        "The landlord may enter the unit only after giving notice one day ahead, except in a fire, flood or similar emergency.",
+        "No other person may rent or take over the unit without the written consent of the landlord.",
+        "A tenant who wants to leave before the twelve months are over must give sixty days written notice and pays a fee equal to one month of rent.",
+        "Loud music and karaoke must stop at 10:00 p.m."
+      ],
+      "question": "Am I allowed to keep a small dog in the unit?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-09",
+      "lang": "en",
+      "passages": [
+        "Mabini Vale High School begins classes at 7:15 a.m. Gates open at 6:30 a.m.",
+        "A student who arrives after 7:30 a.m. must get a slip from the guidance office before going to the classroom.",
+        "When a student is absent, a parent or guardian must send a signed letter on the day the student returns. A medical certificate is needed for absences of three days or more.",
+        "Mobile phones must be switched off and kept in the bag during lessons. A phone used in class is held by the adviser until a parent collects it.",
+        "Students wear the full uniform from Monday to Thursday. On Fridays they may wear the school shirt with plain jeans.",
+        "A missed quarterly exam may be taken within one week of returning, if the absence was excused.",
+        "Visitors sign in with the guard and wear a pass at all times inside the campus.",
+        "Lost library books must be replaced with the same title, or paid for at the current price."
+      ],
+      "question": "My son's cellphone got taken away by his teacher. How does he get it back?",
+      "answerable": true,
+      "answerPassage": 3
+    },
+    {
+      "id": "HR-10",
+      "lang": "en",
+      "passages": [
+        "Mabini Vale High School begins classes at 7:15 a.m. Gates open at 6:30 a.m.",
+        "A student who arrives after 7:30 a.m. must get a slip from the guidance office before going to the classroom.",
+        "When a student is absent, a parent or guardian must send a signed letter on the day the student returns. A medical certificate is needed for absences of three days or more.",
+        "Mobile phones must be switched off and kept in the bag during lessons. A phone used in class is held by the adviser until a parent collects it.",
+        "Students wear the full uniform from Monday to Thursday. On Fridays they may wear the school shirt with plain jeans.",
+        "A missed quarterly exam may be taken within one week of returning, if the absence was excused.",
+        "Visitors sign in with the guard and wear a pass at all times inside the campus.",
+        "Lost library books must be replaced with the same title, or paid for at the current price."
+      ],
+      "question": "My daughter had dengue and was out for a whole week, what do we need to submit?",
+      "answerable": true,
+      "answerPassage": 2
+    },
+    {
+      "id": "HR-11",
+      "lang": "en",
+      "passages": [
+        "Mabini Vale High School begins classes at 7:15 a.m. Gates open at 6:30 a.m.",
+        "A student who arrives after 7:30 a.m. must get a slip from the guidance office before going to the classroom.",
+        "When a student is absent, a parent or guardian must send a signed letter on the day the student returns. A medical certificate is needed for absences of three days or more.",
+        "Mobile phones must be switched off and kept in the bag during lessons. A phone used in class is held by the adviser until a parent collects it.",
+        "Students wear the full uniform from Monday to Thursday. On Fridays they may wear the school shirt with plain jeans.",
+        "A missed quarterly exam may be taken within one week of returning, if the absence was excused.",
+        "Visitors sign in with the guard and wear a pass at all times inside the campus.",
+        "Lost library books must be replaced with the same title, or paid for at the current price."
+      ],
+      "question": "Do kids have to be in uniform on Friday?",
+      "answerable": true,
+      "answerPassage": 4
+    },
+    {
+      "id": "HR-12",
+      "lang": "en",
+      "passages": [
+        "Mabini Vale High School begins classes at 7:15 a.m. Gates open at 6:30 a.m.",
+        "A student who arrives after 7:30 a.m. must get a slip from the guidance office before going to the classroom.",
+        "When a student is absent, a parent or guardian must send a signed letter on the day the student returns. A medical certificate is needed for absences of three days or more.",
+        "Mobile phones must be switched off and kept in the bag during lessons. A phone used in class is held by the adviser until a parent collects it.",
+        "Students wear the full uniform from Monday to Thursday. On Fridays they may wear the school shirt with plain jeans.",
+        "A missed quarterly exam may be taken within one week of returning, if the absence was excused.",
+        "Visitors sign in with the guard and wear a pass at all times inside the campus.",
+        "Lost library books must be replaced with the same title, or paid for at the current price."
+      ],
+      "question": "How much is the school uniform and where do I buy it?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-13",
+      "lang": "en",
+      "passages": [
+        "The Bayanihan Rice Aid gives each approved household 25 kilos of rice every three months.",
+        "To qualify, the total monthly income of the household must be below 12,000 pesos and the family must have lived in the municipality for at least one year.",
+        "Fill in Form A and submit it to the social welfare desk at the municipal hall. Forms sent by email or text are not accepted.",
+        "Attach a barangay certificate of residency and a copy of one valid ID of the head of the family.",
+        "A social worker will visit the home within fifteen working days after the form is received.",
+        "The decision is sent by text message. An applicant who is refused may ask for a second review within ten days of the message.",
+        "Tell the welfare desk within thirty days if your address, income or number of family members changes.",
+        "Rice that is not claimed within five days of the release date is given to the next family on the waiting list."
+      ],
+      "question": "They texted me that I was turned down. Is there anything I can still do?",
+      "answerable": true,
+      "answerPassage": 5
+    },
+    {
+      "id": "HR-14",
+      "lang": "en",
+      "passages": [
+        "The Bayanihan Rice Aid gives each approved household 25 kilos of rice every three months.",
+        "To qualify, the total monthly income of the household must be below 12,000 pesos and the family must have lived in the municipality for at least one year.",
+        "Fill in Form A and submit it to the social welfare desk at the municipal hall. Forms sent by email or text are not accepted.",
+        "Attach a barangay certificate of residency and a copy of one valid ID of the head of the family.",
+        "A social worker will visit the home within fifteen working days after the form is received.",
+        "The decision is sent by text message. An applicant who is refused may ask for a second review within ten days of the message.",
+        "Tell the welfare desk within thirty days if your address, income or number of family members changes.",
+        "Rice that is not claimed within five days of the release date is given to the next family on the waiting list."
+      ],
+      "question": "I just had a baby, do I need to let the office know?",
+      "answerable": true,
+      "answerPassage": 6
+    },
+    {
+      "id": "HR-15",
+      "lang": "en",
+      "passages": [
+        "The Bayanihan Rice Aid gives each approved household 25 kilos of rice every three months.",
+        "To qualify, the total monthly income of the household must be below 12,000 pesos and the family must have lived in the municipality for at least one year.",
+        "Fill in Form A and submit it to the social welfare desk at the municipal hall. Forms sent by email or text are not accepted.",
+        "Attach a barangay certificate of residency and a copy of one valid ID of the head of the family.",
+        "A social worker will visit the home within fifteen working days after the form is received.",
+        "The decision is sent by text message. An applicant who is refused may ask for a second review within ten days of the message.",
+        "Tell the welfare desk within thirty days if your address, income or number of family members changes.",
+        "Rice that is not claimed within five days of the release date is given to the next family on the waiting list."
+      ],
+      "question": "I was out of town and missed the pickup, how many days before I lose our sack?",
+      "answerable": true,
+      "answerPassage": 7
+    },
+    {
+      "id": "HR-16",
+      "lang": "en",
+      "passages": [
+        "The Bayanihan Rice Aid gives each approved household 25 kilos of rice every three months.",
+        "To qualify, the total monthly income of the household must be below 12,000 pesos and the family must have lived in the municipality for at least one year.",
+        "Fill in Form A and submit it to the social welfare desk at the municipal hall. Forms sent by email or text are not accepted.",
+        "Attach a barangay certificate of residency and a copy of one valid ID of the head of the family.",
+        "A social worker will visit the home within fifteen working days after the form is received.",
+        "The decision is sent by text message. An applicant who is refused may ask for a second review within ten days of the message.",
+        "Tell the welfare desk within thirty days if your address, income or number of family members changes.",
+        "Rice that is not claimed within five days of the release date is given to the next family on the waiting list."
+      ],
+      "question": "Can I get cash instead of rice?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-17",
+      "lang": "en",
+      "passages": [
+        "Employees of Lantaw Packaging work eight hours a day with a one-hour meal break that is not paid.",
+        "Overtime must be approved by the supervisor before the work is done. It is paid at 125 percent of the hourly rate on ordinary days.",
+        "Each regular employee has ten days of vacation leave a year. Requests must be filed at least five working days ahead.",
+        "If you are ill, call or text your supervisor before your shift starts. Two or more days of sick leave require a note from a doctor.",
+        "Up to five unused vacation days can be carried to the next year. The rest are lost on 31 December.",
+        "Safety shoes and gloves are provided free. Worn items are exchanged at the stockroom.",
+        "Salaries are released on the 15th and the last day of the month. Questions about pay slips go to the payroll desk.",
+        "Complaints about harassment may be brought to the human resources manager in private. No one may be punished for making a report in good faith.",
+        "An employee who resigns must give thirty days written notice."
+      ],
+      "question": "I woke up with a fever today and can't go in. What am I supposed to do?",
+      "answerable": true,
+      "answerPassage": 3
+    },
+    {
+      "id": "HR-18",
+      "lang": "en",
+      "passages": [
+        "Employees of Lantaw Packaging work eight hours a day with a one-hour meal break that is not paid.",
+        "Overtime must be approved by the supervisor before the work is done. It is paid at 125 percent of the hourly rate on ordinary days.",
+        "Each regular employee has ten days of vacation leave a year. Requests must be filed at least five working days ahead.",
+        "If you are ill, call or text your supervisor before your shift starts. Two or more days of sick leave require a note from a doctor.",
+        "Up to five unused vacation days can be carried to the next year. The rest are lost on 31 December.",
+        "Safety shoes and gloves are provided free. Worn items are exchanged at the stockroom.",
+        "Salaries are released on the 15th and the last day of the month. Questions about pay slips go to the payroll desk.",
+        "Complaints about harassment may be brought to the human resources manager in private. No one may be punished for making a report in good faith.",
+        "An employee who resigns must give thirty days written notice."
+      ],
+      "question": "What happens to my vacation days if I don't use all of them this year?",
+      "answerable": true,
+      "answerPassage": 4
+    },
+    {
+      "id": "HR-19",
+      "lang": "en",
+      "passages": [
+        "Employees of Lantaw Packaging work eight hours a day with a one-hour meal break that is not paid.",
+        "Overtime must be approved by the supervisor before the work is done. It is paid at 125 percent of the hourly rate on ordinary days.",
+        "Each regular employee has ten days of vacation leave a year. Requests must be filed at least five working days ahead.",
+        "If you are ill, call or text your supervisor before your shift starts. Two or more days of sick leave require a note from a doctor.",
+        "Up to five unused vacation days can be carried to the next year. The rest are lost on 31 December.",
+        "Safety shoes and gloves are provided free. Worn items are exchanged at the stockroom.",
+        "Salaries are released on the 15th and the last day of the month. Questions about pay slips go to the payroll desk.",
+        "Complaints about harassment may be brought to the human resources manager in private. No one may be punished for making a report in good faith.",
+        "An employee who resigns must give thirty days written notice."
+      ],
+      "question": "The soles of my work boots are falling apart, do I have to buy new ones myself?",
+      "answerable": true,
+      "answerPassage": 5
+    },
+    {
+      "id": "HR-20",
+      "lang": "en",
+      "passages": [
+        "Employees of Lantaw Packaging work eight hours a day with a one-hour meal break that is not paid.",
+        "Overtime must be approved by the supervisor before the work is done. It is paid at 125 percent of the hourly rate on ordinary days.",
+        "Each regular employee has ten days of vacation leave a year. Requests must be filed at least five working days ahead.",
+        "If you are ill, call or text your supervisor before your shift starts. Two or more days of sick leave require a note from a doctor.",
+        "Up to five unused vacation days can be carried to the next year. The rest are lost on 31 December.",
+        "Safety shoes and gloves are provided free. Worn items are exchanged at the stockroom.",
+        "Salaries are released on the 15th and the last day of the month. Questions about pay slips go to the payroll desk.",
+        "Complaints about harassment may be brought to the human resources manager in private. No one may be punished for making a report in good faith.",
+        "An employee who resigns must give thirty days written notice."
+      ],
+      "question": "When does the company give out the 13th month pay?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-21",
+      "lang": "en",
+      "passages": [
+        "Notice: water supply in Zones 2, 4 and 5 will be interrupted on 14 March from 9:00 p.m. to 5:00 a.m. the next day.",
+        "The interruption is needed to replace an old main pipe along Camia Street.",
+        "Residents are advised to store enough water for drinking, cooking and flushing before the interruption begins.",
+        "When supply returns, water may look brown for a short time. Let the tap run until it is clear before using it.",
+        "A water truck will be parked beside the covered court from 6:00 a.m. for homes that still have no supply. Bring your own containers.",
+        "Camia Street will be closed to vehicles during the work. Drivers may use Rosal Street instead.",
+        "For leaks or continued loss of supply after the work, call the operations desk at extension 204, open day and night."
+      ],
+      "question": "The water coming out of my faucet is a weird color now, is it okay to use?",
+      "answerable": true,
+      "answerPassage": 3
+    },
+    {
+      "id": "HR-22",
+      "lang": "en",
+      "passages": [
+        "Notice: water supply in Zones 2, 4 and 5 will be interrupted on 14 March from 9:00 p.m. to 5:00 a.m. the next day.",
+        "The interruption is needed to replace an old main pipe along Camia Street.",
+        "Residents are advised to store enough water for drinking, cooking and flushing before the interruption begins.",
+        "When supply returns, water may look brown for a short time. Let the tap run until it is clear before using it.",
+        "A water truck will be parked beside the covered court from 6:00 a.m. for homes that still have no supply. Bring your own containers.",
+        "Camia Street will be closed to vehicles during the work. Drivers may use Rosal Street instead.",
+        "For leaks or continued loss of supply after the work, call the operations desk at extension 204, open day and night."
+      ],
+      "question": "Why are they cutting off our water in the first place?",
+      "answerable": true,
+      "answerPassage": 1
+    },
+    {
+      "id": "HR-23",
+      "lang": "en",
+      "passages": [
+        "Notice: water supply in Zones 2, 4 and 5 will be interrupted on 14 March from 9:00 p.m. to 5:00 a.m. the next day.",
+        "The interruption is needed to replace an old main pipe along Camia Street.",
+        "Residents are advised to store enough water for drinking, cooking and flushing before the interruption begins.",
+        "When supply returns, water may look brown for a short time. Let the tap run until it is clear before using it.",
+        "A water truck will be parked beside the covered court from 6:00 a.m. for homes that still have no supply. Bring your own containers.",
+        "Camia Street will be closed to vehicles during the work. Drivers may use Rosal Street instead.",
+        "For leaks or continued loss of supply after the work, call the operations desk at extension 204, open day and night."
+      ],
+      "question": "I drive home late at night, which road do I take that evening?",
+      "answerable": true,
+      "answerPassage": 5
+    },
+    {
+      "id": "HR-24",
+      "lang": "en",
+      "passages": [
+        "Notice: water supply in Zones 2, 4 and 5 will be interrupted on 14 March from 9:00 p.m. to 5:00 a.m. the next day.",
+        "The interruption is needed to replace an old main pipe along Camia Street.",
+        "Residents are advised to store enough water for drinking, cooking and flushing before the interruption begins.",
+        "When supply returns, water may look brown for a short time. Let the tap run until it is clear before using it.",
+        "A water truck will be parked beside the covered court from 6:00 a.m. for homes that still have no supply. Bring your own containers.",
+        "Camia Street will be closed to vehicles during the work. Drivers may use Rosal Street instead.",
+        "For leaks or continued loss of supply after the work, call the operations desk at extension 204, open day and night."
+      ],
+      "question": "Will I get a discount on my water bill because of the interruption?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-25",
+      "lang": "en",
+      "passages": [
+        "The Sinag Town Library is free to enter for everyone. A library card is needed only to take books home.",
+        "To get a card, show a valid ID and proof of address. Children under twelve need the signature of a parent.",
+        "Card holders may borrow up to four books for fourteen days.",
+        "A loan can be extended once, at the desk or by phone, unless another reader has asked for the book.",
+        "Overdue books are charged two pesos a day for each book.",
+        "Computers may be used for one hour per person each day. Printing costs five pesos a page.",
+        "Report a missing card at once. A new one costs fifty pesos.",
+        "The upstairs meeting room can be reserved by community groups at least one week in advance. No food is allowed in the room.",
+        "Dictionaries, maps and old newspapers must be read inside the building.",
+        "Story hour for young children is held every Saturday at 10:00 a.m."
+      ],
+      "question": "I'm not done with my novel yet and it's due tomorrow, can I keep it longer?",
+      "answerable": true,
+      "answerPassage": 3
+    },
+    {
+      "id": "HR-26",
+      "lang": "en",
+      "passages": [
+        "The Sinag Town Library is free to enter for everyone. A library card is needed only to take books home.",
+        "To get a card, show a valid ID and proof of address. Children under twelve need the signature of a parent.",
+        "Card holders may borrow up to four books for fourteen days.",
+        "A loan can be extended once, at the desk or by phone, unless another reader has asked for the book.",
+        "Overdue books are charged two pesos a day for each book.",
+        "Computers may be used for one hour per person each day. Printing costs five pesos a page.",
+        "Report a missing card at once. A new one costs fifty pesos.",
+        "The upstairs meeting room can be reserved by community groups at least one week in advance. No food is allowed in the room.",
+        "Dictionaries, maps and old newspapers must be read inside the building.",
+        "Story hour for young children is held every Saturday at 10:00 a.m."
+      ],
+      "question": "I think I dropped my library card in the jeepney. What now?",
+      "answerable": true,
+      "answerPassage": 6
+    },
+    {
+      "id": "HR-27",
+      "lang": "en",
+      "passages": [
+        "The Sinag Town Library is free to enter for everyone. A library card is needed only to take books home.",
+        "To get a card, show a valid ID and proof of address. Children under twelve need the signature of a parent.",
+        "Card holders may borrow up to four books for fourteen days.",
+        "A loan can be extended once, at the desk or by phone, unless another reader has asked for the book.",
+        "Overdue books are charged two pesos a day for each book.",
+        "Computers may be used for one hour per person each day. Printing costs five pesos a page.",
+        "Report a missing card at once. A new one costs fifty pesos.",
+        "The upstairs meeting room can be reserved by community groups at least one week in advance. No food is allowed in the room.",
+        "Dictionaries, maps and old newspapers must be read inside the building.",
+        "Story hour for young children is held every Saturday at 10:00 a.m."
+      ],
+      "question": "Our mothers' group needs a place to gather, can we use the library?",
+      "answerable": true,
+      "answerPassage": 7
+    },
+    {
+      "id": "HR-28",
+      "lang": "en",
+      "passages": [
+        "The Sinag Town Library is free to enter for everyone. A library card is needed only to take books home.",
+        "To get a card, show a valid ID and proof of address. Children under twelve need the signature of a parent.",
+        "Card holders may borrow up to four books for fourteen days.",
+        "A loan can be extended once, at the desk or by phone, unless another reader has asked for the book.",
+        "Overdue books are charged two pesos a day for each book.",
+        "Computers may be used for one hour per person each day. Printing costs five pesos a page.",
+        "Report a missing card at once. A new one costs fifty pesos.",
+        "The upstairs meeting room can be reserved by community groups at least one week in advance. No food is allowed in the room.",
+        "Dictionaries, maps and old newspapers must be read inside the building.",
+        "Story hour for young children is held every Saturday at 10:00 a.m."
+      ],
+      "question": "Does the library accept donations of old books?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-29",
+      "lang": "fil",
+      "passages": [
+        "Bukas ang tanggapan ng Barangay Malinaw mula Lunes hanggang Biyernes, 8:00 ng umaga hanggang 5:00 ng hapon.",
+        "Para sa barangay clearance, magdala ng isang valid ID at magbayad ng 50 piso sa kahera. Makukuha ito sa loob ng isang araw.",
+        "Libre ang sertipiko ng indigency. Ibinibigay ito sa mga pamilyang walang sapat na kita at kailangan ng tulong sa ospital, libing o pag-aaral.",
+        "Ang mga bagong lipat ay dapat magpalista sa kalihim sa loob ng tatlumpung araw. Dalhin ang kontrata sa upa o sulat mula sa may-ari ng bahay.",
+        "Kinokolekta ang nabubulok na basura tuwing Martes at Biyernes. Ang hindi nabubulok ay tuwing Sabado lamang.",
+        "Bawal sa kalsada ang mga batang wala pang labingwalong taong gulang mula 10:00 ng gabi hanggang 4:00 ng umaga, maliban kung may kasamang magulang.",
+        "Ang reklamo laban sa kapitbahay ay isinusulat sa blotter. Ipapatawag ang dalawang panig para mag-usap sa harap ng kapitan.",
+        "Ang mga asong pagala-gala ay huhulihin at itatago nang tatlong araw. Magbabayad ang may-ari ng 300 piso bago ito maiuwi."
+      ],
+      "question": "Kakalipat lang namin dito noong isang linggo, may kailangan ba kaming gawin sa barangay?",
+      "answerable": true,
+      "answerPassage": 3
+    },
+    {
+      "id": "HR-30",
+      "lang": "fil",
+      "passages": [
+        "Bukas ang tanggapan ng Barangay Malinaw mula Lunes hanggang Biyernes, 8:00 ng umaga hanggang 5:00 ng hapon.",
+        "Para sa barangay clearance, magdala ng isang valid ID at magbayad ng 50 piso sa kahera. Makukuha ito sa loob ng isang araw.",
+        "Libre ang sertipiko ng indigency. Ibinibigay ito sa mga pamilyang walang sapat na kita at kailangan ng tulong sa ospital, libing o pag-aaral.",
+        "Ang mga bagong lipat ay dapat magpalista sa kalihim sa loob ng tatlumpung araw. Dalhin ang kontrata sa upa o sulat mula sa may-ari ng bahay.",
+        "Kinokolekta ang nabubulok na basura tuwing Martes at Biyernes. Ang hindi nabubulok ay tuwing Sabado lamang.",
+        "Bawal sa kalsada ang mga batang wala pang labingwalong taong gulang mula 10:00 ng gabi hanggang 4:00 ng umaga, maliban kung may kasamang magulang.",
+        "Ang reklamo laban sa kapitbahay ay isinusulat sa blotter. Ipapatawag ang dalawang panig para mag-usap sa harap ng kapitan.",
+        "Ang mga asong pagala-gala ay huhulihin at itatago nang tatlong araw. Magbabayad ang may-ari ng 300 piso bago ito maiuwi."
+      ],
+      "question": "Nakawala ang alaga ko at nadampot daw ng mga tanod. Paano ko siya mababawi?",
+      "answerable": true,
+      "answerPassage": 7
+    },
+    {
+      "id": "HR-31",
+      "lang": "fil",
+      "passages": [
+        "Bukas ang tanggapan ng Barangay Malinaw mula Lunes hanggang Biyernes, 8:00 ng umaga hanggang 5:00 ng hapon.",
+        "Para sa barangay clearance, magdala ng isang valid ID at magbayad ng 50 piso sa kahera. Makukuha ito sa loob ng isang araw.",
+        "Libre ang sertipiko ng indigency. Ibinibigay ito sa mga pamilyang walang sapat na kita at kailangan ng tulong sa ospital, libing o pag-aaral.",
+        "Ang mga bagong lipat ay dapat magpalista sa kalihim sa loob ng tatlumpung araw. Dalhin ang kontrata sa upa o sulat mula sa may-ari ng bahay.",
+        "Kinokolekta ang nabubulok na basura tuwing Martes at Biyernes. Ang hindi nabubulok ay tuwing Sabado lamang.",
+        "Bawal sa kalsada ang mga batang wala pang labingwalong taong gulang mula 10:00 ng gabi hanggang 4:00 ng umaga, maliban kung may kasamang magulang.",
+        "Ang reklamo laban sa kapitbahay ay isinusulat sa blotter. Ipapatawag ang dalawang panig para mag-usap sa harap ng kapitan.",
+        "Ang mga asong pagala-gala ay huhulihin at itatago nang tatlong araw. Magbabayad ang may-ari ng 300 piso bago ito maiuwi."
+      ],
+      "question": "Anong araw ba pwedeng ilabas ang mga plastik at bote?",
+      "answerable": true,
+      "answerPassage": 4
+    },
+    {
+      "id": "HR-32",
+      "lang": "fil",
+      "passages": [
+        "Bukas ang tanggapan ng Barangay Malinaw mula Lunes hanggang Biyernes, 8:00 ng umaga hanggang 5:00 ng hapon.",
+        "Para sa barangay clearance, magdala ng isang valid ID at magbayad ng 50 piso sa kahera. Makukuha ito sa loob ng isang araw.",
+        "Libre ang sertipiko ng indigency. Ibinibigay ito sa mga pamilyang walang sapat na kita at kailangan ng tulong sa ospital, libing o pag-aaral.",
+        "Ang mga bagong lipat ay dapat magpalista sa kalihim sa loob ng tatlumpung araw. Dalhin ang kontrata sa upa o sulat mula sa may-ari ng bahay.",
+        "Kinokolekta ang nabubulok na basura tuwing Martes at Biyernes. Ang hindi nabubulok ay tuwing Sabado lamang.",
+        "Bawal sa kalsada ang mga batang wala pang labingwalong taong gulang mula 10:00 ng gabi hanggang 4:00 ng umaga, maliban kung may kasamang magulang.",
+        "Ang reklamo laban sa kapitbahay ay isinusulat sa blotter. Ipapatawag ang dalawang panig para mag-usap sa harap ng kapitan.",
+        "Ang mga asong pagala-gala ay huhulihin at itatago nang tatlong araw. Magbabayad ang may-ari ng 300 piso bago ito maiuwi."
+      ],
+      "question": "Magkano ang bayad sa pagkuha ng permit para sa sari-sari store?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-33",
+      "lang": "fil",
+      "passages": [
+        "Ang Gabay-Aral ay tulong pinansiyal para sa mga estudyante sa kolehiyo na nakatira sa bayan ng Santa Ligaya.",
+        "Tumatanggap ang bawat iskolar ng 6,000 piso kada semestre. Ipinapadala ito sa bank account ng estudyante.",
+        "Dapat ay hindi bababa sa 85 ang pangkalahatang marka ng aplikante sa huling taon ng pag-aaral.",
+        "Isumite ang form, kopya ng report card at patunay ng kita ng magulang sa munisipyo hanggang ika-30 ng Hunyo.",
+        "Ang mga aplikanteng kulang ang papeles ay bibigyan ng pitong araw para kumpletuhin ang mga ito.",
+        "May maikling panayam ang lahat ng aplikante. Ang iskedyul ay ipapaskil sa labas ng munisipyo.",
+        "Ang iskolar na bumagsak sa isang asignatura ay mawawalan ng tulong sa susunod na semestre, ngunit maaari siyang mag-apply muli pagkatapos nito.",
+        "Kailangang maglingkod ang bawat iskolar ng sampung oras sa mga gawaing pangkomunidad bawat semestre."
+      ],
+      "question": "Naku, may isa akong subject na hindi naipasa. Tuloy pa rin ba ang allowance ko?",
+      "answerable": true,
+      "answerPassage": 6
+    },
+    {
+      "id": "HR-34",
+      "lang": "fil",
+      "passages": [
+        "Ang Gabay-Aral ay tulong pinansiyal para sa mga estudyante sa kolehiyo na nakatira sa bayan ng Santa Ligaya.",
+        "Tumatanggap ang bawat iskolar ng 6,000 piso kada semestre. Ipinapadala ito sa bank account ng estudyante.",
+        "Dapat ay hindi bababa sa 85 ang pangkalahatang marka ng aplikante sa huling taon ng pag-aaral.",
+        "Isumite ang form, kopya ng report card at patunay ng kita ng magulang sa munisipyo hanggang ika-30 ng Hunyo.",
+        "Ang mga aplikanteng kulang ang papeles ay bibigyan ng pitong araw para kumpletuhin ang mga ito.",
+        "May maikling panayam ang lahat ng aplikante. Ang iskedyul ay ipapaskil sa labas ng munisipyo.",
+        "Ang iskolar na bumagsak sa isang asignatura ay mawawalan ng tulong sa susunod na semestre, ngunit maaari siyang mag-apply muli pagkatapos nito.",
+        "Kailangang maglingkod ang bawat iskolar ng sampung oras sa mga gawaing pangkomunidad bawat semestre."
+      ],
+      "question": "Hanggang kailan pwedeng magpasa ng application?",
+      "answerable": true,
+      "answerPassage": 3
+    },
+    {
+      "id": "HR-35",
+      "lang": "fil",
+      "passages": [
+        "Ang Gabay-Aral ay tulong pinansiyal para sa mga estudyante sa kolehiyo na nakatira sa bayan ng Santa Ligaya.",
+        "Tumatanggap ang bawat iskolar ng 6,000 piso kada semestre. Ipinapadala ito sa bank account ng estudyante.",
+        "Dapat ay hindi bababa sa 85 ang pangkalahatang marka ng aplikante sa huling taon ng pag-aaral.",
+        "Isumite ang form, kopya ng report card at patunay ng kita ng magulang sa munisipyo hanggang ika-30 ng Hunyo.",
+        "Ang mga aplikanteng kulang ang papeles ay bibigyan ng pitong araw para kumpletuhin ang mga ito.",
+        "May maikling panayam ang lahat ng aplikante. Ang iskedyul ay ipapaskil sa labas ng munisipyo.",
+        "Ang iskolar na bumagsak sa isang asignatura ay mawawalan ng tulong sa susunod na semestre, ngunit maaari siyang mag-apply muli pagkatapos nito.",
+        "Kailangang maglingkod ang bawat iskolar ng sampung oras sa mga gawaing pangkomunidad bawat semestre."
+      ],
+      "question": "May kapalit ba ito, kailangan ba naming mag-volunteer?",
+      "answerable": true,
+      "answerPassage": 7
+    },
+    {
+      "id": "HR-36",
+      "lang": "fil",
+      "passages": [
+        "Ang Gabay-Aral ay tulong pinansiyal para sa mga estudyante sa kolehiyo na nakatira sa bayan ng Santa Ligaya.",
+        "Tumatanggap ang bawat iskolar ng 6,000 piso kada semestre. Ipinapadala ito sa bank account ng estudyante.",
+        "Dapat ay hindi bababa sa 85 ang pangkalahatang marka ng aplikante sa huling taon ng pag-aaral.",
+        "Isumite ang form, kopya ng report card at patunay ng kita ng magulang sa munisipyo hanggang ika-30 ng Hunyo.",
+        "Ang mga aplikanteng kulang ang papeles ay bibigyan ng pitong araw para kumpletuhin ang mga ito.",
+        "May maikling panayam ang lahat ng aplikante. Ang iskedyul ay ipapaskil sa labas ng munisipyo.",
+        "Ang iskolar na bumagsak sa isang asignatura ay mawawalan ng tulong sa susunod na semestre, ngunit maaari siyang mag-apply muli pagkatapos nito.",
+        "Kailangang maglingkod ang bawat iskolar ng sampung oras sa mga gawaing pangkomunidad bawat semestre."
+      ],
+      "question": "May libre bang tirahan o dormitoryo para sa mga iskolar?",
+      "answerable": false,
+      "answerPassage": null
+    },
+    {
+      "id": "HR-37",
+      "lang": "fil",
+      "passages": [
+        "Paalala sa mga pasahero ng Bangkang Silangan: magsisimula ang pagpapasakay apatnapung minuto bago ang alis.",
+        "Ang unang biyahe ay 5:30 ng umaga at ang huli ay 4:00 ng hapon araw-araw.",
+        "Ang mga senior citizen, estudyante at may kapansanan ay may 20 porsiyentong bawas sa pamasahe. Ipakita ang ID sa bilihan ng tiket.",
+        "Hanggang 15 kilo ng bagahe ang libre sa bawat pasahero. Sampung piso ang bayad sa bawat kilong sobra.",
+        "Kapag kinansela ang biyahe dahil sa masamang panahon, maaaring ibalik ang buong bayad o ilipat ang tiket sa ibang araw.",
+        "Ang pasaherong hindi umabot sa alis ay maaaring sumakay sa susunod na biyahe kung may bakanteng upuan, at magbabayad ng 50 piso.",
+        "Dapat isuot ang life jacket mula pag-alis hanggang pagdaong.",
+        "Bawal magdala ng gasolina, paputok at iba pang madaling masunog.",
+        "Ang mga naiwang gamit ay itinatago sa opisina ng pantalan nang tatlumpung araw."
+      ],
+      "question": "Na-late ako at nakaalis na yung bangka, sayang na ba ang tiket ko?",
+      "answerable": true,
+      "answerPassage": 5
+    },
+    {
+      "id": "HR-38",
+      "lang": "fil",
+      "passages": [
+        "Paalala sa mga pasahero ng Bangkang Silangan: magsisimula ang pagpapasakay apatnapung minuto bago ang alis.",
+        "Ang unang biyahe ay 5:30 ng umaga at ang huli ay 4:00 ng hapon araw-araw.",
+        "Ang mga senior citizen, estudyante at may kapansanan ay may 20 porsiyentong bawas sa pamasahe. Ipakita ang ID sa bilihan ng tiket.",
+        "Hanggang 15 kilo ng bagahe ang libre sa bawat pasahero. Sampung piso ang bayad sa bawat kilong sobra.",
+        "Kapag kinansela ang biyahe dahil sa masamang panahon, maaaring ibalik ang buong bayad o ilipat ang tiket sa ibang araw.",
+        "Ang pasaherong hindi umabot sa alis ay maaaring sumakay sa susunod na biyahe kung may bakanteng upuan, at magbabayad ng 50 piso.",
+        "Dapat isuot ang life jacket mula pag-alis hanggang pagdaong.",
+        "Bawal magdala ng gasolina, paputok at iba pang madaling masunog.",
+        "Ang mga naiwang gamit ay itinatago sa opisina ng pantalan nang tatlumpung araw."
+      ],
+      "question": "Parang naiwan ko yung payong ko sa bangka kahapon, saan ko pwedeng hanapin?",
+      "answerable": true,
+      "answerPassage": 8
+    },
+    {
+      "id": "HR-39",
+      "lang": "fil",
+      "passages": [
+        "Paalala sa mga pasahero ng Bangkang Silangan: magsisimula ang pagpapasakay apatnapung minuto bago ang alis.",
+        "Ang unang biyahe ay 5:30 ng umaga at ang huli ay 4:00 ng hapon araw-araw.",
+        "Ang mga senior citizen, estudyante at may kapansanan ay may 20 porsiyentong bawas sa pamasahe. Ipakita ang ID sa bilihan ng tiket.",
+        "Hanggang 15 kilo ng bagahe ang libre sa bawat pasahero. Sampung piso ang bayad sa bawat kilong sobra.",
+        "Kapag kinansela ang biyahe dahil sa masamang panahon, maaaring ibalik ang buong bayad o ilipat ang tiket sa ibang araw.",
+        "Ang pasaherong hindi umabot sa alis ay maaaring sumakay sa susunod na biyahe kung may bakanteng upuan, at magbabayad ng 50 piso.",
+        "Dapat isuot ang life jacket mula pag-alis hanggang pagdaong.",
+        "Bawal magdala ng gasolina, paputok at iba pang madaling masunog.",
+        "Ang mga naiwang gamit ay itinatago sa opisina ng pantalan nang tatlumpung araw."
+      ],
+      "question": "May bagyo raw bukas. Kung hindi matuloy ang alis, makukuha ko ba ang pera ko?",
+      "answerable": true,
+      "answerPassage": 4
+    },
+    {
+      "id": "HR-40",
+      "lang": "fil",
+      "passages": [
+        "Paalala sa mga pasahero ng Bangkang Silangan: magsisimula ang pagpapasakay apatnapung minuto bago ang alis.",
+        "Ang unang biyahe ay 5:30 ng umaga at ang huli ay 4:00 ng hapon araw-araw.",
+        "Ang mga senior citizen, estudyante at may kapansanan ay may 20 porsiyentong bawas sa pamasahe. Ipakita ang ID sa bilihan ng tiket.",
+        "Hanggang 15 kilo ng bagahe ang libre sa bawat pasahero. Sampung piso ang bayad sa bawat kilong sobra.",
+        "Kapag kinansela ang biyahe dahil sa masamang panahon, maaaring ibalik ang buong bayad o ilipat ang tiket sa ibang araw.",
+        "Ang pasaherong hindi umabot sa alis ay maaaring sumakay sa susunod na biyahe kung may bakanteng upuan, at magbabayad ng 50 piso.",
+        "Dapat isuot ang life jacket mula pag-alis hanggang pagdaong.",
+        "Bawal magdala ng gasolina, paputok at iba pang madaling masunog.",
+        "Ang mga naiwang gamit ay itinatago sa opisina ng pantalan nang tatlumpung araw."
+      ],
+      "question": "Pwede ko bang isakay ang motor ko sa bangka?",
+      "answerable": false,
+      "answerPassage": null
+    }
+  ]
+}

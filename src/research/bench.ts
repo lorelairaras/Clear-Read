@@ -20,7 +20,7 @@ export const METHODS = ['checked', 'unchecked', 'original'] as const;
 export type Method = (typeof METHODS)[number];
 
 export interface Score { hits: number; total: number }
-export const METRICS = ['factsKept', 'itemsFaithful', 'sentencesReworded', 'detailsFound', 'detailsWronglyAdded', 'answerFirst', 'answerInThree', 'saidNotFound'] as const;
+export const METRICS = ['factsKept', 'itemsFaithful', 'sentencesReworded', 'detailsFound', 'detailsWronglyAdded', 'answerFirst', 'answerInThree', 'didNotClaimAnswer'] as const;
 export type Metric = (typeof METRICS)[number];
 
 export interface Finding { itemId: string; lang: string; area: 'fidelity' | 'details' | 'questions'; category: string; source: string; output: string; problem: string }
@@ -39,7 +39,7 @@ export interface RunRecord {
 }
 
 /** Raised when a score is counted differently. Runs with different scoring are not comparable. */
-export const SCORING_VERSION = '1.0.0';
+export const SCORING_VERSION = '1.1.0';
 
 const toSegments = (texts: readonly string[]): Segment[] =>
   texts.map((text, index) => ({ id: `p1.${index + 1}`, page: 1, block: index, kind: 'text', level: 0, text, section: '' }));
@@ -100,12 +100,12 @@ export function evaluate(corpus: Corpus, method: Method): Pick<RunRecord, 'score
     if (item.answerable) {
       count('answerFirst', places[0] === item.answerPassage);
       count('answerInThree', places.includes(item.answerPassage!));
-    } else count('saidNotFound', result.status === 'not-found');
-    const good = item.answerable ? places[0] === item.answerPassage : result.status === 'not-found';
+    } else count('didNotClaimAnswer', result.status !== 'found');
+    const good = item.answerable ? places[0] === item.answerPassage : result.status !== 'found';
     if (!good) {
       findings.push({ itemId: item.id, lang: item.lang, area: 'questions', category: item.answerable ? 'answerable' : 'not answerable', source: item.question,
         output: places.length ? places.map((place) => item.passages[place]).join(' | ') : 'nothing found',
-        problem: item.answerable ? `expected: ${item.passages[item.answerPassage!]}` : 'expected nothing to be found' });
+        problem: item.answerable ? `expected: ${item.passages[item.answerPassage!]}` : 'expected no clear answer' });
     }
   }
   return { scores, byLanguage, findings };

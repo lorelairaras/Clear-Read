@@ -11,12 +11,14 @@ export interface Passage {
   matched: string[];
 }
 export interface AskResult {
-  status: 'found' | 'not-found' | 'too-short';
+  /** unsure: some words match, but not enough to suggest this is an answer. The reader is told so. */
+  status: 'found' | 'unsure' | 'not-found' | 'too-short';
   passages: Passage[];
 }
 
 const STOP = new Set(
   `a an the of to in on at is are was were be been do does did i you we they he she it my your our their me us them mine ours this that these those and or for with from by as if can could will would may might must should shall what which who whom whose when where why how much many long there any some about have has had need get say says mention mentions mentioned document section mean means happens happen tell please not no
+  want wants know go going take make let able still also just use using someone somebody anyone person people possible ever really now then so but because into out up our am im i'm me's its it's don't doesn't there's what's
   ang ng mga sa na ay at para kung ito iyon ba po ako ko ikaw ka mo kami tayo sila ni kay si o may ano anong sino saan kailan bakit paano gaano ilan magkano nasa ang-mga dito dokumento sinasabi mayroon meron`.split(/\s+/),
 );
 
@@ -34,7 +36,7 @@ const GROUPS = [
   'residence address live lives resident residents residente nakatira',
   'submit submission submitted send magsumite isumite magpasa ipasa pagsusumite',
   'apply application applications applicant applicants applying mag-apply aplikasyon aplikante',
-  'child children minor minors bata menor',
+  'child children minor minors bata menor anak',
   'member members membership kasapi miyembro',
   'penalty penalties fine fines late multa',
   'borrow borrowing borrowed loan humiram hiram paghiram',
@@ -44,7 +46,16 @@ const GROUPS = [
   'renew renewal renewed mag-renew',
   'id identification',
   'lose lost replace replaced replacement nawala mawala nawalang kapalit',
-  'pet pets animal animals alagang hayop',
+  'pet pets dog dogs cat cats animal animals alagang hayop aso pusa',
+  'parking park car cars vehicle vehicles motorcycle paradahan sasakyan motorsiklo',
+  'rent rental lease upa renta',
+  'move moving moved vacate lumipat paglipat umalis',
+  'broken damage damaged damages break sira nasira pinsala',
+  'food eat eating meal meals drink drinks pagkain kumain kain',
+  'sick illness ill medical sakit maysakit',
+  'job work employment trabaho',
+  'money cash pera salapi',
+  'kid kids student students pupil pupils estudyante mag-aaral',
   'bring dalhin magdala',
   'visitor visitors guest guests bisita',
   'leave absence absent lumiban pagliban',
@@ -72,6 +83,10 @@ function answerShape(question: string): RegExp | null {
   return null;
 }
 
+/** Share of the question's meaningful words, by weight, that a passage has to contain. */
+const STRONG = 0.5;
+const WEAK = 0.15;
+
 export function ask(question: string, segments: readonly Segment[], limit = 3): AskResult {
   const wanted = [...new Set(terms(question))];
   if (!wanted.length) return { status: 'too-short', passages: [] };
@@ -81,7 +96,9 @@ export function ask(question: string, segments: readonly Segment[], limit = 3): 
   const weight = new Map(
     wanted.map((word) => {
       const seen = indexed.filter((entry) => entry.own.includes(word)).length;
-      return [word, Math.log(1 + (indexed.length - seen + 0.5) / (seen + 0.5))] as const;
+      const rarity = (count: number) => Math.log(1 + (indexed.length - count + 0.5) / (count + 0.5));
+      // A word the document never uses says little: people ask in their own words.
+      return [word, seen ? rarity(seen) : rarity(1) * 0.55] as const;
     }),
   );
   const totalWeight = [...weight.values()].reduce((sum, value) => sum + value, 0);
@@ -103,15 +120,14 @@ export function ask(question: string, segments: readonly Segment[], limit = 3): 
           covered += value * 0.5;
         }
       }
-      if (shape && !shape.test(segment.text)) covered *= 0.5;
+      if (shape && !shape.test(segment.text)) covered *= 0.6;
       return { segment, score, matched, share: totalWeight ? covered / totalWeight : 0 };
     })
-    // Half of the question's meaningful words, by weight, must be there. Otherwise say nothing was found.
-    .filter((entry) => entry.matched.length > 0 && entry.share >= 0.5)
+    .filter((entry) => entry.matched.length > 0 && entry.share >= WEAK)
     .sort((a, b) => b.share * b.score - a.share * a.score)
-    .slice(0, limit)
-    .map(({ segment, score, matched }) => ({ segment, score, matched }));
-  return { status: passages.length ? 'found' : 'not-found', passages };
+    .slice(0, limit);
+  const status = !passages.length ? 'not-found' : passages[0]!.share >= STRONG ? 'found' : 'unsure';
+  return { status, passages: passages.map(({ segment, score, matched }) => ({ segment, score, matched })) };
 }
 
 /** Plain text search over a whole document. Ignores case and accents. */
