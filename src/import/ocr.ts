@@ -33,7 +33,7 @@ export function ocrPage(number: number, lines: readonly OcrLine[], confidence: n
     }
     return { cells, y: line.y1, size };
   });
-  const text = layoutLines(placed);
+  const text = layoutLines(placed, 'unread');
   if (!/[\p{L}\p{N}]{2}/u.test(text)) return { number, text: '', status: 'unread', method: 'ocr', uncertainWords: [] };
   return { number, text, status: uncertain.size || confidence < PAGE_LIMIT ? 'uncertain' : 'read', method: 'ocr', uncertainWords: [...uncertain] };
 }

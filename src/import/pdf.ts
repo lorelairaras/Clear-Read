@@ -37,12 +37,12 @@ export function layoutText(items: readonly Item[]): string {
     const size = item.size || 10;
     const cell: Cell | undefined = line?.cells.at(-1);
     const gap = cell ? item.x - cell.right : 0;
-    const digits = /^\s*\d{1,2}\s*$/;
+    const digits = /^[\d\s,–-]*\d[\d\s,–-]*$/;
     if (line && cell && gap > -line.size * 2 && Math.abs(line.y - y) < Math.max(2, Math.max(line.size, size) * 0.6)) {
       const raised = line.y - y;
       const small = Math.min(line.size, size) < Math.max(line.size, size) * 0.8;
-      if (small && size < line.size && raised > line.size * 0.12 && gap < line.size * 0.6 && digits.test(item.str)) {
-        // A raised number is a footnote mark. "PHP 500" with a small 1 must not become 5001.
+      if (size <= line.size && raised > line.size * (small ? 0.12 : 0.2) && gap < line.size * 0.6 && digits.test(item.str)) {
+        // A raised number is a footnote mark or cents. "PHP 500" with a raised 1 must not become 5001.
         const mark = item.str.trim();
         cell.text += /(?:^|[\s\d])(?:m|cm|mm|km|ft|in)$/i.test(cell.text) && /^[23]$/.test(mark) ? (mark === '2' ? '²' : '³') : ` [${mark}]`;
         cell.right = item.x + item.width;

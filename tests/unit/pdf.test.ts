@@ -7,12 +7,12 @@ const at = (str: string, x: number, y: number) => ({ str, x, y, size: 10, width:
 describe('text layout of a PDF page', () => {
   it('does not join text from two columns into one sentence', () => {
     const text = layoutText([at('You must pay', 50, 700), at('Children under 5', 300, 700), at('the full fee.', 50, 686), at('do not pay.', 300, 686)]);
-    expect(text).toBe('| You must pay the full fee. | Children under 5 do not pay. |');
+    expect(text).toBe('| You must pay | Children under 5 |\n| the full fee. | do not pay. |');
   });
   it('sees columns even when a wide blank fills the gap, as real files do', () => {
     const blank = (y: number) => ({ str: ' ', x: 110, y, size: 10, width: 190, end: false });
     const text = layoutText([at('You must pay', 50, 700), blank(700), at('Children under 5', 300, 700), at('the full fee.', 50, 686), blank(686), at('do not pay.', 300, 686)]);
-    expect(text).toBe('| You must pay the full fee. | Children under 5 do not pay. |');
+    expect(text).toBe('| You must pay | Children under 5 |\n| the full fee. | do not pay. |');
   });
   const grid = (...rows: [number, string][][]) => layoutText(rows.flatMap((row, index) => row.map(([x, str]) => at(str, x, 700 - index * 14))));
   it('keeps an empty cell empty, so a fee stays under its own heading', () => {
@@ -29,6 +29,28 @@ describe('text layout of a PDF page', () => {
   it('keeps a footnote mark apart from an amount', () => {
     expect(layoutText([at('PHP 500', 50, 700), { str: '1', x: 85, y: 704, size: 6, width: 3, end: false }, at('is due.', 91, 700)])).toBe('PHP 500 [1] is due.');
     expect(layoutText([at('It is 50 m', 50, 700), { str: '2', x: 100, y: 704, size: 6, width: 3, end: false }])).toBe('It is 50 m²');
+  });
+  it('never glues raised cents or a list of marks to an amount', () => {
+    const raised = (str: string, size: number) => layoutText([at('PHP 500', 50, 700), { str, x: 85, y: 704, size, width: str.length * 3, end: false }]);
+    expect(raised('00', 10)).toBe('PHP 500 [00]');
+    expect(raised('1,2', 6)).toBe('PHP 500 [1,2]');
+    expect(raised('123', 9)).toBe('PHP 500 [123]');
+  });
+  it('keeps rows in lower case apart, and joins a label that wraps', () => {
+    expect(grid([[50, 'repair of water meter'], [250, '500']], [[50, 'removal of water meter']], [[50, 'new water meter'], [250, '900']])).toBe('| repair of water meter | 500 |\n| removal of water meter | – |\n| new water meter | 900 |');
+    expect(layoutText([at('Certificate of Live', 50, 700), at('155', 250, 700), at('Birth', 50, 688), at('Marriage Record', 50, 660), at('210', 250, 660), at('Clearance', 50, 632), at('90', 250, 632)])).toBe('| Certificate of Live Birth | 155 |\n| Marriage Record | 210 |\n| Clearance | 90 |');
+  });
+  it('uses the columns above for rows further down', () => {
+    expect(layoutText([at('Trip', 50, 700), at('Adult', 200, 700), at('Child', 300, 700), at('Bus', 50, 686), at('50', 200, 686), at('20', 300, 686), at('Ferry', 50, 630), at('90', 300, 630)])).toContain('| Ferry | – | 90 |');
+  });
+  it('marks a cell that covers two columns', () => {
+    expect(grid([[50, 'Trip'], [200, 'Adult fee'], [260, 'Child fee']], [[50, 'Bus'], [200, 'PHP 50'], [260, 'PHP 20']], [[50, 'Ferry'], [200, 'PHP 30 for every person']])).toContain('| Ferry | PHP 30 for every person | 〃 |');
+  });
+  it('puts long labels back beside their amounts when stored column by column', () => {
+    expect(layoutText([at('Copy of a birth certificate for one person', 50, 700), at('Copy of a marriage certificate for two people', 50, 680), at('500', 400, 700), at('900', 400, 680)])).toBe('| Copy of a birth certificate for one person | 500 |\n| Copy of a marriage certificate for two people | 900 |');
+  });
+  it('does not take a narrow row of amounts for stretched text', () => {
+    expect(grid([[50, 'Zone'], [85, 'Bus'], [115, 'Van'], [145, 'Taxi']], [[50, 'East'], [85, '500'], [115, '600'], [145, '700']], [[50, 'West'], [85, '510'], [145, '710']])).toBe('| Zone | Bus | Van | Taxi |\n| East | 500 | 600 | 700 |\n| West | 510 | – | 710 |');
   });
   it('separates side-by-side text on one line, and columns set at different heights', () => {
     expect(layoutText([at('Adults must pay the fee', 50, 700), at('Children do not pay the fee', 300, 700)])).toBe('| Adults must pay the fee | Children do not pay the fee |');

@@ -133,8 +133,9 @@ test('real PDFs with columns, form entries and a turned page keep facts together
   await expect(row(page, 'columns')).toContainText('Ready');
   await page.getByRole('link', { name: 'columns' }).click();
   const cells = page.locator('.blocks th, .blocks td');
-  await expect(cells).toHaveText(['You must pay the full fee.', 'Children under 5 do not pay.']);
+  await expect(cells).toHaveText(['You must pay', 'Children under 5', 'the full fee.', 'do not pay.']);
   await expect(page.locator('.source-text').filter({ hasText: 'PHP 9,000' })).toContainText('Amount owed: PHP 9,000');
+  await expect(page.getByText('This page has a table or columns.')).toBeVisible();
   await page.getByRole('link', { name: 'Next' }).click();
   await expect(cells).toHaveText(['Adult', 'PHP 500', 'Child', 'Free']);
 });

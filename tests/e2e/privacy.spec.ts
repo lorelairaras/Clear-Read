@@ -21,10 +21,11 @@ test('nothing leaves the site during normal use, and the page itself blocks it',
 });
 
 const SOURCE = 'You must bring an ID unless you are a member. The fee is PHP 50. Doors open at 9 a.m.';
-async function withModel(page: Page, claims: unknown) {
+async function withModel(page: Page, claims: unknown, delay = 0) {
   await page.route('http://localhost:11434/**', async (route) => {
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' } });
     const json = route.request().url().endsWith('/api/tags') ? { models: [{ name: 'gpt-oss:120b-cloud', remote_host: 'https://ollama.com' }, { name: 'renamed', remote_model: 'big' }, { name: 'stand-in:test' }] } : { message: { content: typeof claims === 'string' ? claims : JSON.stringify({ claims }) } };
+    if (!route.request().url().endsWith('/api/tags') && delay) await new Promise((done) => { setTimeout(done, delay); });
     return route.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
   });
   await page.goto('./#/settings');
@@ -70,6 +71,17 @@ test('a missing local model is explained', async ({ page }) => {
   await page.getByLabel('Use a model on this computer').check();
   await page.getByRole('button', { name: 'Find models' }).click();
   await expect(page.getByText('The local model could not be reached.')).toBeVisible();
+});
+
+test('saving something else does not stop a model request', async ({ page }) => {
+  await withModel(page, [{ claim: 'The fee is PHP 50.', sourceSegmentIds: ['p1.2'] }], 1500);
+  // Another tab saves while the model is still working.
+  const other = await page.context().newPage();
+  await other.goto('./');
+  await other.getByRole('button', { name: /^Community Library/ }).click();
+  await expect(row(other, 'Community Library')).toContainText('Ready');
+  await expect(page.getByText('AI wording left out because a check failed.')).toHaveCount(2);
+  await expect(page.getByText('Stopped.')).toHaveCount(0);
 });
 
 test('model wording that says the opposite or adds an address is not shown', async ({ page }) => {

@@ -5,6 +5,10 @@ const MARKER = /^\(?(\d{1,2}|[a-z]|[ivx]{2,4})[.)]\s|^(\d{1,2}(?:\.\d{1,2})+)\.?
 const EXPECTS_NUMBER = /\b(?:january|february|march|april|may|june|july|august|september|october|november|december|section|article|rule|page|number|no|chapter|clause|php|and|or|to|than|of|within|least|most|for|after|before)\.?$/i;
 const ROMAN: Record<string, number> = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10 };
 
+export const expectsNumber = (text: string) => EXPECTS_NUMBER.test(text.trim());
+/** "500" or "PHP 90.00" alone. It belongs to something, but the line above may not be it. */
+export const isAmountOnly = (text: string) => /^(?:php|₱|p|usd|\$)?\s*\d[\d\s.,/%-]*$/i.test(text.trim());
+
 /** The last place reached in each kind of list on the page. */
 export type ListPlaces = Map<string, number>;
 

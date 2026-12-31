@@ -151,6 +151,9 @@ function Model({ pageSegments, document, version, onShow }: ToolProps) {
   const controller = useRef<AbortController | null>(null);
   const passages = useMemo(() => pageSegments.filter((segment) => segment.kind === 'text' || segment.kind === 'item').slice(0, PASSAGE_LIMIT), [pageSegments]);
   const page = pageSegments[0]?.page ?? 0;
+  const current = useRef(passages);
+  useEffect(() => { current.current = passages; }, [passages]);
+  // A text version never changes. Watching the passages themselves would stop a request each time anything is saved.
   useEffect(() => {
     let live = true;
     setReply(null);
@@ -159,10 +162,10 @@ function Model({ pageSegments, document, version, onShow }: ToolProps) {
       const latest = saved.filter((item) => item.page === page && item.language === target).sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0];
       if (!live || !latest) return;
       const covered = new Set(latest.claims.flatMap((claim) => claim.sourceSegmentIds));
-      setReply({ model: latest.model, claims: latest.claims, withheld: passages.filter((segment) => !covered.has(segment.id)).map((segment) => ({ segmentId: segment.id, problems: [] })) });
+      setReply({ model: latest.model, claims: latest.claims, withheld: current.current.filter((segment) => !covered.has(segment.id)).map((segment) => ({ segmentId: segment.id, problems: [] })) });
     });
     return () => { live = false; controller.current?.abort(); };
-  }, [document.id, version, page, target, passages]);
+  }, [document.id, version, page, target]);
   if (!prefs.modelOn || !prefs.model) return <><p>{t('modelIntro')}</p><p><a href={href('settings')}>{t('modelOff')}</a></p></>;
   const run = async () => {
     const own = new AbortController();

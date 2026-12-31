@@ -74,7 +74,7 @@ export function signals(text: string): Map<Signal, number> {
 }
 
 const NUMBER_WORDS =
-  'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million half twice once isa dalawa dalawang tatlo tatlong apat limang lima anim pito walo siyam sampu sampung'.split(' ');
+  'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion milyon milyong bilyon bilyong second third fourth fifth dozen half twice once isa dalawa dalawang tatlo tatlong apat limang lima anim pito walo siyam sampu sampung'.split(' ');
 const NUMBER_WORD = new RegExp(`\\b(?:${NUMBER_WORDS.join('|')})\\b`, 'g');
 
 const cleanNumber = (value: string) => value.replace(/,(?=\d{3}\b)/g, '').replace(/[.,:]+$/, '');
@@ -136,14 +136,54 @@ const addresses = (text: string) => (text.match(ADDRESS) ?? []).map((value) => v
 const sequence = (text: string) =>
   (text.toLowerCase().match(new RegExp(`\\d[\\d,.:/-]*|${NUMBER_WORD.source}`, 'g')) ?? []).map(cleanNumber).join(' ');
 
-/** Number words in both languages, so "limang araw" and "ten days" can be compared. "One" is left out: it is also "a". */
-const WORD_VALUES = new Map(
-  'two dalawa dalawang=2|three tatlo tatlong=3|four apat=4|five lima limang=5|six anim=6|seven pito pitong=7|eight walo walong=8|nine siyam=9|ten sampu sampung=10|eleven labing-isa labing-isang=11|twelve labindalawa labindalawang=12|fifteen labinlima labinlimang=15|twenty dalawampu dalawampung=20|thirty tatlumpu tatlumpung=30|forty apatnapu apatnapung=40|fifty limampu limampung=50|sixty animnapu animnapung=60|ninety siyamnapu siyamnapung=90|half kalahati kalahating=half|hundred daan daang sandaan sandaang=100|thousand libo libong sanlibo sanlibong=1000'
-    .split('|').flatMap((group) => { const [names, value] = group.split('='); return names!.split(' ').map((name) => [name, value!] as const); }),
-);
-/** Every number in order. "Five (5) days" counts once. */
-const anyLanguageNumbers = (text: string) =>
-  (text.toLowerCase().match(/\d[\d,.:/-]*|[\p{L}-]+/gu) ?? []).map((word) => (/\d/.test(word) ? cleanNumber(word) : WORD_VALUES.get(word))).filter((value, index, all) => value !== undefined && value !== all.slice(0, index).findLast((earlier) => earlier !== undefined)).join(' ');
+/**
+ * Number words in both languages, so "limang araw" and "ten days" can be compared. "One" and "first"
+ * are left out: "isang" also means "a".
+ */
+const WORD_VALUES = new Map<string, number>();
+{
+  const add = (value: number, names: string) => { for (const name of names.split(' ')) WORD_VALUES.set(name, value); };
+  const units = ['', 'isa', 'dalawa', 'tatlo', 'apat', 'lima', 'anim', 'pito', 'walo', 'siyam'];
+  const english = ' two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+  english.forEach((name, index) => { if (name) add(index + 1, name); });
+  'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((name, index) => add((index + 2) * 10, name));
+  'second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split(' ').forEach((name, index) => add(index + 2, name));
+  const linked = (name: string) => (/[aeiou]$/.test(name) ? `${name} ${name}ng` : name);
+  units.forEach((name, value) => {
+    if (value > 1) add(value, linked(name));
+    if (value > 1) add(value, `ika${name} ika-${name} ika${name}ng ikalawang ikalawa`.split(' ').filter((word) => value === 2 || !word.startsWith('ikalawa')).join(' '));
+    if (value) add(10 + value, linked(`labing-${name}`) + ' ' + linked(`labing${name}`) + ' ' + linked(`labin${name}`));
+  });
+  add(12, 'labindalawa labindalawang'); add(13, 'labintatlo labintatlong');
+  add(2, 'pangalawa pangalawang twice'); add(3, 'pangatlo pangatlong ikatlo ikatlong thrice'); add(4, 'pang-apat ikaapat');
+  add(10, 'sampu sampung diyes'); add(20, 'dalawampu dalawampung'); add(30, 'tatlumpu tatlumpung'); add(40, 'apatnapu apatnapung'); add(50, 'limampu limampung');
+  add(60, 'animnapu animnapung'); add(70, 'pitumpu pitumpung'); add(80, 'walumpu walumpung'); add(90, 'siyamnapu siyamnapung');
+  'dos tres kuwatro singko sais siyete otso nuwebe'.split(' ').forEach((name, index) => add(index + 2, name)); add(4, 'kwatro');
+  'onse dose trese katorse kinse disisais disisiyete disiotso disinuwebe'.split(' ').forEach((name, index) => add(index + 11, name));
+  'bente treynta kuwarenta singkuwenta sisenta sitenta otsenta nobenta'.split(' ').forEach((name, index) => add((index + 2) * 10, name));
+  add(20, 'beinte'); add(30, 'trenta'); add(40, 'kwarenta'); add(50, 'singkwenta');
+  add(0.5, 'half kalahati kalahating'); add(12.5, 'dozen dosena dosenang');
+  add(100, 'hundred daan daang sandaan sandaang'); add(1e3, 'thousand libo libong sanlibo sanlibong');
+  add(1e6, 'million milyon milyong'); add(1e9, 'billion bilyon bilyong'); add(1e12, 'trillion trilyon trilyong');
+}
+/** Every number in order. "Five (5) days" counts once, and "twenty-five" is one number. */
+function anyLanguageNumbers(text: string): string {
+  const found: string[] = [];
+  let tens = 0;
+  for (const word of text.toLowerCase().replace(/['’]t\s+/g, '-').match(/\d[\d,.:/-]*|\p{L}+(?:-\p{L}+)*/gu) ?? []) {
+    const whole = WORD_VALUES.get(word);
+    const values = /\d/.test(word) ? [cleanNumber(word)] : whole !== undefined ? [whole] : word.split('-').map((part) => (part === 'one' || part === 'isa' || part === 'isang' ? 1 : WORD_VALUES.get(part))).filter((value) => value !== undefined);
+    // "one-time" and "one" say nothing here. "Twenty-one" does.
+    if (values.length === 1 && values[0] === 1) continue;
+    for (const value of values) {
+      if (tens && typeof value === 'number' && value > 0 && value < 10) { found[found.length - 1] = String(tens + value); tens = 0; continue; }
+      tens = typeof value === 'number' && value >= 20 && value < 100 ? value : 0;
+      if (found.at(-1) !== String(value)) found.push(String(value));
+    }
+    if (word.includes('-')) tens = 0;
+  }
+  return found.join(' ');
+}
 
 const differs = (a: Set<string>, b: Set<string>) => a.size !== b.size || [...a].some((value) => !b.has(value));
 

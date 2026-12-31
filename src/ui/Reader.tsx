@@ -183,6 +183,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
           {pageRecord.status === 'uncertain' && <Notice tone="warn" actions={<a className="button" href={href('review', record.id, { page })}>{t('review')}</a>}>{t('uncertainPage')}</Notice>}
           {pageRecord.status === 'unread' && <Notice tone="warn" actions={<a className="button" href={href('review', record.id, { page })}>{t('review')}</a>}>{t('unreadPage')}</Notice>}
           {pageRecord.status === 'read' && pageRecord.method === 'ocr' && <p className="muted">{t('fromPicture')} <a href={href('review', record.id, { page })}>{t('review')}</a></p>}
+          {!showingPicture && hasPictures(record) && pageRecord.method !== 'corrected' && blocks.some((block) => block.kind === 'row') && <Notice actions={<button type="button" onClick={() => { setView('original'); setPicture(true); }}>{t('seePicture')}</button>}>{t('tableNote')}</Notice>}
           {pageRecord.status === 'blank' && <p className="muted">{t('blankPage')}</p>}
           {view !== 'original' && blocks.length > 0 && <p className="simple-note">{t(anyChange ? 'simplifiedNote' : 'nothingChanged')}</p>}
           {view === 'compare' && <div className="compare-head" aria-hidden="true"><span>{t('original')}</span><span>{t('simplified')}</span></div>}
