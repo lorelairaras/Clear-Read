@@ -7,4 +7,5 @@ authors:
   - family-names: Raras
     given-names: Lorelai
 version: 1.0.0-rc.1
+license: Apache-2.0
 repository-code: https://github.com/lorelairaras/Clear-Read

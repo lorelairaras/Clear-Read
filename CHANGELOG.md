@@ -2,6 +2,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Apache License 2.0 for everything except the `research/` folder.
+
 ## [1.0.0-rc.1] - 2027-01-01
 
 First version. The repository was empty before this, so nothing is upgraded or replaced.

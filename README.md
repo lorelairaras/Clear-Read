@@ -50,8 +50,10 @@ Every push to `main` runs all checks. If they pass, the site is published to Git
 
 ## Documents
 
-[User guide](docs/user-guide_v1.0.0.md) · [Architecture](docs/architecture_v1.0.0.md) · [Privacy and threats](docs/privacy-and-threat-model_v1.1.0.md) · [Requirements](docs/requirements-and-traceability_v1.0.0.md) · [Test report](docs/test-report_v1.0.1.md) · [Status and handover](docs/status-and-handover_v1.0.1.md) · [Document register](docs/document-register_v1.0.0.md) · [Research](research/)
+[User guide](docs/user-guide_v1.0.0.md) · [Architecture](docs/architecture_v1.0.0.md) · [Privacy and threats](docs/privacy-and-threat-model_v1.1.0.md) · [Requirements](docs/requirements-and-traceability_v1.0.0.md) · [Test report](docs/test-report_v1.0.1.md) · [Status and handover](docs/status-and-handover_v1.0.2.md) · [Document register](docs/document-register_v1.0.0.md) · [Research](research/)
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the author. Packages used here keep their own licenses.
+Copyright 2027 Lorelai Raras. Licensed under the [Apache License 2.0](LICENSE).
+
+The `research/` folder (thesis drafts and study forms) is not covered by it. All rights to that folder are reserved by the author. Packages used here keep their own licenses.
