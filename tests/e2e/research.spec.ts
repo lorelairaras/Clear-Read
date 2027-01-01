@@ -7,7 +7,7 @@ test('compares runs only when they can be compared', async ({ page }) => {
     await page.getByLabel('Test set').selectOption(set);
     await page.getByLabel('Method').selectOption(method);
     await page.getByRole('button', { name: 'Run the test' }).click();
-    await expect(page.locator('.research section > details')).toHaveCount(total);
+    await expect(page.locator('.research .section details')).toHaveCount(total);
   };
   await run('development', 'original', 1);
   await run('development', 'checked', 2);

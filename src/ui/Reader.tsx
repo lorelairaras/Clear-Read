@@ -171,7 +171,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
         </div>
         <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => { const Icon = toolIcon[name]; return <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}><Icon aria-hidden />{t(toolLabel[name])}</button>; })}</div>
       </div>
-      {focus && <button type="button" className="leave-focus" ref={leaveFocus} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
+      {focus && <div className="focus-bar"><h1>{record.title}</h1><button type="button" ref={leaveFocus} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button></div>}
       <div className="reader-grid">
         <details className="outline" open={wide}><summary>{t('outline')}</summary>
           {outline.length ? <ol lang={documentLang(record)}>{outline.map((item) => <li key={item.id} className={`level-${Math.min(3, item.level)}`}><a href={link(item.page, item.id)} aria-current={item.page === page ? 'true' : undefined}>{item.text}</a></li>)}</ol> : <p className="muted">{t('noOutline')}</p>}

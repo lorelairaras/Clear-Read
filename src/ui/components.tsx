@@ -95,7 +95,7 @@ export function AnnounceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!message.text) return setHigh(false);
     const look = () => {
-      const place = document.activeElement?.matches('a, button, input, select, textarea, summary') && document.activeElement.getBoundingClientRect();
+      const place = document.activeElement?.matches('a, button, input, select, textarea, summary, [tabindex="0"]') && document.activeElement.getBoundingClientRect();
       const size = toast.current?.offsetHeight ?? 0;
       if (place) setHigh(place.bottom > window.innerHeight - size - 32 && place.top < window.innerHeight && place.top > size + 32);
     };

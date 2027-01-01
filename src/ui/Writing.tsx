@@ -1,7 +1,7 @@
-import { Copy, Redo2, Undo2 } from 'lucide-react';
+import { Copy, Redo2, SpellCheck, Undo2 } from 'lucide-react';
 import { useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { applyFixes, checkWriting, isSlip, sentencesOf, wordCount, type Finding } from '../domain/writing';
-import { Page, Section, useAnnounce } from './components';
+import { Notice, Page, Section, useAnnounce } from './components';
 import { getDraft, setDraft } from './draft';
 import { usePageTitle } from './hooks';
 import { LanguageContext } from './i18n';
@@ -53,8 +53,6 @@ export default function Writing() {
   const ideas = findings.filter((finding) => !isSlip(finding));
   const tooLong = text.length > MAX;
   const stale = checked !== null && checked !== text;
-  const sentences = useMemo(() => (checked === null ? 0 : sentencesOf(checked).length), [checked]);
-  const words = useMemo(() => (checked === null ? 0 : wordCount(checked)), [checked]);
 
   const write = (next: string) => { setText(next); setDraft(next); };
   const toResults = (list?: string, index = 0) => setTarget({ list, index });
@@ -119,29 +117,51 @@ export default function Writing() {
     {items.length > shown[place] && <button type="button" onClick={() => { setShown({ ...shown, [place]: shown[place] + SHOWN }); toResults(place, shown[place]); }}>{t('writeMore', { n: items.length - shown[place] })}</button>}
   </>);
 
+  const live = useMemo(() => ({ words: wordCount(text), sentences: text.trim() ? sentencesOf(text).length : 0 }), [text]);
+  const example = () => {
+    const next = t('writeExampleText');
+    setPast([...past.slice(-49), text]);
+    write(next);
+    setChecked(next);
+    toResults();
+  };
+  // With nothing written there is nothing to report, so the panel says what the check looks for.
+  const reporting = checked !== null && text.trim() !== '';
+
   return (
-    <Page title={t('write')} lead={t('writeLead')}>
-      <Section title={t('writeText')}>
-        {/* Some browsers send text to an online spelling service, so the browser's own checker stays off. */}
-        <textarea ref={area} aria-label={t('writeText')} rows={12} autoComplete="off" aria-invalid={tooLong || undefined} value={text} spellCheck={false} autoCorrect="off" autoCapitalize="sentences" data-gramm="false" aria-describedby={note} onChange={(event) => { write(event.target.value); }} />
-      <p id={note} className="muted">{t('writePrivate')}</p>
-      <div role="status">{tooLong && <p>{t('writeTooLong', { max: MAX.toLocaleString('en'), n: text.length.toLocaleString('en') })}</p>}</div>
-      <div className="actions">
-        <button type="button" className="primary" disabled={!text.trim() || tooLong} onClick={check}>{t(checked === null ? 'writeCheck' : 'writeCheckAgain')}</button>
-        <button type="button" disabled={!text} onClick={() => void copy()}><Copy aria-hidden />{t('writeCopy')}</button>
-        {past.length > 0 && <button type="button" onClick={() => step(past, setPast, future, setFuture, 'writeUndone')}><Undo2 aria-hidden />{t('writeUndo')}</button>}
-        {future.length > 0 && <button type="button" onClick={() => step(future, setFuture, past, setPast, 'writeRedone')}><Redo2 aria-hidden />{t('writeRedo')}</button>}
-      </div>
-      </Section>
-      {checked !== null && (
-        <Section wide headingRef={results} title={findings.length === 0 ? t('writeNone') : findings.length === 1 ? t('writeFoundOne') : t('writeFound', { n: findings.length })}>
-          <p className="muted">{t('writeCounts', { words, sentences })}</p>
-          <div role="status">{stale && <p>{t('writeStale')}</p>}</div>
-          {slips.length > 0 && <><h3>{t('writeSlips')}</h3>{slips.length > 1 && <div className="actions"><button type="button" disabled={stale} onClick={() => apply(slips)}>{t('writeFixAll', { n: slips.length })}</button></div>}{list(slips, 'slips')}</>}
-          {ideas.length > 0 && <><h3>{t('writeIdeas')}</h3><p className="muted">{t('writeIdeasNote')}</p>{list(ideas, 'ideas')}</>}
+    <Page className="writing" title={t('write')} lead={t('writeLead')}>
+      <div className="split">
+        <Section wide title={t('writeText')}>
+          <div className="editor">
+            {/* Some browsers send text to an online spelling service, so the browser's own checker stays off. */}
+            <textarea ref={area} aria-label={t('writeText')} rows={12} autoComplete="off" aria-invalid={tooLong || undefined} value={text} placeholder={t('writeHint')} spellCheck={false} autoCorrect="off" autoCapitalize="sentences" data-gramm="false" aria-describedby={note} onChange={(event) => { write(event.target.value); }} />
+            <div className="editor-bar">
+              <p>{t('writeCounts', live)}</p>
+              <div>
+                <button type="button" disabled={!past.length} onClick={() => step(past, setPast, future, setFuture, 'writeUndone')}><Undo2 aria-hidden />{t('writeUndo')}</button>
+                <button type="button" disabled={!future.length} onClick={() => step(future, setFuture, past, setPast, 'writeRedone')}><Redo2 aria-hidden />{t('writeRedo')}</button>
+                <button type="button" disabled={!text} onClick={() => void copy()}><Copy aria-hidden />{t('writeCopy')}</button>
+              </div>
+            </div>
+          </div>
+          <div role="status">{tooLong && <p className="problem">{t('writeTooLong', { max: MAX.toLocaleString('en'), n: text.length.toLocaleString('en') })}</p>}</div>
+          <div className="actions">
+            <button type="button" className="primary" disabled={!text.trim() || tooLong} onClick={check}><SpellCheck aria-hidden />{t(checked === null ? 'writeCheck' : 'writeCheckAgain')}</button>
+            {!text && <button type="button" onClick={example}>{t('writeExample')}</button>}
+          </div>
+          <p id={note} className="muted">{t('writePrivate')}</p>
+        </Section>
+        <Section wide className="report" headingRef={results} title={!reporting ? t('writeLooks') : findings.length === 0 ? t('writeNone') : findings.length === 1 ? t('writeFoundOne') : t('writeFound', { n: findings.length })}>
+          {reporting ? (
+            <>
+              <div role="status">{stale && <Notice>{t('writeStale')}</Notice>}</div>
+              {slips.length > 0 && <><h3>{t('writeSlips')}</h3>{slips.length > 1 && <div className="actions"><button type="button" disabled={stale} onClick={() => apply(slips)}>{t('writeFixAll', { n: slips.length })}</button></div>}{list(slips, 'slips')}</>}
+              {ideas.length > 0 && <><h3>{t('writeIdeas')}</h3><p className="muted">{t('writeIdeasNote')}</p>{list(ideas, 'ideas')}</>}
+            </>
+          ) : <ul className="points"><li>{t('writeLooks1')}</li><li>{t('writeLooks2')}</li><li>{t('writeLooks3')}</li></ul>}
           <p className="muted">{t('writeLimits')}</p>
         </Section>
-      )}
+      </div>
     </Page>
   );
 }

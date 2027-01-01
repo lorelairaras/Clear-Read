@@ -123,3 +123,98 @@ for (const name of ['light', 'dark', 'contrast']) {
     expect(found).toEqual([]);
   });
 }
+
+/** Labels must not spill out of their buttons, run over each other, or break inside a word. */
+const broken = (page: Page) => page.evaluate(() => {
+  const out: string[] = [];
+  const range = document.createRange();
+  if (document.documentElement.scrollWidth > window.innerWidth) out.push('the page scrolls sideways');
+  for (const element of document.querySelectorAll<HTMLElement>('button, .button, nav a, .choice label > span, h1, h2, h3, th, td')) {
+    if (!element.checkVisibility() || element.closest('.sr-only, .skip')) continue;
+    const box = element.getBoundingClientRect();
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      if (node.parentElement!.closest('.sr-only')) continue;
+      for (const word of node.data.matchAll(/[\p{L}]{2,}/gu)) {
+        range.setStart(node, word.index); range.setEnd(node, word.index + word[0].length);
+        const parts = [...range.getClientRects()].filter((part) => part.width > 0);
+        if (new Set(parts.map((part) => Math.round(part.top))).size > 1) out.push(`split: ${word[0]}`);
+        if (parts.some((part) => part.left < box.left - 1 || part.right > box.right + 1)) out.push(`spills: ${word[0]}`);
+      }
+    }
+  }
+  return [...new Set(out)];
+});
+const SPACED = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important } p { margin-bottom: 2em !important }';
+
+for (const language of ['en', 'fil'] as const) {
+  test(`labels stay whole on a small phone, also with wider text spacing, ${language}`, async ({ page }) => {
+    test.slow();
+    await page.setViewportSize({ width: 320, height: 700 });
+    await addGuide(page);
+    const found: string[] = [];
+    const address = (await page.getByRole('link', { name: GUIDE, exact: true }).getAttribute('href'))!;
+    await page.goto('./#/settings');
+    await page.locator('.prefs select').selectOption(language);
+    for (const spaced of [false, true]) {
+      for (const place of ['#/documents', '#/settings', '#/help', '#/write', '#/saved', address, `${address}?page=3`]) {
+        await page.goto(`./${place}`);
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        // The site blocks added style tags, so the spacing goes in the way a reader's own tool would add it.
+        if (spaced) await page.evaluate((css) => { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets = [sheet]; }, SPACED);
+        found.push(...(await broken(page)).map((item) => `${place}${spaced ? ' spaced' : ''}: ${item}`));
+      }
+    }
+    expect(found).toEqual([]);
+  });
+}
+
+test('the focus outline is never cut off or covered', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'needs a hardware keyboard');
+  test.slow();
+  await addGuide(page);
+  const walk = async (where: string, steps: number) => {
+    const out: string[] = [];
+    for (let step = 0; step < steps; step++) {
+      await page.keyboard.press('Tab');
+      const problem = await page.evaluate(() => {
+        const element = document.activeElement as HTMLElement;
+        if (!element || element === document.body) return '';
+        // The ring of a round choice is drawn on the words beside the hidden button.
+        const ring = element.matches('.choice input') ? (element.nextElementSibling as HTMLElement) : element;
+        const style = getComputedStyle(ring);
+        const name = `${ring.tagName.toLowerCase()}.${ring.className} "${(ring.textContent ?? '').trim().slice(0, 24)}"`;
+        if (style.outlineStyle === 'none' || parseFloat(style.outlineWidth) < 2) return `no outline: ${name}`;
+        const reach = Math.max(0, parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth));
+        const box = ring.getBoundingClientRect();
+        for (let parent = ring.parentElement; parent && parent !== document.documentElement; parent = parent.parentElement) {
+          if (getComputedStyle(parent).overflowX === 'visible') continue;
+          const edge = parent.getBoundingClientRect();
+          if (box.left - reach < edge.left - 0.5 || box.right + reach > edge.right + 0.5 || (box.height < edge.height && (box.top - reach < edge.top - 0.5 || box.bottom + reach > edge.bottom + 0.5))) return `cut off by ${parent.className || parent.tagName}: ${name}`;
+        }
+        for (const [x, y] of [[box.left + 4, box.top + 4], [box.right - 4, box.bottom - 4]] as const) {
+          const top = document.elementFromPoint(x, y);
+          if (top && !ring.contains(top) && !top.contains(ring) && !element.contains(top)) return `covered: ${name}`;
+        }
+        return '';
+      });
+      if (problem) out.push(`${where}: ${problem}`);
+    }
+    return out;
+  };
+  const found = await walk('library', 16);
+  await page.getByRole('button', { name: /^Options/ }).click();
+  found.push(...(await walk('options', 12)));
+  await page.keyboard.press('Escape');
+  await page.getByRole('link', { name: GUIDE, exact: true }).click();
+  found.push(...(await walk('reader', 45)));
+  await page.getByRole('button', { name: 'Practice', exact: true }).click();
+  found.push(...(await walk('practice', 40)));
+  await page.getByRole('button', { name: 'Focus', exact: true }).click();
+  found.push(...(await walk('focus mode', 12)));
+  await page.goto('./#/write');
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  found.push(...(await walk('writing', 24)));
+  expect([...new Set(found)]).toEqual([]);
+});

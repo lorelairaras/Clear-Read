@@ -75,3 +75,14 @@ test('long text is never cut, and a suggestion near the end can be shown', async
   await expect(page.getByRole('button', { name: 'Check again' })).toBeDisabled();
   expect((await area.inputValue()).length).toBe(50_005);
 });
+
+test('an empty page offers an example, which can be undone', async ({ page }) => {
+  await page.goto('./#/write');
+  await expect(page.getByRole('heading', { name: 'What it looks for' })).toBeVisible();
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await expect(page.getByRole('heading', { name: '4 suggestions' })).toBeFocused();
+  await expect(page.getByText('Words: 22. Sentences: 2.')).toBeVisible();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.getByLabel('Your text')).toHaveValue('');
+  await expect(page.getByRole('heading', { name: 'What it looks for' })).toBeFocused();
+});

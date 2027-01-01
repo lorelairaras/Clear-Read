@@ -20,7 +20,12 @@ const TEXT: Record<string, string[]> = {
   'on-accent': ['accent', 'accent-deep'],
   warn: ['paper', 'surface', 'warn-paper'], good: ['paper', 'surface', 'leaf'], danger: ['paper', 'surface', 'petal'], surface: ['danger'], paper: ['ink'],
 };
-const LINES: Record<string, string[]> = { control: ['paper', 'surface', 'sunken'], accent: ['mark', 'speak'] };
+const LINES: Record<string, string[]> = { control: ['paper', 'surface', 'sunken'], accent: ['mark', 'speak'], 'mark-line': ['paper', 'surface', 'water'], good: ['paper', 'surface', 'water'] };
+
+it('prints dark text on white paper, whatever the theme', () => {
+  const color = tokens(':root, :root[data-theme]');
+  for (const front of ['ink', 'ink-soft', 'accent', 'warn', 'good', 'danger']) for (const back of ['paper', 'surface', 'sunken', 'petal', 'water', 'warn-paper', 'leaf']) expect(ratio(color.get(front)!, color.get(back)!), `${front} on ${back}`).toBeGreaterThanOrEqual(7);
+});
 
 describe.each([['light', ':root'], ['dark', ":root[data-theme='dark']"], ['same as device, dark', "  :root[data-theme='system']"], ['high contrast', ":root[data-theme='contrast']"]])('%s colors', (_name, selector) => {
   const color = tokens(selector);
