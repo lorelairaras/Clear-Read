@@ -66,4 +66,6 @@ export function applyPrefs(prefs: Prefs) {
   root.style.setProperty('--own-ink', shownText(prefs.ownText, prefs.ownPaper));
   root.dataset.tone = isDark(prefs.ownPaper) ? 'dark' : 'light';
   root.lang = prefs.language;
+  // The bar around the page on a phone follows the chosen background.
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).backgroundColor);
 }

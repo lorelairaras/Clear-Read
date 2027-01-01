@@ -5,7 +5,7 @@
  */
 :root {
   color-scheme: light;
-  --paper: #f2f7fd; --surface: #ffffff; --sunken: #e3ecf8; --ink: #16203a; --ink-soft: #3b4662; --line: #c6d4ea; --control: #67769a;
+  --paper: #f2f7fd; --surface: #ffffff; --sunken: #e3ecf8; --ink: #2a3450; --ink-soft: #3f4a66; --line: #c6d4ea; --control: #67769a;
   --accent: #8a0f4f; --accent-deep: #650a39; --on-accent: #ffffff; --petal: #fde8f0; --petal-line: #eda3c2;
   --water: #e2edfc; --water-line: #9dbce8; --warn: #6b3200; --warn-paper: #fff1dd; --warn-line: #dfa966;
   --good: #1b4a2a; --leaf: #e3f3e4; --danger: #8e1020; --mark: #fdeaa8; --mark-line: #7a5c00; --speak: #cfeed6;
@@ -28,7 +28,7 @@
 :root[data-face='clear'] { --reading: var(--text); }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --paper: #0e1626; --surface: #162135; --sunken: #22304a; --ink: #f2f6fd; --ink-soft: #c9d5e8; --line: #35466a; --control: #8b9dbf;
+  --paper: #0e1626; --surface: #162135; --sunken: #22304a; --ink: #d6deec; --ink-soft: #c2cee2; --line: #35466a; --control: #8b9dbf;
   --accent: #ffb7d2; --accent-deep: #ffd3e3; --on-accent: #43031f; --petal: #43213a; --petal-line: #8c4a6c;
   --water: #1d3557; --water-line: #4a6fa5; --warn: #ffd09b; --warn-paper: #3a2812; --warn-line: #94683a;
   --good: #b2e5bf; --leaf: #1d3b2a; --danger: #ffbdbd; --mark: #55430d; --mark-line: #e8c65a; --speak: #1f4632;
@@ -38,7 +38,7 @@
 @media (prefers-color-scheme: dark) {
   :root[data-theme='system'] {
     color-scheme: dark;
-    --paper: #0e1626; --surface: #162135; --sunken: #22304a; --ink: #f2f6fd; --ink-soft: #c9d5e8; --line: #35466a; --control: #8b9dbf;
+    --paper: #0e1626; --surface: #162135; --sunken: #22304a; --ink: #d6deec; --ink-soft: #c2cee2; --line: #35466a; --control: #8b9dbf;
     --accent: #ffb7d2; --accent-deep: #ffd3e3; --on-accent: #43031f; --petal: #43213a; --petal-line: #8c4a6c;
     --water: #1d3557; --water-line: #4a6fa5; --warn: #ffd09b; --warn-paper: #3a2812; --warn-line: #94683a;
     --good: #b2e5bf; --leaf: #1d3b2a; --danger: #ffbdbd; --mark: #55430d; --mark-line: #e8c65a; --speak: #1f4632;
@@ -146,7 +146,7 @@ input[type='color'] { width: 6rem; height: var(--touch); padding: var(--s1); cur
 .editor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s4); padding: var(--s2); padding-inline-start: 1.125rem; border-top: 1px solid var(--line); background: var(--paper); }
 .editor-bar > div { display: flex; flex-wrap: wrap; gap: var(--s1); margin-inline-start: -0.75rem; }
 .editor-bar button { padding-inline: var(--s3); border-color: transparent; background: none; }
-.editor-bar button:disabled { border-color: transparent; }
+.editor-bar button:disabled { border-color: var(--control); }
 .editor-bar button:hover:not(:disabled) { border-color: var(--accent); background: var(--petal); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: start; }
 /* On wide screens the text stays in view while the suggestions beside it scroll. */
@@ -155,7 +155,12 @@ input[type='color'] { width: 6rem; height: var(--touch); padding: var(--s1); cur
   .split > :first-child { position: sticky; top: var(--s4); }
 }
 [aria-invalid='true'] { border-color: var(--danger) !important; border-width: 2px !important; }
-input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); width: 1.5rem; height: 1.5rem; margin: 0; flex: none; }
+/* Drawn here and not by the browser, whose own grays can vanish on a background the reader picked. */
+input[type='radio'], input[type='checkbox'] { appearance: none; display: grid; place-content: center; width: 1.5rem; height: 1.5rem; margin: 0; flex: none; border: 2px solid var(--control); border-radius: 0.3rem; background: var(--surface); }
+input[type='radio'] { border-radius: 50%; }
+input:is([type='radio'], [type='checkbox']):checked { border-color: var(--accent); background: var(--accent); }
+input[type='checkbox']:checked::after { content: ''; width: 0.45rem; height: 0.85rem; margin-top: -0.2rem; border: solid var(--on-accent); border-width: 0 0.2rem 0.2rem 0; transform: rotate(45deg); }
+input[type='radio']:checked::after { content: ''; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--on-accent); }
 .check { display: flex; gap: var(--s3); min-height: var(--touch); padding: 0.625rem 0; cursor: pointer; }
 .check small { display: block; }
 /* After an answer is checked, the chosen one stays easy to see. */
@@ -349,7 +354,7 @@ h3.doc-heading { font-size: calc(var(--reading-size) * 1.15); }
 .changed-word { text-decoration: underline 2px var(--accent); text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
 .hint { font-family: var(--text); font-size: 0.875em; color: var(--ink-soft); }
 .highlight .hint, .speaking .hint { color: var(--ink); }
-.bookmark { border-bottom: 2px solid var(--accent); }
+.bookmark { border-bottom: 3px dashed var(--accent); }
 .highlight.bookmark { border-bottom: 4px double var(--accent); }
 .speaking { background: var(--speak); box-shadow: 0 0 0 0.125rem var(--speak); outline: 2px solid var(--good); outline-offset: 2px; }
 .source-button { padding: 0.125rem 0.5rem; margin-inline-start: -0.5rem; border-color: transparent; background: none; color: var(--ink-soft); font-size: 0.9375rem; font-weight: 500; }
@@ -363,7 +368,7 @@ h3.doc-heading { font-size: calc(var(--reading-size) * 1.15); }
 .source-details li + li { padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .changes { display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; }
 blockquote { font-family: var(--title); font-size: 1.0625rem; line-height: 1.6; padding-inline-start: 0.875rem; border-inline-start: 4px solid var(--water-line); }
-.note-text { padding: 0.625rem 0.875rem; background: var(--mark); border-radius: 0.375rem; white-space: pre-wrap; }
+.note-text { padding: 0.625rem 0.875rem; border: 1px solid var(--mark-line); background: var(--mark); border-radius: 0.375rem; white-space: pre-wrap; }
 .compare-head { display: none; }
 .side-label { display: block; font: 600 0.9375rem/1.5 var(--text); color: var(--ink-soft); }
 .block.compare { padding: 1rem 1.125rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -415,7 +420,7 @@ thead th { background: var(--sunken); }
 .review-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: start; }
 @media (min-width: 60rem) { .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .words { list-style: none; display: flex; flex-wrap: wrap; gap: 0.375rem 0.625rem; }
-mark { background: var(--mark); color: var(--ink); padding: 0 0.25rem; }
+mark { background: var(--mark); color: var(--ink); padding: 0 0.25rem; border-bottom: 2px solid var(--mark-line); }
 .versions { list-style: none; display: grid; }
 .versions a { display: inline-flex; align-items: center; min-height: var(--touch); min-width: var(--touch); }
 .marks { list-style: none; display: grid; gap: var(--s4); }
@@ -442,7 +447,7 @@ mark { background: var(--mark); color: var(--ink); padding: 0 0.25rem; }
   .pager label { grid-column: 1 / -1; grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
-@media (forced-colors: active) { .choice input:checked + span, button[aria-pressed='true'], .app-head nav a[aria-current] { outline: 2px solid Highlight; outline-offset: -4px; } }
+@media (forced-colors: active) { input:is([type='radio'], [type='checkbox']) { appearance: auto; } .choice input:checked + span, button[aria-pressed='true'], .app-head nav a[aria-current] { outline: 2px solid Highlight; outline-offset: -4px; } }
 @media print {
   .app-head, .strip, .lily, .back, .toolbar, .tool-tabs, .outline, .tool, .pager, .progress, .the-end, .source-button, .toast-area, .page-head button, .resumed, .focus-bar, dialog, dialog::backdrop { display: none !important; }
   :root, :root[data-theme] { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #000; --ink-soft: #333; --line: #999; --control: #67769a; --accent: #650a39; --accent-deep: #650a39; --on-accent: #fff; --petal: #fff; --petal-line: #8c4a6c; --water: #fff; --water-line: #67769a; --warn-line: #6b3200; --sunken: #fff; --warn: #6b3200; --warn-paper: #fff; --good: #1b4a2a; --leaf: #fff; --danger: #8e1020; --mark-line: #7a5c00; --mark: #f8e3a1; --speak: #fff; }

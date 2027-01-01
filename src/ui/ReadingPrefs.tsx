@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { COLOR_PAIRS, contrast, isDark, READABLE, STRONG, strongerText } from '../domain/contrast';
+import { COLOR_PAIRS, contrast, HARSH, isDark, READABLE, STRONG, strongerText } from '../domain/contrast';
 import { Check, Choice, Field } from './components';
 import { useT } from './i18n';
 import { resetReading, setPrefs, usePrefs } from './prefs';
@@ -50,6 +50,7 @@ function OwnColors() {
       </div>
       <p role="status">
         {ratio >= STRONG ? t('ownStrong', { n }) : ratio >= READABLE ? t('ownFair', { n }) : t(isDark(ownPaper) ? 'ownCloseWhite' : 'ownCloseBlack', { n })}
+        {ratio > HARSH && <> {t('ownHarsh')}</>}
         {ratio < STRONG && !better && <> {t('ownBetween')}</>}
       </p>
       {better && <button type="button" onClick={() => { setPrefs({ ownText: better }); textColor.current?.focus(); }}>{t('ownFix')}</button>}

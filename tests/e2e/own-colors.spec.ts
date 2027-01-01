@@ -10,6 +10,11 @@ const pick = async (page: Page) => {
 
 test('a reader can pick any text and background color, and it stays', async ({ page }) => {
   await pick(page);
+  expect(await shown(page)).toEqual(['rgb(58, 58, 58)', 'rgb(246, 246, 244)']);
+  await expect(page.getByText('try a soft pair')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Pure white on black' }).click();
+  await expect(page.getByText('try a soft pair')).toBeVisible();
+  expect(await shown(page)).toEqual(['rgb(255, 255, 255)', 'rgb(0, 0, 0)']);
   await page.getByLabel('Text color').fill('#003300');
   await page.getByLabel('Background color').fill('#ffffcc');
   await expect(page.getByText(/^Contrast: 1\d\.\d to 1\. This is strong\./)).toBeVisible();
@@ -70,4 +75,27 @@ test('only the two colors are used on every screen, and printing ignores them', 
     await look(place);
   }
   expect([...new Set(found)]).toEqual([]);
+});
+
+test('the background is right from the first moment, even before the app has loaded', async ({ page }) => {
+  await pick(page);
+  await page.getByRole('button', { name: 'Pure white on black' }).click();
+  await page.route(/\/assets\/index-.*\.js$/, () => { /* never answered: the app does not start */ });
+  await page.goto('./?slow', { waitUntil: 'commit' });
+  await expect.poll(async () => (await shown(page))[1]).toBe('rgb(0, 0, 0)');
+  await expect(page.locator('#root')).toBeEmpty();
+});
+
+test('marks and controls are drawn with lines, not only with a fill', async ({ page }) => {
+  await pick(page);
+  await page.getByLabel('Background color').fill('#000099');
+  await page.getByLabel('Text color').fill('#ffffff');
+  await page.getByLabel('Mark changed words').uncheck();
+  const white = 'rgb(255, 255, 255)';
+  await expect(page.getByLabel('Mark changed words')).toHaveCSS('border-top-color', white);
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', 'rgb(0, 0, 153)');
+  await page.goto('./#/write');
+  await page.getByRole('button', { name: 'Try an example' }).click();
+  await expect(page.locator('.findings mark').first()).toHaveCSS('border-bottom-color', white);
+  await expect(page.getByRole('button', { name: 'Redo' })).toHaveCSS('border-top-style', 'dashed');
 });

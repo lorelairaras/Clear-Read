@@ -11,6 +11,8 @@ export function contrast(a: string, b: string): number {
 
 export const STRONG = 7;
 export const READABLE = 4.5;
+/** WCAG sets no upper limit, but above this some readers find the page harsh, so the app points to softer pairs. */
+export const HARSH = 15;
 /** Black or white, whichever is easier to read here. One of them always reaches at least 4.5 to 1. */
 export const safeText = (paper: string) => (contrast('#000000', paper) >= contrast('#ffffff', paper) ? '#000000' : '#ffffff');
 export const isDark = (paper: string) => safeText(paper) === '#ffffff';
@@ -29,6 +31,11 @@ export function strongerText(text: string, paper: string): string | null {
 }
 
 export const COLOR_PAIRS = [
+  // Soft pairs come first: they pass 7 to 1 without the glare of pure black and white.
+  { name: 'softBlack', paper: '#f6f6f4', text: '#3a3a3a' },
+  { name: 'softWhite', paper: '#242424', text: '#d2d2d0' },
+  { name: 'black', paper: '#ffffff', text: '#000000' },
+  { name: 'white', paper: '#000000', text: '#ffffff' },
   { name: 'cream', paper: '#fff8e1', text: '#2b2110' },
   { name: 'blue', paper: '#e3f0ff', text: '#10233f' },
   { name: 'green', paper: '#e6f5e4', text: '#13301a' },

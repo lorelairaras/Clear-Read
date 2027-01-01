@@ -8,11 +8,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 - A new look with lotus colors. Every page uses the same layout and the same parts.
 - Visual rules now aim for WCAG 2.2 Level AAA: stronger contrast, bigger buttons, shorter lines and a clear focus outline.
+- Softer standard text colors. They still pass 7 to 1, with less glare.
 - A roomier writing page, with suggestions beside the text on wide screens.
 - On a phone, the most used reading tools stay in view and the rest are under More.
 
 ### Added
 
+- Your own text and background colors, with soft and pure black and white pairs, and a check that keeps the text readable.
 - Read now, for a document you just added. A bar that shows how far along you are. A card at the end with what to do next.
 - Ready-made questions in Ask, and an example on the writing page.
 - Apache License 2.0 for everything except the `research/` folder.
