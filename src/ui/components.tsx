@@ -1,9 +1,10 @@
-import { AlertTriangle, CheckCircle2, CircleSlash, Clock, FileWarning, LoaderCircle, X } from 'lucide-react';
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { AlertTriangle, CheckCircle2, ChevronLeft, ChevronRight, CircleSlash, Clock, FileWarning, LoaderCircle, X } from 'lucide-react';
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode, type Ref } from 'react';
 import { isWorking } from '../domain/state';
 import type { DocumentRecord, DocumentState } from '../domain/types';
 import type { Loaded } from './hooks';
 import { useT } from './i18n';
+import { go } from './router';
 
 export function Logo() {
   return (
@@ -11,6 +12,69 @@ export function Logo() {
       <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 6C13 3.4 8.6 2.4 3 2.6v19.6c5.6-.2 10 .8 13 3.4 3-2.6 7.4-3.6 13-3.4V2.6C23.4 2.4 19 3.4 16 6Zm0 0v19.6" /></svg>
       ClearRead
     </span>
+  );
+}
+
+/*
+ * The parts every page is built from. A page is a <Page> with <Section> cards inside.
+ * Labels, tick boxes, folding lists, empty states and page steppers each have one version, here.
+ */
+
+/** A small lily pad and bud beside a page title. Decoration only. */
+function LilyPad() {
+  return (
+    <svg className="lily" viewBox="0 0 168 84" aria-hidden="true">
+      <path className="stem" d="M108 74C104 50 112 40 104 22" />
+      <path className="petal-back" d="M104 30C88 24 84 12 86 4c10 2 17 10 18 26Zm0 0c16-6 20-18 18-26-10 2-17 10-18 26Z" />
+      <path className="petal" d="M104 32C94 22 94 8 104 0c10 8 10 22 0 32Z" />
+      <path className="pad" d="M4 66c0-10 27-17 58-17 20 0 38 3 49 8L66 66l52-3c2 1 2 2 2 3 0 10-27 17-58 17S4 76 4 66Z" />
+      <path className="pad-vein" d="M66 66 18 60m48 6-34 11m34-11-12-15m12 15 22 12" />
+      <path className="pad-far" d="M118 76c0-4 11-7 24-7s24 3 24 7-11 7-24 7-24-3-24-7Z" />
+    </svg>
+  );
+}
+export function PageTop({ title, lead, back, art = true }: { title: ReactNode; lead?: ReactNode; back?: ReactNode; art?: boolean }) {
+  return (
+    <header className="page-top">
+      <div>{back}<h1>{title}</h1>{lead && <p className="lead">{lead}</p>}</div>
+      {art && <LilyPad />}
+    </header>
+  );
+}
+export function Page({ title, lead, back, lang, className = '', children }: { title: ReactNode; lead?: ReactNode; back?: ReactNode; lang?: string; className?: string; children: ReactNode }) {
+  return <div className={`frame ${className}`} lang={lang}><PageTop title={title} lead={lead} back={back} />{children}</div>;
+}
+/** One group of related things. On wide screens the title stands beside the content, unless the content needs the room. */
+export function Section({ title, wide = false, region = false, headingRef, className = '', children }: { title?: ReactNode; wide?: boolean; region?: boolean; headingRef?: Ref<HTMLHeadingElement>; className?: string; children: ReactNode }) {
+  const id = useId();
+  return (
+    <section className={`section ${wide || !title ? 'wide' : ''} ${className}`} aria-labelledby={region ? id : undefined}>
+      {title && <h2 id={id} ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{title}</h2>}
+      <div className="stack">{children}</div>
+    </section>
+  );
+}
+export function Field({ label, className = '', children }: { label: ReactNode; className?: string; children: ReactNode }) {
+  return <label className={`field ${className}`}><span>{label}</span>{children}</label>;
+}
+/** A tick box or a round button with its words. The whole line can be pressed. */
+export function Check({ children }: { children: ReactNode }) {
+  return <label className="check">{children}</label>;
+}
+export function Fold({ title, open, className = '', children }: { title: ReactNode; open?: boolean; className?: string; children: ReactNode }) {
+  return <details className={`fold ${className}`} open={open}><summary>{title}</summary><div className="stack">{children}</div></details>;
+}
+export function Empty({ icon, title, action, children }: { icon?: ReactNode; title?: ReactNode; action?: ReactNode; children?: ReactNode }) {
+  return <div className="empty">{icon}{title}{children}{action}</div>;
+}
+export function Pager({ page, label, options, link }: { page: number; label: string; options: readonly string[]; link: (page: number) => string }) {
+  const t = useT();
+  return (
+    <nav className="pager" aria-label={label}>
+      {page > 1 ? <a className="button" href={link(page - 1)}><ChevronLeft aria-hidden />{t('previous')}</a> : <span />}
+      <label><span className="sr-only">{t('goTo', { label })}</span><select value={page} onChange={(event) => go(link(Number(event.target.value)))}>{options.map((name, index) => <option key={name} value={index + 1}>{name}</option>)}</select></label>
+      {page < options.length ? <a className="button" href={link(page + 1)}>{t('next')}<ChevronRight aria-hidden /></a> : <span />}
+    </nav>
   );
 }
 
@@ -25,10 +89,24 @@ export function AnnounceProvider({ children }: { children: ReactNode }) {
     const timer = setTimeout(() => setMessage((old) => (old.id === message.id ? { text: '', id: old.id } : old)), 4500);
     return () => clearTimeout(timer);
   }, [message]);
+  // Keyboard users must always see where they are, so the message moves up when it would cover that place.
+  const [high, setHigh] = useState(false);
+  const toast = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!message.text) return setHigh(false);
+    const look = () => {
+      const place = document.activeElement?.matches('a, button, input, select, textarea, summary') && document.activeElement.getBoundingClientRect();
+      const size = toast.current?.offsetHeight ?? 0;
+      if (place) setHigh(place.bottom > window.innerHeight - size - 32 && place.top < window.innerHeight && place.top > size + 32);
+    };
+    look();
+    document.addEventListener('focusin', look);
+    return () => document.removeEventListener('focusin', look);
+  }, [message]);
   return (
     <Announce.Provider value={announce}>
       {children}
-      <div className="toast-area" role="status">{message.text && <p className="toast" key={message.id}>{message.text}</p>}</div>
+      <div className={`toast-area ${high ? 'high' : ''}`} role="status">{message.text && <p className="toast" ref={toast} key={message.id}>{message.text}</p>}</div>
     </Announce.Provider>
   );
 }
@@ -58,7 +136,7 @@ export function Dialog({ title, onClose, children, wide = false, unsaved = false
       onMouseDown={(event) => { if (event.target === ref.current) leave(); }}>
       <div className="dialog-body">
         <header><h2 id={id}>{title}</h2><button type="button" className="icon" onClick={leave} aria-label={t('close')}><X aria-hidden /></button></header>
-        {children}
+        <div className="stack">{children}</div>
       </div>
     </dialog>
   );

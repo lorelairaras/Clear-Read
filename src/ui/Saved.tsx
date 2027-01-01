@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { MarkKind, MarkRecord } from '../domain/types';
 import { deleteMark, listDocuments, listMarks, saveMark } from '../storage/repository';
 import { documentLang, NoteDialog } from './Blocks';
-import { Await, useAnnounce } from './components';
+import { Await, Empty, Field, Page, useAnnounce } from './components';
 import { usePageTitle, useStored } from './hooks';
 import { useT } from './i18n';
 import { href } from './router';
@@ -19,14 +19,13 @@ export function Saved() {
     return { marks, documents: new Map(documents.map((document) => [document.id, document])) };
   }, 'saved');
   return (
-    <>
-      <h1>{t('saved')}</h1><p className="lead">{t('savedLead')}</p>
+    <Page title={t('saved')} lead={t('savedLead')}>
       <Await value={stored}>{({ marks, documents }) => {
-        if (!marks.length) return <div className="empty"><Bookmark aria-hidden /><h2>{t('savedNone')}</h2><p>{t('savedNoneBody')}</p><a className="button" href={href('documents')}>{t('documents')}</a></div>;
+        if (!marks.length) return <Empty icon={<Bookmark aria-hidden />} title={<h2>{t('savedNone')}</h2>} action={<a className="button" href={href('documents')}>{t('documents')}</a>}><p>{t('savedNoneBody')}</p></Empty>;
         const shown = marks.filter((mark) => !kind || mark.kind === kind);
         return (
           <>
-            <label className="field short"><span>{t('filterKind')}</span><select value={kind} onChange={(event) => setKind(event.target.value as MarkKind | '')}><option value="">{t('showAll')}</option>{(['bookmark', 'highlight', 'note'] as const).map((value) => <option key={value} value={value}>{t(`m_${value}`)}</option>)}</select></label>
+            <Field className="short" label={t('filterKind')}><select value={kind} onChange={(event) => setKind(event.target.value as MarkKind | '')}><option value="">{t('showAll')}</option>{(['bookmark', 'highlight', 'note'] as const).map((value) => <option key={value} value={value}>{t(`m_${value}`)}</option>)}</select></Field>
             <p className="muted" role="status">{shown.length ? '' : t('noResults')}</p>
             <ul className="marks">
               {shown.map((mark) => {
@@ -46,6 +45,6 @@ export function Saved() {
         );
       }}</Await>
       {editing && <NoteDialog quote={editing.quote} initial={editing.note} onClose={() => setEditing(null)} onSave={async (note) => { await saveMark({ ...editing, note, updatedAt: new Date().toISOString() }); setEditing(null); announce(t('noteSaved')); }} />}
-    </>
+    </Page>
   );
 }

@@ -1,7 +1,7 @@
 import { Copy, Redo2, Undo2 } from 'lucide-react';
 import { useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { applyFixes, checkWriting, isSlip, sentencesOf, wordCount, type Finding } from '../domain/writing';
-import { useAnnounce } from './components';
+import { Page, Section, useAnnounce } from './components';
 import { getDraft, setDraft } from './draft';
 import { usePageTitle } from './hooks';
 import { LanguageContext } from './i18n';
@@ -120,13 +120,10 @@ export default function Writing() {
   </>);
 
   return (
-    <div className="writing">
-      <h1>{t('write')}</h1>
-      <p className="lead">{t('writeLead')}</p>
-      <label className="field"><span>{t('writeText')}</span>
+    <Page title={t('write')} lead={t('writeLead')}>
+      <Section title={t('writeText')}>
         {/* Some browsers send text to an online spelling service, so the browser's own checker stays off. */}
-        <textarea ref={area} rows={12} autoComplete="off" aria-invalid={tooLong || undefined} value={text} spellCheck={false} autoCorrect="off" autoCapitalize="sentences" data-gramm="false" aria-describedby={note} onChange={(event) => { write(event.target.value); }} />
-      </label>
+        <textarea ref={area} aria-label={t('writeText')} rows={12} autoComplete="off" aria-invalid={tooLong || undefined} value={text} spellCheck={false} autoCorrect="off" autoCapitalize="sentences" data-gramm="false" aria-describedby={note} onChange={(event) => { write(event.target.value); }} />
       <p id={note} className="muted">{t('writePrivate')}</p>
       <div role="status">{tooLong && <p>{t('writeTooLong', { max: MAX.toLocaleString('en'), n: text.length.toLocaleString('en') })}</p>}</div>
       <div className="actions">
@@ -135,16 +132,16 @@ export default function Writing() {
         {past.length > 0 && <button type="button" onClick={() => step(past, setPast, future, setFuture, 'writeUndone')}><Undo2 aria-hidden />{t('writeUndo')}</button>}
         {future.length > 0 && <button type="button" onClick={() => step(future, setFuture, past, setPast, 'writeRedone')}><Redo2 aria-hidden />{t('writeRedo')}</button>}
       </div>
+      </Section>
       {checked !== null && (
-        <section className="results">
-          <h2 ref={results} tabIndex={-1}>{findings.length === 0 ? t('writeNone') : findings.length === 1 ? t('writeFoundOne') : t('writeFound', { n: findings.length })}</h2>
+        <Section wide headingRef={results} title={findings.length === 0 ? t('writeNone') : findings.length === 1 ? t('writeFoundOne') : t('writeFound', { n: findings.length })}>
           <p className="muted">{t('writeCounts', { words, sentences })}</p>
           <div role="status">{stale && <p>{t('writeStale')}</p>}</div>
           {slips.length > 0 && <><h3>{t('writeSlips')}</h3>{slips.length > 1 && <div className="actions"><button type="button" disabled={stale} onClick={() => apply(slips)}>{t('writeFixAll', { n: slips.length })}</button></div>}{list(slips, 'slips')}</>}
           {ideas.length > 0 && <><h3>{t('writeIdeas')}</h3><p className="muted">{t('writeIdeasNote')}</p>{list(ideas, 'ideas')}</>}
           <p className="muted">{t('writeLimits')}</p>
-        </section>
+        </Section>
       )}
-    </div>
+    </Page>
   );
 }

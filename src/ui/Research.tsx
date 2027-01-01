@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { comparable, METHODS, METRICS, runBench, SHARED_METRICS, type CorpusName, type Method, type Metric, type RunRecord, type Score } from '../research/bench';
 import { loadCorpus } from '../research/corpora';
 import { deleteRun, listRuns, saveRun } from '../storage/repository';
-import { Await, Notice } from './components';
+import { Await, Empty, Field, Fold, Notice, Page, Section } from './components';
 import { saveFile, usePageTitle, useStored } from './hooks';
 
 /** For researchers, in English only, and kept away from the reading screens on purpose. */
@@ -45,24 +45,21 @@ export function Research() {
     }
   };
   return (
-    <div className="research" lang="en">
-      <h1>Test results</h1>
-      <p className="lead">Runs the reading engine on made-up test sentences, in this browser.</p>
+    <Page className="research" lang="en" title="Test results" lead="Runs the reading engine on made-up test sentences, in this browser.">
       <Notice title="What these scores can and cannot show">
         Every test item was written by AI for this project. No person or native Filipino speaker has reviewed them, and no readers took part. The scores check the software. They do not show that people understand documents better.
       </Notice>
-      <section>
-        <h2>New run</h2>
+      <Section wide title="New run">
         <div className="filters">
-          <label className="field"><span>Test set</span><select value={corpus} onChange={(event) => setCorpus(event.target.value as CorpusName)}>{(['held-out', 'development'] as const).map((name) => <option key={name} value={name}>{CORPUS_LABEL[name]}</option>)}</select></label>
-          <label className="field grow"><span>Method</span><select value={method} onChange={(event) => setMethod(event.target.value as Method)}>{METHODS.map((name) => <option key={name} value={name}>{METHOD_LABEL[name]}</option>)}</select></label>
+          <Field label="Test set"><select value={corpus} onChange={(event) => setCorpus(event.target.value as CorpusName)}>{(['held-out', 'development'] as const).map((name) => <option key={name} value={name}>{CORPUS_LABEL[name]}</option>)}</select></Field>
+          <Field className="grow" label="Method"><select value={method} onChange={(event) => setMethod(event.target.value as Method)}>{METHODS.map((name) => <option key={name} value={name}>{METHOD_LABEL[name]}</option>)}</select></Field>
           <button type="button" className="primary" disabled={busy} onClick={() => void run()}>Run the test</button>
         </div>
         <p className="muted">{corpus === 'development' ? 'The rules were tuned on this set, so its scores are expected to be high.' : 'Written separately from the engine. It was scored several times while the engine was being repaired, so it is no longer a fully independent check.'}</p>
         <div role="alert">{failed && <Notice tone="warn">The test could not run. Nothing was saved.</Notice>}</div>
-      </section>
+      </Section>
       <Await value={runs}>{(list) => <Compare runs={list} />}</Await>
-    </div>
+    </Page>
   );
 }
 
@@ -75,28 +72,27 @@ function Compare({ runs }: { runs: RunRecord[] }) {
   const reason = { 'same-run': 'You chose the same run twice.', corpus: 'These runs used different test sets, so their scores cannot be compared.', scoring: 'These runs were counted in different ways, so their scores cannot be compared.', yes: '' };
   return (
     <>
-      <section>
-        <h2>Compare two runs</h2>
-        {runs.length < 2 ? <div className="empty"><p><strong>No runs to compare yet</strong></p><p>Run the test at least twice, with a different method each time.</p></div> : (
+      <Section wide title="Compare two runs">
+        {runs.length < 2 ? <Empty title={<p><strong>No runs to compare yet</strong></p>}><p>Run the test at least twice, with a different method each time.</p></Empty> : (
           <>
             <div className="filters">
-              <label className="field grow"><span>Baseline run</span><select value={base ? baseId : ''} onChange={(event) => setBase(event.target.value)}><option value="">Choose a run</option>{runs.map((run) => <option key={run.id} value={run.id}>{runName(run)}</option>)}</select></label>
-              <label className="field grow"><span>Candidate run</span><select value={next ? nextId : ''} onChange={(event) => setNext(event.target.value)}><option value="">Choose a run</option>{runs.map((run) => <option key={run.id} value={run.id}>{runName(run)}</option>)}</select></label>
+              <Field className="grow" label="Baseline run"><select value={base ? baseId : ''} onChange={(event) => setBase(event.target.value)}><option value="">Choose a run</option>{runs.map((run) => <option key={run.id} value={run.id}>{runName(run)}</option>)}</select></Field>
+              <Field className="grow" label="Candidate run"><select value={next ? nextId : ''} onChange={(event) => setNext(event.target.value)}><option value="">Choose a run</option>{runs.map((run) => <option key={run.id} value={run.id}>{runName(run)}</option>)}</select></Field>
             </div>
             <div role="status">{status && status !== 'yes' && <Notice tone="warn">{reason[status]}</Notice>}</div>
             {status === 'yes' && <><Scores runs={[base!, next!]} /><p className="muted">Key details and question search work the same way for every method, so they are listed under each saved run and not compared here. The original text always scores 100% for faithfulness, because nothing in it changes.</p></>}
           </>
         )}
-      </section>
-      {runs.length > 0 && <section><h2>Saved runs</h2>{runs.map((run) => (
-        <details key={run.id}><summary>{runName(run)}</summary>
+      </Section>
+      {runs.length > 0 && <Section wide title="Saved runs">{runs.map((run) => (
+        <Fold key={run.id} title={runName(run)}>
           <Scores runs={[run]} />
           <p className="muted">Test set check code {run.corpusHash}. Scoring {run.scoring}. Wording rules {run.wordingVersion}. Items kept faithful by language: {Object.entries(run.byLanguage).map(([language, score]) => `${language} ${score.hits} of ${score.total}`).join(', ')}.</p>
           <h3>Failures ({run.findings.length})</h3>
           {run.findings.length === 0 ? <p>None on this set.</p> : <ul className="passages">{run.findings.map((finding) => <li key={finding.itemId}><p><strong>{finding.itemId}</strong> ({finding.lang}, {finding.category})</p><p>Input: {finding.source}</p><p>Result: {finding.output}</p><p className="unsure">{finding.problem}</p></li>)}</ul>}
           <div className="actions"><button type="button" onClick={() => saveFile(`clearread-run-${run.id.slice(0, 8)}.json`, JSON.stringify(run, null, 2), 'application/json')}>Save this run</button><button type="button" onClick={() => void deleteRun(run.id)}>Delete this run</button></div>
-        </details>
-      ))}</section>}
+        </Fold>
+      ))}</Section>}
     </>
   );
 }

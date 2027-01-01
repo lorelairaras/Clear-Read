@@ -4,7 +4,7 @@ import { sentenceParts, type PlacedHint } from '../domain/hints';
 import type { PlainSentence } from '../domain/plain';
 import { REPORT_KINDS, type DocumentRecord, type MarkKind, type MarkRecord, type ReadingView, type ReportKind, type Segment } from '../domain/types';
 import { deleteMark, saveMark, saveReport } from '../storage/repository';
-import { Dialog, useAnnounce } from './components';
+import { Check, Dialog, Field, useAnnounce } from './components';
 import { LanguageContext, useT, type Key } from './i18n';
 
 export interface Block { index: number; kind: Segment['kind']; level: number; segments: Segment[] }
@@ -160,7 +160,7 @@ export function NoteDialog({ quote, initial = '', onClose, onSave }: { quote: st
     <Dialog title={t(initial ? 'editNote' : 'note')} onClose={onClose} unsaved={note !== initial}>
       <form onSubmit={submit}>
         <blockquote>{quote}</blockquote>
-        <label className="field"><span>{t('noteLabel')}</span><textarea rows={5} maxLength={5000} value={note} aria-invalid={error} aria-describedby="note-error" onChange={(event) => { setNote(event.target.value); setError(false); }} /></label>
+        <Field label={t('noteLabel')}><textarea rows={5} maxLength={5000} value={note} aria-invalid={error} aria-describedby="note-error" onChange={(event) => { setNote(event.target.value); setError(false); }} /></Field>
         <p id="note-error" className="problem" role="alert">{error && t('noteEmpty')}</p>
         <div className="actions"><button type="button" onClick={onClose}>{t('cancel')}</button><button type="submit" className="primary">{t('save')}</button></div>
       </form>
@@ -183,9 +183,9 @@ function ReportDialog({ segment, shown, documentId, version, onClose }: { segmen
   return (
     <Dialog title={t('reportTitle')} onClose={onClose} unsaved={comment !== ''}>
       <form onSubmit={submit}>
-        <label className="field"><span>{t('reportKind')}</span><select value={kind} onChange={(event) => setKind(event.target.value as ReportKind)}>{REPORT_KINDS.map((value) => <option key={value} value={value}>{t(`rk_${value}`)}</option>)}</select></label>
-        <label className="field"><span>{t('reportComment')}</span><textarea rows={3} maxLength={2000} value={comment} onChange={(event) => setComment(event.target.value)} /></label>
-        <label className="check"><input type="checkbox" checked={include} onChange={(event) => setInclude(event.target.checked)} /><span>{t('reportInclude')}<small>{t('reportIncludeHelp')}</small></span></label>
+        <Field label={t('reportKind')}><select value={kind} onChange={(event) => setKind(event.target.value as ReportKind)}>{REPORT_KINDS.map((value) => <option key={value} value={value}>{t(`rk_${value}`)}</option>)}</select></Field>
+        <Field label={t('reportComment')}><textarea rows={3} maxLength={2000} value={comment} onChange={(event) => setComment(event.target.value)} /></Field>
+        <Check><input type="checkbox" checked={include} onChange={(event) => setInclude(event.target.checked)} /><span>{t('reportInclude')}<small>{t('reportIncludeHelp')}</small></span></Check>
         <p className="muted">{t('reportLocal')}</p>
         <div className="actions"><button type="button" onClick={onClose}>{t('cancel')}</button><button type="submit" className="primary">{t('save')}</button></div>
       </form>

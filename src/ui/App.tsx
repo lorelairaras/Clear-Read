@@ -1,7 +1,7 @@
 import { Bookmark, CircleHelp, FileText, PenLine, Settings2 } from 'lucide-react';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { recoverInterrupted } from '../import/pipeline';
-import { AnnounceProvider, Logo } from './components';
+import { AnnounceProvider, Empty, Logo } from './components';
 import { Documents } from './Documents';
 import { Help } from './Help';
 import { useOnline } from './hooks';
@@ -22,7 +22,7 @@ class ErrorBoundary extends Component<{ children: ReactNode; message: string; ac
   static getDerivedStateFromError() { return { failed: true }; }
   override render() {
     if (!this.state.failed) return this.props.children;
-    return <div className="empty" role="alert"><p>{this.props.message}</p><button type="button" onClick={() => window.location.reload()}>{this.props.action}</button></div>;
+    return <div role="alert"><Empty action={<button type="button" onClick={() => window.location.reload()}>{this.props.action}</button>}><p>{this.props.message}</p></Empty></div>;
   }
 }
 
@@ -82,7 +82,7 @@ function Shell() {
         <nav aria-label={t('nav')}>{links.map(([name, Icon]) => <a key={name} href={href(name)} aria-current={active === name ? 'page' : undefined}><Icon aria-hidden /><span>{t(name === 'write' ? 'writeNav' : name)}</span></a>)}</nav>
       </header>
       {!online && <p className="strip" role="status">{t('offline')}</p>}
-      {update && <p className="strip" role="status">{t('updateReady')} <button type="button" className="link" onClick={applyUpdate}>{t('updateNow')}</button></p>}
+      {update && <div className="strip" role="status"><p>{t('updateReady')}</p><button type="button" onClick={applyUpdate}>{t('updateNow')}</button></div>}
       <main id="main" ref={main} tabIndex={-1} className={`screen-${route.name}`}><ErrorBoundary key={screen} message={t('err_unexpected')} action={t('updateNow')}>{body()}</ErrorBoundary></main>
     </>
   );

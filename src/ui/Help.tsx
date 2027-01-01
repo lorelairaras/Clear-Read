@@ -1,3 +1,4 @@
+import { Page, Section } from './components';
 import { usePageTitle } from './hooks';
 import { useT } from './i18n';
 import { usePrefs } from './prefs';
@@ -25,10 +26,14 @@ export function Help() {
   const { language } = usePrefs();
   usePageTitle(t('helpTitle'));
   return (
-    <div className="help">
-      <h1>{t('helpTitle')}</h1>
-      {(language === 'fil' ? FIL : EN).map(([title, lines]) => <section key={title}><h2>{title}</h2><ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul></section>)}
-      <p className="muted">{t('version', { v: __APP_VERSION__ })} · <a href={href('research')}>{t('researchLink')}</a> · <a href={href('licenses')}>{t('licensesTitle')}</a> · <a href="https://github.com/lorelairaras/Clear-Read" rel="noreferrer">GitHub</a></p>
-    </div>
+    <Page title={t('helpTitle')}>
+      {(language === 'fil' ? FIL : EN).map(([title, lines]) => <Section key={title} title={title}><ul className="points">{lines.map((line) => <li key={line}>{line}</li>)}</ul></Section>)}
+      <ul className="choices">
+        <li><a className="button" href={href('research')}>{t('researchLink')}</a></li>
+        <li><a className="button" href={href('licenses')}>{t('licensesTitle')}</a></li>
+        <li><a className="button" href="https://github.com/lorelairaras/Clear-Read" rel="noreferrer">GitHub</a></li>
+      </ul>
+      <p className="muted">{t('version', { v: __APP_VERSION__ })}</p>
+    </Page>
   );
 }

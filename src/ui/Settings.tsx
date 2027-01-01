@@ -5,7 +5,7 @@ import { setDraft } from './draft';
 import { deleteEverything, listDocuments, listReports } from '../storage/repository';
 import { cancelProcessing } from '../import/pipeline';
 import { isWorking } from '../domain/state';
-import { Await, Confirm, Notice, useAnnounce } from './components';
+import { Await, Check, Confirm, Field, Notice, Page, Section, useAnnounce } from './components';
 import { saveFile, usePageTitle, useStored } from './hooks';
 import { useT, type Key } from './i18n';
 import { setPrefs, usePrefs } from './prefs';
@@ -18,12 +18,11 @@ export function Settings() {
   const t = useT();
   usePageTitle(t('settings'));
   return (
-    <div className="settings">
-      <h1>{t('settings')}</h1>
-      <section><h2>{t('settingsReading')}</h2><ReadingPrefs /></section>
+    <Page title={t('settings')} className="settings">
+      <Section title={t('settingsReading')}><ReadingPrefs /></Section>
       <Data />
       <LocalModel />
-    </div>
+    </Page>
   );
 }
 
@@ -49,8 +48,7 @@ function Data() {
     }
   };
   return (
-    <section>
-      <h2>{t('settingsData')}</h2>
+    <Section title={t('settingsData')}>
       <p>{t('dataWhere')}</p>
       <Await value={stored}>{({ reports, used }) => (
         <>
@@ -70,7 +68,7 @@ function Data() {
       <button type="button" className="danger-text" onClick={() => setConfirming(true)}>{t('deleteAll')}</button>
       {confirming && <Confirm title={t('deleteAllTitle')} body={t('deleteAllBody')} action={t('deleteAll')} onClose={() => setConfirming(false)}
         onConfirm={() => { setConfirming(false); setDraft(''); void work(async () => { for (const document of await listDocuments()) if (isWorking(document.state)) await cancelProcessing(document.id); await deleteEverything(); announce(t('deletedAll')); return null; }, 'deleteFailed'); }} />}
-    </section>
+    </Section>
   );
 }
 
@@ -92,18 +90,17 @@ function LocalModel() {
     }
   };
   return (
-    <section>
-      <h2>{t('settingsModel')}</h2>
+    <Section title={t('settingsModel')}>
       <p>{t('modelSetup')}</p>
-      <label className="check"><input type="checkbox" checked={prefs.modelOn} onChange={(event) => setPrefs({ modelOn: event.target.checked })} /><span>{t('modelEnable')}</span></label>
+      <Check><input type="checkbox" checked={prefs.modelOn} onChange={(event) => setPrefs({ modelOn: event.target.checked })} /><span>{t('modelEnable')}</span></Check>
       {prefs.modelOn && (
         <>
           <button type="button" onClick={() => void find()}>{t('modelFind')}</button>
           <div role="alert">{error && <Notice tone="warn">{t(`me_${error}`)}</Notice>}</div>
           <div role="status">{models && !models.length && <p>{t('modelNone')}</p>}{!models && prefs.model && <p>{t('modelChosen', { model: prefs.model })}</p>}</div>
-          {models && models.length > 0 && <label className="field short"><span>{t('modelChoose')}</span><select value={prefs.model} onChange={(event) => setPrefs({ model: event.target.value })}><option value="">{t('modelPick')}</option>{models.map((name) => <option key={name}>{name}</option>)}</select></label>}
+          {models && models.length > 0 && <Field className="short" label={t('modelChoose')}><select value={prefs.model} onChange={(event) => setPrefs({ model: event.target.value })}><option value="">{t('modelPick')}</option>{models.map((name) => <option key={name}>{name}</option>)}</select></Field>}
         </>
       )}
-    </section>
+    </Section>
   );
 }

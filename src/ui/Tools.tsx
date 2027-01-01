@@ -1,3 +1,4 @@
+import { BookA, CircleCheckBig, Cpu, ListChecks, MessageCircleQuestion, Search, StickyNote, type LucideIcon } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { explainWithModel, ModelError, type ModelErrorCode } from '../ai/local';
 import { PROMPT_VERSION, type CheckedReply } from '../ai/contract';
@@ -7,7 +8,7 @@ import { findTerms } from '../domain/glossary';
 import { makePractice } from '../domain/practice';
 import type { DocumentRecord, MarkRecord, Segment } from '../domain/types';
 import { listModelExplanations, saveModelExplanation } from '../storage/repository';
-import { Notice } from './components';
+import { Check, Field, Fold, Notice } from './components';
 import { useT, type Key } from './i18n';
 import { documentLang } from './Blocks';
 import { usePrefs } from './prefs';
@@ -15,13 +16,14 @@ import { href } from './router';
 
 export const TOOLS = ['details', 'ask', 'find', 'words', 'notes', 'practice', 'model'] as const;
 export type Tool = (typeof TOOLS)[number];
+export const toolIcon: Record<Tool, LucideIcon> = { details: ListChecks, ask: MessageCircleQuestion, find: Search, words: BookA, notes: StickyNote, practice: CircleCheckBig, model: Cpu };
 export const toolLabel: Record<Tool, Key> = { details: 'toolDetails', ask: 'toolAsk', find: 'toolFind', words: 'toolWords', notes: 'toolNotes', practice: 'toolPractice', model: 'toolModel' };
 
 export interface ToolProps { document: DocumentRecord; version: number; segments: Segment[]; pageSegments: Segment[]; marks: MarkRecord[]; onShow: (page: number, segmentId: string) => void }
 
 export function ToolBody({ tool, ...props }: ToolProps & { tool: Tool }) {
   const Body = { details: Details, ask: Ask, find: Find, words: Words, notes: Notes, practice: Practice, model: Model }[tool];
-  return <Body {...props} />;
+  return <div className="stack tool-body"><Body {...props} /></div>;
 }
 
 function Place({ segment, document, onShow }: { segment: Pick<Segment, 'id' | 'page' | 'section' | 'text'>; document: DocumentRecord; onShow: ToolProps['onShow'] }) {
@@ -43,11 +45,10 @@ function Details({ segments, document, onShow }: ToolProps) {
       {DETAIL_KINDS.map((kind) => {
         const items = details.filter((detail) => detail.kind === kind);
         return items.length > 0 && (
-          <details key={kind} open={kind !== 'condition' && kind !== 'contact'}>
-            <summary><h3>{t(`k_${kind}`)}</h3><span className="muted">{items.length}</span></summary>
+          <Fold key={kind} open={kind !== 'condition' && kind !== 'contact'} title={<><h3>{t(`k_${kind}`)}</h3><span className="tally">{items.length}</span></>}>
             <ul className="passages">{items.slice(0, limits[kind] ?? DETAILS_STEP).map((item) => <li key={item.segmentId}><p lang={documentLang(document)}>{item.text}</p>{item.dateUnclear && <p className="muted">{t('dateUnclear')}</p>}<Place segment={byId.get(item.segmentId)!} document={document} onShow={onShow} /></li>)}</ul>
             {items.length > (limits[kind] ?? DETAILS_STEP) && <button type="button" onClick={() => setLimits({ ...limits, [kind]: (limits[kind] ?? DETAILS_STEP) + 50 })}>{t('showMore', { n: Math.min(50, items.length - (limits[kind] ?? DETAILS_STEP)) })}</button>}
-          </details>
+          </Fold>
         );
       })}
     </>
@@ -63,7 +64,7 @@ function Ask({ segments, document, onShow }: ToolProps) {
   return (
     <>
       <form onSubmit={submit}>
-        <label className="field"><span>{t('askLabel')}</span><input value={question} maxLength={300} onChange={(event) => { setQuestion(event.target.value); setResult(null); }} /></label>
+        <Field label={t('askLabel')}><input value={question} maxLength={300} onChange={(event) => { setQuestion(event.target.value); setResult(null); }} /></Field>
         <button type="submit" className="primary">{t('askButton')}</button>
       </form>
       <p className="muted">{t('askIntro')}</p>
@@ -79,7 +80,7 @@ function Find({ segments, document, onShow }: ToolProps) {
   const found = useMemo(() => findText(query, segments), [query, segments]);
   return (
     <>
-      <label className="field"><span>{t('findLabel')}</span><input type="search" value={query} maxLength={200} onChange={(event) => setQuery(event.target.value)} /></label>
+      <Field label={t('findLabel')}><input type="search" value={query} maxLength={200} onChange={(event) => setQuery(event.target.value)} /></Field>
       <p role="status" className="muted">{query.trim() && (found.length ? t(found.length === 1 ? 'findOne' : 'findCount', { n: found.length }) : t('findNone'))}</p>
       <ul className="passages">{found.slice(0, 100).map((segment) => <li key={segment.id}><p>{segment.text}</p><Place segment={segment} document={document} onShow={onShow} /></li>)}</ul>
     </>
@@ -128,7 +129,7 @@ function Practice({ segments, document, onShow }: ToolProps) {
           <form key={question.id} className="practice" onSubmit={(event) => { event.preventDefault(); if (chosen[question.id]) { setChecked({ ...checked, [question.id]: true }); setMissing(null); } else setMissing(question.id); }}>
             <fieldset>
               <legend><strong>{t('questionN', { n: index + 1 })}</strong> {question.before}<span className="blank"><span className="sr-only">{t('practiceBlank')}</span></span>{question.after}</legend>
-              {question.choices.map((choice) => <label key={choice} className="check"><input type="radio" name={question.id} disabled={checked[question.id]} checked={chosen[question.id] === choice} onChange={() => setChosen({ ...chosen, [question.id]: choice })} /><span>{choice}</span></label>)}
+              {question.choices.map((choice) => <Check key={choice}><input type="radio" name={question.id} disabled={checked[question.id]} checked={chosen[question.id] === choice} onChange={() => setChosen({ ...chosen, [question.id]: choice })} /><span>{choice}</span></Check>)}
             </fieldset>
             <div role="status">{checked[question.id] ? <p className={right ? 'right' : 'unsure'}>{right ? t('practiceRight') : t('practiceWrong', { answer: question.answer })}</p> : missing === question.id && <p className="problem">{t('practicePick')}</p>}</div>
             {checked[question.id] ? <Place segment={segments.find((segment) => segment.id === question.segmentId)!} document={document} onShow={onShow} /> : <button type="submit">{t('practiceCheck')}</button>}
@@ -166,7 +167,7 @@ function Model({ pageSegments, document, version, onShow }: ToolProps) {
     });
     return () => { live = false; controller.current?.abort(); };
   }, [document.id, version, page, target]);
-  if (!prefs.modelOn || !prefs.model) return <><p>{t('modelIntro')}</p><p><a href={href('settings')}>{t('modelOff')}</a></p></>;
+  if (!prefs.modelOn || !prefs.model) return <><p>{t('modelIntro')}</p><p><a className="place" href={href('settings')}>{t('modelOff')}</a></p></>;
   const run = async () => {
     const own = new AbortController();
     controller.current = own;
@@ -187,7 +188,7 @@ function Model({ pageSegments, document, version, onShow }: ToolProps) {
   return (
     <>
       <p className="muted">{t('modelIntro')}</p>
-      <label className="field"><span>{t('modelLanguage')}</span><select value={target} disabled={busy} onChange={(event) => setTarget(event.target.value as 'en' | 'fil')}><option value="en">English</option><option value="fil">Filipino</option></select></label>
+      <Field label={t('modelLanguage')}><select value={target} disabled={busy} onChange={(event) => setTarget(event.target.value as 'en' | 'fil')}><option value="en">English</option><option value="fil">Filipino</option></select></Field>
       <div className="actions"><button type="button" className="primary" disabled={busy || !passages.length} onClick={() => void run()}>{t('modelRun')}</button>{busy && <button type="button" onClick={() => controller.current?.abort()}>{t('stop')}</button>}</div>
       <div role="status">{busy && <p>{t('modelRunning')}</p>}</div>
       <div role="alert">{error && <Notice tone="warn">{t(`me_${error}`)}</Notice>}</div>

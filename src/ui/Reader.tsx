@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Focus, Printer, Settings2, Volume2, X } from 'lucide-react';
+import { ArrowLeft, Focus, Printer, Settings2, Volume2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { changedRanges, definedWords, placeHints } from '../domain/hints';
 import { plainSentence } from '../domain/plain';
@@ -6,14 +6,14 @@ import { segmentPages } from '../domain/segment';
 import type { DocumentRecord, MarkRecord, PositionRecord, ReadingView, VersionRecord } from '../domain/types';
 import { getDocument, getPosition, getVersion, listMarks, savePosition, updateDocument } from '../storage/repository';
 import { documentLang, groupBlocks, PageBlocks } from './Blocks';
-import { Await, Choice, Dialog, Notice, StatusBadge, useAnnounce } from './components';
+import { Await, Choice, Dialog, Empty, Fold, Notice, Pager, PageTop, StatusBadge, useAnnounce } from './components';
 import { useMedia, usePageTitle, useStored } from './hooks';
 import { useT, type Key } from './i18n';
 import { hasPictures, PagePicture } from './PagePicture';
 import { ReadingPrefs } from './ReadingPrefs';
 import { usePrefs } from './prefs';
 import { go, href, type Route } from './router';
-import { ToolBody, toolLabel, TOOLS, type Tool } from './Tools';
+import { ToolBody, toolIcon, toolLabel, TOOLS, type Tool } from './Tools';
 import { useSpeech } from './useSpeech';
 
 export function Reader({ route }: { route: Route }) {
@@ -43,7 +43,7 @@ export function Reader({ route }: { route: Route }) {
 export function Missing({ title, body, badge }: { title: string; body: string; badge?: DocumentRecord }) {
   const t = useT();
   usePageTitle(title);
-  return <div className="empty"><h1>{title}</h1><p>{body}</p>{badge && <p><StatusBadge document={badge} /></p>}<a className="button" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a></div>;
+  return <Empty title={<h1>{title}</h1>} action={<a className="button" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a>}><p>{body}</p>{badge && <p><StatusBadge document={badge} /></p>}</Empty>;
 }
 
 function ReaderPage({ route, document: record, version, marks, position }: { route: Route; document: DocumentRecord; version: VersionRecord; marks: MarkRecord[]; position: PositionRecord | undefined }) {
@@ -151,19 +151,12 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
 
   const toolProps = { document: record, version: version.version, segments, pageSegments, marks, onShow };
   const showingPicture = picture && view === 'original' && hasPictures(record);
-  const pager = (
-    <nav className="pager" aria-label={label}>
-      {page > 1 ? <a className="button" href={link(page - 1)}><ChevronLeft aria-hidden />{t('previous')}</a> : <span />}
-      <label><span className="sr-only">{t('goTo', { label })}</span><select value={page} onChange={(event) => go(link(Number(event.target.value)))}>{version.pages.map((item) => <option key={item.number} value={item.number}>{t('pageOf', { label, n: item.number, total })}</option>)}</select></label>
-      {page < total ? <a className="button" href={link(page + 1)}>{t('next')}<ChevronRight aria-hidden /></a> : <span />}
-    </nav>
-  );
+  const pager = <Pager page={page} label={label} link={link} options={version.pages.map((item) => t('pageOf', { label, n: item.number, total }))} />;
 
   return (
     <div className={`reader ${tool && wide ? 'with-tool' : ''}`}>
       <div className="reader-head">
-        <a className="back" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a>
-        <h1>{record.title}</h1>
+        <PageTop art={false} title={record.title} back={<a className="back" href={href('documents')}><ArrowLeft aria-hidden />{t('back')}</a>} />
         {resumed && <p className="resumed" role="status">{t('resumed', { place: t('pageOf', { label, n: page, total }) })} <a href={link(1)} onClick={() => setResumed(false)}>{t('startOver')}</a></p>}
         {!isCurrent && <Notice actions={<a className="button" href={href('read', record.id, { v: record.currentVersion })}>{t('newest')}</a>}>{t('oldVersion', { n: version.version })}</Notice>}
         {record.warnings.map((warning) => <Notice key={warning}>{t(`warn_${warning}` as Key)}</Notice>)}
@@ -176,7 +169,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
             <button type="button" className="print-button" onClick={() => window.print()}><Printer aria-hidden />{t('print')}</button>
           </div>
         </div>
-        <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}>{t(toolLabel[name])}</button>)}</div>
+        <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => { const Icon = toolIcon[name]; return <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}><Icon aria-hidden />{t(toolLabel[name])}</button>; })}</div>
       </div>
       {focus && <button type="button" className="leave-focus" ref={leaveFocus} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button>}
       <div className="reader-grid">
@@ -191,7 +184,12 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
           {pageRecord.status === 'read' && pageRecord.method === 'ocr' && <p className="muted">{t('fromPicture')} <a href={href('review', record.id, { page })}>{t('review')}</a></p>}
           {!showingPicture && hasPictures(record) && pageRecord.method !== 'corrected' && blocks.some((block) => block.kind === 'row') && <Notice actions={<button type="button" onClick={() => { setView('original'); setPicture(true); }}>{t('seePicture')}</button>}>{t('tableNote')}</Notice>}
           {pageRecord.status === 'blank' && <p className="muted">{t('blankPage')}</p>}
-          {view !== 'original' && blocks.length > 0 && <p className="simple-note">{t(anyChange ? 'simplifiedNote' : hints.size ? 'noSimplerHere' : 'nothingChanged')}{anyChange && showChanges && ` ${t('changesLegend')}`}{hints.size > 0 && ` ${t('hintsLegend')}`}</p>}
+          {view !== 'original' && blocks.length > 0 && (
+            <div className="simple-note">
+              <p>{t(anyChange ? 'simplifiedNote' : hints.size ? 'noSimplerHere' : 'nothingChanged')}</p>
+              {((anyChange && showChanges) || hints.size > 0) && <Fold title={t('marksHelp')}>{anyChange && showChanges && <p>{t('changesLegend')}</p>}{hints.size > 0 && <p>{t('hintsLegend')}</p>}</Fold>}
+            </div>
+          )}
           {view === 'compare' && <div className="compare-head" aria-hidden="true"><span>{t('original')}</span><span>{t('simplified')}</span></div>}
           {showingPicture ? <PagePicture document={record} page={page} />
             : <div className="blocks"><PageBlocks blocks={blocks} document={record} version={version.version} view={view} plain={plain} hints={hints} changes={changes} marks={pageMarks} speaking={speaking} located={located} /></div>}

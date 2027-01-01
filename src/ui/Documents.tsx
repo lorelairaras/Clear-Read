@@ -1,4 +1,4 @@
-import { BookOpen, ClipboardPaste, EllipsisVertical, FileText, Image, Plus, RotateCw, Search, Star } from 'lucide-react';
+import { BookOpen, ClipboardPaste, EllipsisVertical, FileText, Image, Lock, Plus, RotateCw, Search, Star } from 'lucide-react';
 import { useMemo, useRef, useState, type DragEvent, type FormEvent } from 'react';
 import { fold } from '../domain/ask';
 import { isWorking } from '../domain/state';
@@ -6,10 +6,11 @@ import type { DocumentRecord } from '../domain/types';
 import { addFile, cancelProcessing, processDocument, removeDocument } from '../import/pipeline';
 import { ACCEPT, ImportError, MAX_PASTE_CHARS, type ImportErrorCode } from '../import/validate';
 import { getFile, listDocuments, listPositions, updateDocument } from '../storage/repository';
-import { Await, Confirm, Dialog, Notice, StatusBadge, useAnnounce } from './components';
+import { Await, Confirm, Dialog, Empty, Field, Notice, Page, Section, StatusBadge, useAnnounce } from './components';
 import { exportDocument } from './exportDocument';
 import { saveFile, usePageTitle, useStored } from './hooks';
 import { useT, type Key } from './i18n';
+import { Pond } from './Pond';
 import { href } from './router';
 
 const errorKey = (code: string) => `err_${code}` as Key;
@@ -107,19 +108,22 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
     // Dropping files is an extra. The buttons do the same job.
     <div className={`library ${dragging ? 'dragging' : ''}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={(event) => { if (event.currentTarget === event.target) setDragging(false); }} onDrop={drop}>
       {documents.length === 0 ? (
-        <section className="welcome">
-          <h1>{t('emptyTitle')}</h1>
-          <p className="lead">{t('emptyBody')}</p>
-          {adder}
-          <p className="muted">{t('formats')} <span className="pointer-only">{t('dropHere')}</span></p>
-          <p className="private">{t('privacyLine')}</p>
-          <Failures problems={problems} />
+        <div className="frame">
+          <div className="welcome">
+            <div className="stack">
+              <h1>{t('emptyTitle')}</h1>
+              <p className="lead">{t('emptyBody')}</p>
+              {adder}
+              <p className="muted">{t('formats')} <span className="pointer-only">{t('dropHere')}</span></p>
+              <p className="private"><Lock aria-hidden />{t('privacyLine')}</p>
+              <Failures problems={problems} />
+            </div>
+            <Pond />
+          </div>
           <Samples onAdd={addSample} />
-        </section>
+        </div>
       ) : (
-        <>
-          <h1>{t('documents')}</h1>
-          <p className="lead">{t('libraryLead')}</p>
+        <Page title={t('documents')} lead={t('libraryLead')}>
           {adder}
           <Failures problems={problems} />
           {next && !filtered && (
@@ -127,14 +131,14 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
               <span className="muted">{t('pageOf', { label: t(next.document!.hasRealPages ? 'page' : 'part'), n: Math.min(next.place.page, next.document!.pageCount), total: next.document!.pageCount })}</span></a>
           )}
           <search className="filters">
-            <label className="field grow"><span>{t('searchLibrary')}</span><span className="with-icon"><Search aria-hidden /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></span></label>
-            <label className="field"><span>{t('show')}</span><select value={show} onChange={(event) => setShow(event.target.value as typeof show)}><option value="all">{t('showAll')}</option><option value="favorites">{t('showFavorites')}</option><option value="review">{t('showReview')}</option><option value="archived">{t('showArchived')}</option></select></label>
-            {tags.length > 0 && <label className="field"><span>{t('tag')}</span><select value={active} onChange={(event) => setTag(event.target.value)}><option value="">{t('anyTag')}</option>{tags.map((name) => <option key={name}>{name}</option>)}</select></label>}
-            <label className="field"><span>{t('sort')}</span><select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}><option value="recent">{t('sortRecent')}</option><option value="opened">{t('sortOpened')}</option><option value="title">{t('sortTitle')}</option></select></label>
+            <Field className="grow" label={t('searchLibrary')}><span className="with-icon"><Search aria-hidden /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></span></Field>
+            <Field label={t('show')}><select value={show} onChange={(event) => setShow(event.target.value as typeof show)}><option value="all">{t('showAll')}</option><option value="favorites">{t('showFavorites')}</option><option value="review">{t('showReview')}</option><option value="archived">{t('showArchived')}</option></select></Field>
+            {tags.length > 0 && <Field label={t('tag')}><select value={active} onChange={(event) => setTag(event.target.value)}><option value="">{t('anyTag')}</option>{tags.map((name) => <option key={name}>{name}</option>)}</select></Field>}
+            <Field label={t('sort')}><select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}><option value="recent">{t('sortRecent')}</option><option value="opened">{t('sortOpened')}</option><option value="title">{t('sortTitle')}</option></select></Field>
           </search>
           <p className="muted count" role="status">{visible.length === 1 ? t('documentCountOne') : t('documentCount', { n: visible.length })}</p>
           {visible.length === 0 ? (
-            <div className="empty"><p>{t('noResults')}</p><button type="button" onClick={() => { setQuery(''); setShow('all'); setTag(''); }}>{t('clearFilters')}</button></div>
+            <Empty action={<button type="button" onClick={() => { setQuery(''); setShow('all'); setTag(''); }}>{t('clearFilters')}</button>}><p>{t('noResults')}</p></Empty>
           ) : (
             <ul className="documents">
               {visible.map((document) => <Row key={document.id} document={document} onOptions={() => setOpen(document.id)} />)}
@@ -144,7 +148,7 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
             <Notice tone="warn" title={t('reviewTitle')} actions={<><a className="button primary" href={href('review', review[0].id)}>{t('review')}</a><button type="button" onClick={() => void processDocument(review[0]!.id)}><RotateCw aria-hidden />{t('readAgain')}</button></>}>{t('reviewBody', { name: review[0].title })}</Notice>
           )}
           {documents.length < 3 && <Samples onAdd={addSample} />}
-        </>
+        </Page>
       )}
       {pasting && <Paste onClose={() => setPasting(false)} onAdd={(file, title) => { setPasting(false); void addAll([{ file, title }]); }} />}
       {selected && <Options document={selected} onClose={() => setOpen(null)} />}
@@ -160,11 +164,10 @@ function Failures({ problems }: { problems: Problem[] }) {
 function Samples({ onAdd }: { onAdd: (name: string) => Promise<void> }) {
   const t = useT();
   return (
-    <section className="samples">
-      <h2>{t('samples')}</h2>
-      <ul>{SAMPLES.map(({ file, label }) => <li key={file}><button type="button" className="link" onClick={() => void onAdd(file)}>{t(label)}</button></li>)}</ul>
+    <Section title={t('samples')}>
+      <ul className="choices">{SAMPLES.map(({ file, label }) => <li key={file}><button type="button" onClick={() => void onAdd(file)}>{file.endsWith('.png') ? <Image aria-hidden /> : <FileText aria-hidden />}{t(label)}</button></li>)}</ul>
       <p className="muted">{t('samplesNote')}</p>
-    </section>
+    </Section>
   );
 }
 
@@ -207,8 +210,8 @@ function Paste({ onClose, onAdd }: { onClose: () => void; onAdd: (file: File, ti
   return (
     <Dialog title={t('pasteTitle')} onClose={onClose} unsaved={text !== ''} wide>
       <form onSubmit={submit} noValidate>
-        <label className="field"><span>{t('pasteName')}</span><input value={name} maxLength={200} placeholder={t('pasteDefault')} onChange={(event) => setName(event.target.value)} /></label>
-        <label className="field"><span>{t('pasteText')}</span><textarea rows={10} value={text} aria-invalid={Boolean(error)} aria-describedby="paste-error" onChange={(event) => { setText(event.target.value); setError(null); }} /></label>
+        <Field label={t('pasteName')}><input value={name} maxLength={200} placeholder={t('pasteDefault')} onChange={(event) => setName(event.target.value)} /></Field>
+        <Field label={t('pasteText')}><textarea rows={10} value={text} aria-invalid={Boolean(error)} aria-describedby="paste-error" onChange={(event) => { setText(event.target.value); setError(null); }} /></Field>
         <p id="paste-error" className="problem" role="alert">{error && t(error)}</p>
         <div className="actions"><button type="button" onClick={onClose}>{t('cancel')}</button><button type="submit" className="primary">{t('save')}</button></div>
       </form>
@@ -238,9 +241,9 @@ function Options({ document, onClose }: { document: DocumentRecord; onClose: () 
   return (
     <Dialog title={t('optionsFor', { name: document.title })} onClose={onClose}>
       <form onSubmit={save} noValidate>
-        <label className="field"><span>{t('rename')}</span><input value={title} maxLength={200} aria-invalid={error} aria-describedby="name-error" onChange={(event) => { setTitle(event.target.value); setError(false); }} /></label>
+        <Field label={t('rename')}><input value={title} maxLength={200} aria-invalid={error} aria-describedby="name-error" onChange={(event) => { setTitle(event.target.value); setError(false); }} /></Field>
         <p id="name-error" className="problem" role="alert">{error && t('nameRequired')}</p>
-        <label className="field"><span>{t('tags')}</span><input value={tags} maxLength={400} onChange={(event) => setTags(event.target.value)} /><small>{t('tagsHelp')}</small></label>
+        <Field label={t('tags')}><input value={tags} maxLength={400} onChange={(event) => setTags(event.target.value)} /><small>{t('tagsHelp')}</small></Field>
         <div className="actions"><button type="submit" className="primary">{t('save')}</button></div>
       </form>
       <ul className="menu">
