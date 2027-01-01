@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Changed
 
+- The README lists the newer reading features and the tools the app is built with.
 - A new look with lotus colors. Every page uses the same layout and the same parts.
 - Visual rules now aim for WCAG 2.2 Level AAA: stronger contrast, bigger buttons, shorter lines and a clear focus outline.
 - Softer standard text colors. They still pass 7 to 1, with less glare.
