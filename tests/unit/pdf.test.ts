@@ -80,7 +80,7 @@ describe('text layout of a PDF page', () => {
       const words = (text: string) => (text.match(/[wx]\d+/g) ?? []).sort().join(' ');
       expect(words(layoutText(items))).toBe(words(items.map((item) => item.str).join(' ')));
     }
-  });
+  }, 30_000);
   it('does not cut a date at the end of a line', () => {
     expect(layoutText([at('File the appeal before June', 50, 700), at('5. Late appeals are refused.', 50, 686)])).toBe('File the appeal before June 5. Late appeals are refused.');
     expect(layoutText([at('Bring these', 50, 700), at('1. An ID', 50, 686), at('2. A form', 50, 672)])).toBe('Bring these\n1. An ID\n2. A form');

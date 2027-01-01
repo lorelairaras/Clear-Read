@@ -13,6 +13,7 @@ import { href, parseRoute, useHash } from './router';
 import { Saved } from './Saved';
 import { Settings } from './Settings';
 
+const Licenses = lazy(() => import('./Licenses'));
 const Research = lazy(() => import('./Research').then((module) => ({ default: module.Research })));
 
 class ErrorBoundary extends Component<{ children: ReactNode; message: string; action: string }, { failed: boolean }> {
@@ -67,6 +68,7 @@ function Shell() {
       case 'settings': return <Settings />;
       case 'help': return <Help />;
       case 'research': return <Suspense fallback={<p role="status">{t('loading')}</p>}><Research /></Suspense>;
+      case 'licenses': return <Suspense fallback={<p role="status">{t('loading')}</p>}><Licenses /></Suspense>;
       default: return <Documents />;
     }
   };

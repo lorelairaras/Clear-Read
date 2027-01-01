@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { collectLicenses } from './scripts/licenses.ts';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
 
@@ -21,10 +22,19 @@ function offline(): Plugin {
   };
 }
 
+/** Makes the license list at each build, from what is really installed. */
+function licenses(): Plugin {
+  return {
+    name: 'clearread-licenses',
+    resolveId: (id) => (id === 'virtual:licenses' ? '\0licenses' : undefined),
+    load: (id) => (id === '\0licenses' ? `export default ${JSON.stringify(collectLicenses())}` : undefined),
+  };
+}
+
 export default defineConfig({
   // Relative addresses work at any path, including /Clear-Read/ on GitHub Pages.
   base: './',
-  plugins: [react(), offline()],
+  plugins: [react(), licenses(), offline()],
   define: { __APP_VERSION__: JSON.stringify(version) },
   build: { target: 'es2023', chunkSizeWarningLimit: 900 },
 });

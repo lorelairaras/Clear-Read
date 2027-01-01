@@ -26,7 +26,7 @@ export function Help() {
     <div className="help">
       <h1>{t('helpTitle')}</h1>
       {(language === 'fil' ? FIL : EN).map(([title, lines]) => <section key={title}><h2>{title}</h2><ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul></section>)}
-      <p className="muted">{t('version', { v: __APP_VERSION__ })} · <a href={href('research')}>{t('researchLink')}</a> · <a href="https://github.com/lorelairaras/Clear-Read" rel="noreferrer">GitHub</a></p>
+      <p className="muted">{t('version', { v: __APP_VERSION__ })} · <a href={href('research')}>{t('researchLink')}</a> · <a href={href('licenses')}>{t('licensesTitle')}</a> · <a href="https://github.com/lorelairaras/Clear-Read" rel="noreferrer">GitHub</a></p>
     </div>
   );
 }

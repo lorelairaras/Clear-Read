@@ -120,6 +120,16 @@ test('backup and restore bring everything back, and a bad backup changes nothing
 
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
+  test('the license page lists the software used, and opens with no connection', async ({ page, context }) => {
+    await page.goto('./#/help');
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+    await page.reload();
+    await context.setOffline(true);
+    await page.getByRole('link', { name: 'Software licenses' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Software licenses' })).toBeVisible();
+    await page.getByText(/^leptonica/).click();
+    await expect(page.getByText(/Copyright \(C\) 2001-2020 Leptonica/)).toBeVisible();
+  });
   test('opens and reads with no connection', async ({ page, context }) => {
     await openGuide(page);
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));

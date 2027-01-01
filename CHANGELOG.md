@@ -7,6 +7,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 ### Added
 
 - Apache License 2.0 for everything except the `research/` folder.
+- A page with the license of every package the app uses, made at each build.
+
+### Fixed
+
+- On some servers, saved fonts and pages that load later did not open without a connection.
 
 ## [1.0.0-rc.1] - 2027-01-01
 
