@@ -25,7 +25,9 @@ self.addEventListener('fetch', (event) => {
   }
   event.respondWith(
     (async () => {
-      const saved = (await (await caches.open(APP)).match(request)) ?? (await (await caches.open(LAZY)).match(request));
+      // Some servers add "Vary: Origin", which would hide saved scripts and fonts. These files are the same for everyone.
+      const same = { ignoreVary: true };
+      const saved = (await (await caches.open(APP)).match(request, same)) ?? (await (await caches.open(LAZY)).match(request, same));
       if (saved) return saved;
       const response = await fetch(request);
       if (response.ok && response.type === 'basic') {
