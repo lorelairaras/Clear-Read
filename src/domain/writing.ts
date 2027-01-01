@@ -187,7 +187,7 @@ export function checkWriting(text: string, hintLanguage: 'en' | 'fil' = 'en'): F
     const swapped = reword(sentence, language);
     if (!swapped.swaps.length || compareMeaning(sentence, swapped.text).length) continue;
     for (const swap of swapped.swaps) {
-      if (UNSURE_SWAP.test(swap.from)) continue;
+      if (!swap.to || UNSURE_SWAP.test(swap.from)) continue;
       // "An erroneous entry" becomes "a wrong entry", so the article may have to change with the word.
       const article = sentence.slice(0, swap.at).match(/(?<![\p{L}\p{M}\p{N}'’-])(an?)(\s+)$/iu);
       const needed = /^(?:[aeio]|u(?!s|ni))/i.test(swap.to) ? 'an' : 'a';

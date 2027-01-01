@@ -6,7 +6,7 @@ test('changed words are marked, hard words get a short meaning, and both can be 
   await page.getByRole('link', { name: 'Next' }).click();
   const block = page.locator('.block').filter({ hasText: 'Any person residing' });
   const simple = block.locator('.simple-text');
-  await expect(simple.locator('.changed-word')).toHaveText(['get', 'before']);
+  await expect(simple.locator('.changed-word')).toHaveText(['living', 'get', 'before']);
   await expect(simple).toContainText('written consent [permission] from a parent');
   await expect(block.locator('.source-text')).not.toContainText('[permission]');
   await expect(page.locator('.simple-note')).toContainText('Small words in [brackets] were added by ClearRead');

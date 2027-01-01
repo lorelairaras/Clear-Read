@@ -13,20 +13,29 @@ type Signal =
   | 'forbid' | 'noDuty' | 'not' | 'must' | 'should' | 'may' | 'if' | 'before' | 'after' | 'until' | 'within' | 'approx' | 'per' | 'or';
 
 /**
+ * What happens to a thing, not what a person must do. "The deposit shall be forfeited" gives nobody a
+ * duty, so "shall" means "will" here. The wording rules and the checks share this list.
+ */
+export const OUTCOMES = 'take effect|be forfeited|be announced|be effective|be deemed|be considered|be valid|be void|be final|be binding|be charged|be imposed|be added|be computed|be calculated|be determined|be credited|be deducted|be suspended|be cancelled|be rejected|be denied|be disqualified|be liable|be responsible|be entitled to|be allowed|be classified|be construed as|be disconnected|be governed|be excluded|be entertained|expire|accrue|lapse|constitute|incur|terminate on|commence on|begin on|end on'.split('|');
+/** With "by the board" somebody has to do it, so it stays a duty. */
+export const BY_SOMEONE = /^[^.;:]{0,80}?\bby (?:the|a|an|your?|their|his|her|its|our|any|each|all)\b/i;
+const OUTCOME = new RegExp(`\\bshall (?=(?:not )?(?:${OUTCOMES.join('|')})\\b)`, 'g');
+
+/**
  * Order matters: longer phrases are taken out first, so "not later than" is read as a time
  * limit and does not also count as a "not". English and Filipino share the same signals.
  */
 const SIGNALS: readonly (readonly [Signal | null, RegExp])[] = [
-  // A rule starting is not somebody's duty. "Shall commence work" is, so it stays a "must".
-  [null, /\bshall take effect\b/g],
+  ['if', /^[\s\d.)(]*should you\b/g],
+  ['may', /\b(?:is|are|be) entitled to\b|\b(?:have|has) a right to\b|\breserves? the right to\b/g],
   ['by', /\b(?:not|no) later than\b|\bon or before\b|\bnot after\b|\bat the latest\b|\bhindi (?:lalampas|lalagpas) (?:sa|ng)\b|\b(?:sa|noong) o bago(?: ang| ng)?\b/g],
   ['atLeast', /\b(?:not|no) (?:less|fewer) than\b|\bat least\b|\ba minimum of\b|\bhindi bababa sa\b/g],
   ['atMost', /\b(?:not|no) more than\b|\b(?:must|shall|may|does|do|should|will|can)?\s*not (?:to )?exceed(?:ing)?\b|\bat most\b|\bup to\b|\ba maximum of\b|\bhindi (?:hihigit|lalampas|sosobra) (?:sa|ng)\b/g],
   ['unless', /\bunless\b|\bexcept (?:if|when|where)\b|\bsave where\b|\bmaliban kung\b/g],
-  ['except', /\bwith the exception of\b|\bexcept(?:ing)?(?: for| that)?\b|\bexclud(?:ing|es?|ed)\b|\bexempt(?:ed|ion|ions|s)?\b|\bother than\b|\bdoes not apply to\b|\bmaliban sa\b|\bliban sa\b/g],
+  ['except', /\bwith the exception of\b|\bsave for\b|\bexcept(?:ing)?(?: for| that)?\b|\bexclud(?:ing|es?|ed)\b|\bexempt(?:ed|ion|ions|s)?\b|\bother than\b|\bdoes not apply to\b|\bmaliban sa\b|\bliban sa\b/g],
   ['despite', /\bnotwithstanding\b|\bdespite\b|\bregardless of\b|\birrespective of\b|\bsa kabila ng\b/g],
   ['pending', /\bnot yet\b|\b(?:has|have) yet to\b|\bto be announced\b|\bhindi pa\b|\bwala pa(?:ng)?\b/g],
-  ['only', /\bonly\b|\bsolely\b|\bexclusively\b|\blamang\b|\btanging\b/g],
+  ['only', /\bonly\b|\bsolely\b|\bexclusively\b|\blamang\b|\blang\b|\btanging\b/g],
   ['noDuty', /\b(?:shall|will|must)?\s*not (?:be )?(?:required|mandatory|compulsory|necessary)(?: to)?\b|\bneed not\b|\b(?:do|does|did) not (?:need|have) to\b|\b(?:hindi|di) (?:na )?(?:kailangan|kailangang|kinakailangan|kinakailangang|obligado)\b/g],
   // "No employee is required to" frees people from a duty. It does not forbid anything.
   ['noDuty', /\b(?:no one|no|nobody|none|neither|nor)\b(?:(?!\b(?:but|and|if)\b)[^.;:¦]){0,80}?\b(?:shall be required|required|obliged|obligated|(?:has|have|need|needs) to)\b|\b(?:walang|wala)\b[^.;:¦]{0,60}?\b(?:kinakailangang?|kailangang?|obligadong?)\b/g],
@@ -36,13 +45,13 @@ const SIGNALS: readonly (readonly [Signal | null, RegExp])[] = [
   ['must', /\b(?:shall|will|must) be required\b|\b(?:must|shall|mandatory|compulsory|obliged|obligated)\b|\b(?:is|are|be|was|were)?\s*required\b|\b(?:have|has|need|needs) to\b|\b(?:kailangan|kailangang|kinakailangan|kinakailangang|dapat|obligado|nararapat)\b/g],
   ['should', /\bshould\b|\b(?:recommended|advised|encouraged)\b|\b(?:hinihikayat|iminumungkahi|ipinapayo)\b/g],
   ['may', /\b(?:may|might|can|could|optional)\b|\b(?:allowed|permitted|entitled)\b|\b(?:maaari|maaaring|puwede|puwedeng|pwede|pwedeng)\b/g],
-  ['if', /\bin the event (?:that|of)\b|\bin case(?: of)?\b|\bprovided that\b|\bon (?:the )?condition that\b|\bas long as\b|\bif\b|\bkung sakali(?:ng)?\b|\bkung\b|\bkapag\b|\bsakaling\b/g],
+  ['if', /\bin the event (?:that|of)\b|\bin case(?: of)?\b|\bprovided (?:that|they|you|it|the)\b|\bon (?:the )?condition that\b|\bas long as\b|\bif\b|\bkung sakali(?:ng)?\b|\bkung\b|\bkapag\b|\bsakaling\b/g],
   ['before', /\bprior to\b|\bbefore\b|\bbago\b/g],
   ['after', /\bsubsequent to\b|\b(?:there)?after\b|\bupon (?:receipt|completion)\b|\bpagkatapos\b|\bmatapos\b/g],
   ['until', /\buntil\b|\bhanggang\b/g],
   ['within', /\bwithin\b|\bsa loob ng\b/g],
   ['approx', /\bapproximately\b|\b(?:about|around)(?= (?:php |₱)?\d)|\bhumigit-kumulang\b/g],
-  ['per', /\b(?:per|each|every)\b|\b(?:bawat|kada)\b/g],
+  ['per', /(?<!\bas )\b(?:per|each|every)\b|\b(?:bawat|kada)\b/g],
   ['or', /\bor\b|\bo\b/g],
 ];
 
@@ -62,7 +71,7 @@ const maskMonths = (text: string) =>
     .replace(/\b(in|of|until|by|before|after|since|from|to|and|early|late) May\b/g, '$1 Month5');
 
 export function signals(text: string): Map<Signal, number> {
-  let rest = maskMonths(text).toLowerCase().replace(/\s+/g, ' ');
+  let rest = maskMonths(text).toLowerCase().replace(/\s+/g, ' ').replace(OUTCOME, (match: string, at: number, whole: string) => (BY_SOMEONE.test(whole.slice(at + match.length)) ? match : 'will ')).replace(/(["”]) shall (?=(?:mean|include)\b)/g, '$1 will ');
   const found = new Map<Signal, number>();
   for (const [signal, pattern] of SIGNALS) {
     rest = rest.replace(pattern, () => {
@@ -87,6 +96,54 @@ export function numbers(text: string): Set<string> {
   for (const value of text.match(new RegExp(`\\b(?:${MONTH}|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\\b`, 'g')) ?? []) {
     if (value === 'May' && !/\bMay\b/.test(text.replace(/^May\b/, ''))) continue;
     found.add(value.toLowerCase());
+  }
+  return found;
+}
+
+const CARDINALS = new Map<string, number>();
+'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ').forEach((name, index) => CARDINALS.set(name, index + 1));
+'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ').forEach((name, index) => CARDINALS.set(name, (index + 2) * 10));
+'isang dalawang tatlong apat-na limang anim-na pitong walong siyam-na sampung'.split(' ').forEach((name, index) => CARDINALS.set(name, index + 1));
+'dalawampung tatlumpung apatnapung limampung animnapung pitumpung walumpung siyamnapung'.split(' ').forEach((name, index) => CARDINALS.set(name, (index + 2) * 10));
+CARDINALS.set('labinlimang', 15);
+
+/** "One hundred twenty" is 120. Returns null when a word is not a plain counting number. */
+function spelledValue(words: readonly string[]): number | null {
+  let total = 0;
+  let part = 0;
+  for (const word of words) {
+    const value = CARDINALS.get(word);
+    if (word === 'and') continue;
+    if (word === 'hundred' && part) part *= 100;
+    else if (word === 'thousand' && part) { total += part * 1000; part = 0; }
+    else if (value && (part % 100 === 0 || (part % 10 === 0 && part % 100 >= 20 && value < 10))) part += value;
+    else return null;
+  }
+  return total + part || null;
+}
+
+/**
+ * "Thirty (30) days" says one number twice. Returns the places where the words can go, and only when
+ * both numbers are equal. "Thirty (60) days" is a mistake the reader has to see.
+ */
+export function doubledNumbers(text: string): { from: number; to: number; digits: string }[] {
+  const found: { from: number; to: number; digits: string }[] = [];
+  for (const match of text.matchAll(/((?:\p{L}+(?:-\p{L}+)*\s+)+)\((\d[\d,]*)(\s?%)?\)(?=[\s.,;%-]|$)(?!\s*[\d½¼¾⅓⅔⅛])/giu)) {
+    const run = [...match[1]!.matchAll(/\p{L}+(?:-\p{L}+)*/gu)];
+    const percent = /^(?:percent|porsiyento|porsiyentong)$/i.test(run.at(-1)![0]);
+    if (percent) run.pop();
+    let first = run.length;
+    const known = (word: string) => CARDINALS.has(word) || /^(?:hundred|thousand|and)$/.test(word) || (word.includes('-') && word.split('-').every((part) => CARDINALS.has(part)));
+    while (first > 0 && known(run[first - 1]![0].toLowerCase())) first -= 1;
+    while (first < run.length && run[first]![0].toLowerCase() === 'and') first += 1;
+    const words = run.slice(first).flatMap((word) => (CARDINALS.has(word[0].toLowerCase()) ? [word[0].toLowerCase()] : word[0].toLowerCase().split('-')));
+    // "Ten and twenty (20)" is two numbers. "And" belongs to a number only after hundred or thousand.
+    if (words.some((word, index) => word === 'and' && !/^(?:hundred|thousand)$/.test(words[index - 1] ?? ''))) continue;
+    if (!words.length || /^(?:an?|hundred|thousand|no|number|million)$/i.test(run[first - 1]?.[0] ?? '') && !/^an$/i.test(run[first - 1]?.[0] ?? '')) continue;
+    if (percent !== Boolean(match[3]) || spelledValue(words) !== Number(match[2]!.replace(/,/g, ''))) continue;
+    // "One (1) 1/2 inch pipe" must not become "1 1/2 inch pipe". The same goes for a number just before.
+    if (/\d\s*$/.test(text.slice(0, match.index + run[first]!.index))) continue;
+    found.push({ from: match.index + run[first]!.index, to: match.index + match[0].length, digits: `${match[2]}${match[3] ? '%' : ''}` });
   }
   return found;
 }

@@ -1,0 +1,5875 @@
+{
+ "version": "2.0.0",
+ "authoring": "Written by a separate agent without access to the implementation. Synthetic. Not reviewed by a human or native speaker.",
+ "changelog": "2.0.0 (2027-01-01): first version of this set.",
+ "fidelity": [
+  {
+   "id": "D2F-001",
+   "lang": "en",
+   "category": "lease",
+   "source": "The Lessee shall remit the monthly rental of PHP 14,500 on or before the fifth day of each calendar month.",
+   "mustKeep": [
+    [
+     "lessee",
+     "tenant",
+     "renter"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "14,500"
+    ],
+    [
+     "fifth",
+     "5th"
+    ],
+    [
+     "month"
+    ]
+   ],
+   "mustNotSay": [
+    "from the fifth day",
+    "landlord must pay",
+    "may pay"
+   ]
+  },
+  {
+   "id": "D2F-002",
+   "lang": "en",
+   "category": "lease",
+   "source": "The tenant may not assign or sublet the premises without the prior written consent of the landlord.",
+   "mustKeep": [
+    [
+     "tenant",
+     "renter"
+    ],
+    [
+     "may not",
+     "cannot",
+     "can't",
+     "must not",
+     "shall not",
+     "not allowed",
+     "not permitted",
+     "prohibited",
+     "forbidden",
+     "banned",
+     "do not",
+     "don't",
+     "aren't allowed",
+     "isn't allowed",
+     "no "
+    ],
+    [
+     "written",
+     "in writing"
+    ],
+    [
+     "landlord",
+     "owner"
+    ],
+    [
+     "sublet",
+     "rent out",
+     "rent it out",
+     "sublease"
+    ]
+   ],
+   "mustNotSay": [
+    "may sublet without",
+    "does not need consent",
+    "verbal consent"
+   ]
+  },
+  {
+   "id": "D2F-003",
+   "lang": "en",
+   "category": "lease",
+   "source": "Upon expiration of the term, the lessee shall surrender the unit in the same condition as received, ordinary wear and tear excepted.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "same condition"
+    ],
+    [
+     "wear and tear",
+     "normal wear",
+     "normal use",
+     "everyday use"
+    ],
+    [
+     "lessee",
+     "tenant",
+     "renter"
+    ],
+    [
+     "excepted",
+     "except",
+     "apart from",
+     "not counting",
+     "other than"
+    ]
+   ],
+   "mustNotSay": [
+    "including ordinary wear",
+    "better condition",
+    "lessor must leave"
+   ]
+  },
+  {
+   "id": "D2F-004",
+   "lang": "en",
+   "category": "lease",
+   "source": "The security deposit, equivalent to two months' rent, shall be refunded within sixty (60) days after the tenant vacates, less any unpaid utilities.",
+   "mustKeep": [
+    [
+     "two months"
+    ],
+    [
+     "60"
+    ],
+    [
+     "refunded",
+     "returned",
+     "given back",
+     "paid back"
+    ],
+    [
+     "less",
+     "minus",
+     "after taking out",
+     "after deducting"
+    ],
+    [
+     "utilities",
+     "utility"
+    ]
+   ],
+   "mustNotSay": [
+    "non-refundable",
+    "before the tenant leaves",
+    "plus any unpaid"
+   ]
+  },
+  {
+   "id": "D2F-005",
+   "lang": "en",
+   "category": "lease",
+   "source": "Pets are strictly prohibited within the building, save for registered assistance animals.",
+   "mustKeep": [
+    [
+     "pets"
+    ],
+    [
+     "may not",
+     "cannot",
+     "can't",
+     "must not",
+     "shall not",
+     "not allowed",
+     "not permitted",
+     "prohibited",
+     "forbidden",
+     "banned",
+     "do not",
+     "don't",
+     "aren't allowed",
+     "isn't allowed",
+     "no "
+    ],
+    [
+     "save for",
+     "except",
+     "apart from",
+     "other than"
+    ],
+    [
+     "assistance animals",
+     "service animals",
+     "helper animals"
+    ]
+   ],
+   "mustNotSay": [
+    "all pets are allowed",
+    "including registered assistance animals",
+    "even registered"
+   ]
+  },
+  {
+   "id": "D2F-006",
+   "lang": "en",
+   "category": "lease",
+   "source": "Should the lessee fail to settle two consecutive monthly rentals, the lessor may terminate this agreement upon fifteen (15) days' notice.",
+   "mustKeep": [
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "two consecutive",
+     "two months in a row",
+     "two monthly",
+     "2 months in a row"
+    ],
+    [
+     "15"
+    ],
+    [
+     "terminate",
+     "end",
+     "cancel",
+     "stop"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "notice"
+    ]
+   ],
+   "mustNotSay": [
+    "must terminate",
+    "no notice is needed",
+    "lessee may terminate"
+   ]
+  },
+  {
+   "id": "D2F-007",
+   "lang": "en",
+   "category": "lease",
+   "source": "The landlord shall be responsible for structural repairs, whereas minor repairs below $75 shall be borne by the tenant.",
+   "mustKeep": [
+    [
+     "landlord",
+     "owner"
+    ],
+    [
+     "structural",
+     "structure"
+    ],
+    [
+     "minor",
+     "small"
+    ],
+    [
+     "$75"
+    ],
+    [
+     "tenant",
+     "renter"
+    ],
+    [
+     "below",
+     "under",
+     "less than"
+    ]
+   ],
+   "mustNotSay": [
+    "minor repairs above $75",
+    "landlord pays for minor",
+    "tenant is responsible for structural"
+   ]
+  },
+  {
+   "id": "D2F-008",
+   "lang": "en",
+   "category": "lease",
+   "source": "Neither party may increase, reduce or withhold the rent during the first twelve months of occupancy.",
+   "mustKeep": [
+    [
+     "neither",
+     "no party",
+     "no side",
+     "not",
+     "n't"
+    ],
+    [
+     "rent"
+    ],
+    [
+     "twelve",
+     "12"
+    ],
+    [
+     "first"
+    ]
+   ],
+   "mustNotSay": [
+    "both parties may",
+    "after the first twelve months"
+   ]
+  },
+  {
+   "id": "D2F-009",
+   "lang": "en",
+   "category": "lease",
+   "source": "The lessor reserves the right to inspect the premises at reasonable hours, provided that at least 24 hours' notice is given.",
+   "mustKeep": [
+    [
+     "lessor",
+     "landlord",
+     "owner"
+    ],
+    [
+     "inspect",
+     "check",
+     "look"
+    ],
+    [
+     "24 hours"
+    ],
+    [
+     "notice",
+     "tell",
+     "told",
+     "warning",
+     "warn"
+    ],
+    [
+     "at least"
+    ]
+   ],
+   "mustNotSay": [
+    "no notice is needed",
+    "at any time",
+    "lessee reserves"
+   ]
+  },
+  {
+   "id": "D2F-010",
+   "lang": "en",
+   "category": "lease",
+   "source": "Notwithstanding the foregoing, the lease shall automatically renew for one year unless either party objects in writing.",
+   "mustKeep": [
+    [
+     "automatically",
+     "by itself",
+     "on its own"
+    ],
+    [
+     "one year",
+     "1 year"
+    ],
+    [
+     "unless",
+     "except",
+     "if not",
+     "but not if",
+     "without"
+    ],
+    [
+     "written",
+     "in writing"
+    ],
+    [
+     "either party",
+     "either side",
+     "one side",
+     "any party",
+     "either of you"
+    ]
+   ],
+   "mustNotSay": [
+    "will not renew",
+    "even if either party objects",
+    "two years"
+   ]
+  },
+  {
+   "id": "D2F-011",
+   "lang": "en",
+   "category": "loan",
+   "source": "Interest shall accrue at the rate of 2.5% per month on the outstanding principal balance until fully paid.",
+   "mustKeep": [
+    [
+     "interest"
+    ],
+    [
+     "2.5%"
+    ],
+    [
+     "month",
+     "monthly"
+    ],
+    [
+     "until",
+     "till"
+    ],
+    [
+     "balance",
+     "amount"
+    ]
+   ],
+   "mustNotSay": [
+    "per year",
+    "no interest",
+    "excellent principal"
+   ]
+  },
+  {
+   "id": "D2F-012",
+   "lang": "en",
+   "category": "loan",
+   "source": "The borrower may prepay the loan in whole or in part at any time without penalty.",
+   "mustKeep": [
+    [
+     "borrower",
+     "you"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "without penalty",
+     "no penalty",
+     "without a penalty",
+     "without extra",
+     "no extra",
+     "without a fee",
+     "without paying a penalty",
+     "without any penalty"
+    ],
+    [
+     "in whole",
+     "in full",
+     "all of",
+     "all or"
+    ],
+    [
+     "part"
+    ]
+   ],
+   "mustNotSay": [
+    "must prepay",
+    "with a penalty",
+    "lender may prepay"
+   ]
+  },
+  {
+   "id": "D2F-013",
+   "lang": "en",
+   "category": "loan",
+   "source": "In the event of default, the entire unpaid balance shall become immediately due and demandable.",
+   "mustKeep": [
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "default",
+     "fail to pay",
+     "failure to pay",
+     "miss",
+     "not pay"
+    ],
+    [
+     "entire",
+     "whole",
+     "full",
+     "all"
+    ],
+    [
+     "immediately",
+     "right away",
+     "at once",
+     "straight away"
+    ]
+   ],
+   "mustNotSay": [
+    "part of the unpaid balance",
+    "will be cancelled",
+    "may be forgiven"
+   ]
+  },
+  {
+   "id": "D2F-014",
+   "lang": "en",
+   "category": "loan",
+   "source": "A penalty of PHP 500 shall be imposed on each instalment not received within three (3) days from its due date.",
+   "mustKeep": [
+    [
+     "500"
+    ],
+    [
+     "each",
+     "every"
+    ],
+    [
+     "instalment",
+     "installment",
+     "payment"
+    ],
+    [
+     "not received",
+     "not paid",
+     "not arrive",
+     "late",
+     "have not received",
+     "not get"
+    ],
+    [
+     "3"
+    ],
+    [
+     "due"
+    ]
+   ],
+   "mustNotSay": [
+    "received within three days will be charged",
+    "30 days"
+   ]
+  },
+  {
+   "id": "D2F-015",
+   "lang": "en",
+   "category": "loan",
+   "source": "The co-maker undertakes to pay the obligation jointly and severally with the principal borrower.",
+   "mustKeep": [
+    [
+     "co-maker",
+     "co-signer",
+     "cosigner"
+    ],
+    [
+     "pay"
+    ],
+    [
+     "borrower"
+    ],
+    [
+     "obligation",
+     "debt",
+     "loan",
+     "amount",
+     "what is owed"
+    ]
+   ],
+   "mustNotSay": [
+    "is not liable",
+    "may refuse to pay",
+    "instead of the principal borrower"
+   ]
+  },
+  {
+   "id": "D2F-016",
+   "lang": "en",
+   "category": "loan",
+   "source": "The lender shall not disclose the borrower's personal information to third parties except when compelled by law.",
+   "mustKeep": [
+    [
+     "lender"
+    ],
+    [
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "borrower"
+    ],
+    [
+     "except",
+     "unless",
+     "only if",
+     "only when"
+    ],
+    [
+     "law",
+     "legal",
+     "court"
+    ]
+   ],
+   "mustNotSay": [
+    "may freely share",
+    "even when compelled",
+    "will share"
+   ]
+  },
+  {
+   "id": "D2F-017",
+   "lang": "en",
+   "category": "loan",
+   "source": "Loan proceeds shall be disbursed solely to the bank account nominated by the applicant in the application form.",
+   "mustKeep": [
+    [
+     "solely",
+     "only"
+    ],
+    [
+     "bank account"
+    ],
+    [
+     "applicant",
+     "you",
+     "person applying"
+    ],
+    [
+     "form"
+    ]
+   ],
+   "mustNotSay": [
+    "any bank account you like",
+    "in cash",
+    "chosen by the lender"
+   ]
+  },
+  {
+   "id": "D2F-018",
+   "lang": "en",
+   "category": "loan",
+   "source": "The annual percentage rate is variable and may be adjusted quarterly in accordance with the published reference rate.",
+   "mustKeep": [
+    [
+     "may",
+     "can",
+     "could",
+     "might"
+    ],
+    [
+     "quarter",
+     "three months",
+     "3 months"
+    ],
+    [
+     "rate"
+    ],
+    [
+     "annual",
+     "yearly",
+     "year"
+    ]
+   ],
+   "mustNotSay": [
+    "fixed rate",
+    "will not change",
+    "every month"
+   ]
+  },
+  {
+   "id": "D2F-019",
+   "lang": "en",
+   "category": "loan",
+   "source": "Collateral shall be released only upon full satisfaction of the debt, inclusive of accrued interest and charges.",
+   "mustKeep": [
+    [
+     "only"
+    ],
+    [
+     "released",
+     "returned",
+     "given back",
+     "let go",
+     "release"
+    ],
+    [
+     "full",
+     "fully",
+     "completely"
+    ],
+    [
+     "interest"
+    ],
+    [
+     "collateral",
+     "property",
+     "security",
+     "item"
+    ]
+   ],
+   "mustNotSay": [
+    "excluding accrued interest",
+    "partial payment is enough",
+    "not including"
+   ]
+  },
+  {
+   "id": "D2F-020",
+   "lang": "en",
+   "category": "loan",
+   "source": "Applicants who have been declined may reapply after the lapse of six months.",
+   "mustKeep": [
+    [
+     "declined",
+     "rejected",
+     "refused",
+     "turned down"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "6",
+     "six"
+    ],
+    [
+     "after",
+     "once"
+    ]
+   ],
+   "mustNotSay": [
+    "at any time",
+    "must reapply",
+    "cannot reapply"
+   ]
+  },
+  {
+   "id": "D2F-021",
+   "lang": "en",
+   "category": "bank",
+   "source": "Accounts with no deposit or withdrawal for two years shall be classified as dormant and assessed a monthly fee of PHP 30.",
+   "mustKeep": [
+    [
+     "two years",
+     "2 years"
+    ],
+    [
+     "30"
+    ],
+    [
+     "monthly",
+     "month"
+    ],
+    [
+     "no deposit",
+     "not had a deposit",
+     "no money put in",
+     "without a deposit",
+     "without any deposit"
+    ]
+   ],
+   "mustNotSay": [
+    "free of charge",
+    "closed permanently",
+    "per year"
+   ]
+  },
+  {
+   "id": "D2F-022",
+   "lang": "en",
+   "category": "bank",
+   "source": "Cardholders must report the loss or theft of a card forthwith; liability for unauthorised transactions ceases once the report is made.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "loss",
+     "lost",
+     "lose"
+    ],
+    [
+     "theft",
+     "stolen"
+    ],
+    [
+     "immediately",
+     "forthwith",
+     "right away",
+     "at once",
+     "straight away",
+     "without delay"
+    ],
+    [
+     "ceases",
+     "ends",
+     "stops",
+     "end",
+     "stop"
+    ]
+   ],
+   "mustNotSay": [
+    "liability begins once",
+    "within a week",
+    "will continue after"
+   ]
+  },
+  {
+   "id": "D2F-023",
+   "lang": "en",
+   "category": "bank",
+   "source": "The bank is under no obligation to honour cheques presented more than six months after their date of issue.",
+   "mustKeep": [
+    [
+     "not",
+     "n't",
+     "no obligation",
+     "does not have to"
+    ],
+    [
+     "cheque",
+     "check"
+    ],
+    [
+     "six months",
+     "6 months"
+    ],
+    [
+     "more than",
+     "over",
+     "later than"
+    ]
+   ],
+   "mustNotSay": [
+    "must honour",
+    "is obliged to honour",
+    "less than six months"
+   ]
+  },
+  {
+   "id": "D2F-024",
+   "lang": "en",
+   "category": "government",
+   "source": "Applicants shall personally appear at the district office and present two valid government-issued identification cards.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "personally",
+     "in person",
+     "yourself",
+     "themselves"
+    ],
+    [
+     "two",
+     "2"
+    ],
+    [
+     "identification",
+     "ID",
+     "identity"
+    ],
+    [
+     "office"
+    ]
+   ],
+   "mustNotSay": [
+    "a representative may appear",
+    "one valid",
+    "online only"
+   ]
+  },
+  {
+   "id": "D2F-025",
+   "lang": "en",
+   "category": "government",
+   "source": "Failure to respond to this notice within ten (10) working days shall be construed as a waiver of your right to be heard.",
+   "mustKeep": [
+    [
+     "10"
+    ],
+    [
+     "working days",
+     "business days",
+     "workdays"
+    ],
+    [
+     "right"
+    ],
+    [
+     "respond",
+     "reply",
+     "answer"
+    ],
+    [
+     "waiver",
+     "waive",
+     "give up",
+     "giving up",
+     "gave up",
+     "lose"
+    ]
+   ],
+   "mustNotSay": [
+    "calendar days",
+    "you keep your right",
+    "will not affect"
+   ]
+  },
+  {
+   "id": "D2F-026",
+   "lang": "en",
+   "category": "government",
+   "source": "The assistance is granted on a one-time basis and is not transferable to any other household.",
+   "mustKeep": [
+    [
+     "one-time",
+     "once",
+     "one time",
+     "only one"
+    ],
+    [
+     "not",
+     "n't",
+     "cannot",
+     "non-"
+    ],
+    [
+     "household",
+     "family",
+     "home"
+    ]
+   ],
+   "mustNotSay": [
+    "every month",
+    "may be transferred",
+    "can be given to another"
+   ]
+  },
+  {
+   "id": "D2F-027",
+   "lang": "en",
+   "category": "government",
+   "source": "Senior citizens aged 60 and above are entitled to a 20% discount on prescribed medicines upon presentation of a valid identification card.",
+   "mustKeep": [
+    [
+     "60"
+    ],
+    [
+     "20%"
+    ],
+    [
+     "medicine"
+    ],
+    [
+     "may",
+     "can",
+     "is allowed",
+     "are allowed",
+     "right to",
+     "is entitled",
+     "are entitled",
+     "entitled to",
+     "permitted",
+     "get",
+     "receive"
+    ],
+    [
+     "if",
+     "when",
+     "with",
+     "provided",
+     "as long as",
+     "only after",
+     "once",
+     "shows",
+     "show",
+     "showing",
+     "upon presentation",
+     "present"
+    ],
+    [
+     "identification",
+     "ID"
+    ]
+   ],
+   "mustNotSay": [
+    "below 60",
+    "on all purchases",
+    "without an identification"
+   ]
+  },
+  {
+   "id": "D2F-028",
+   "lang": "en",
+   "category": "government",
+   "source": "Road closures will be in effect from 8:00 a.m. to 5:00 p.m. on Saturday; emergency vehicles are exempt.",
+   "mustKeep": [
+    [
+     "8:00",
+     "8 a.m."
+    ],
+    [
+     "5:00",
+     "5 p.m."
+    ],
+    [
+     "saturday"
+    ],
+    [
+     "emergency vehicles"
+    ],
+    [
+     "exempt",
+     "not apply",
+     "not affected",
+     "not included",
+     "still pass",
+     "excused",
+     "do not have to",
+     "free from"
+    ]
+   ],
+   "mustNotSay": [
+    "emergency vehicles are also banned",
+    "sunday",
+    "emergency vehicles cannot pass"
+   ]
+  },
+  {
+   "id": "D2F-029",
+   "lang": "en",
+   "category": "government",
+   "source": "Claims filed beyond the prescribed period shall no longer be entertained.",
+   "mustKeep": [
+    [
+     "claims"
+    ],
+    [
+     "no longer",
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "beyond",
+     "after",
+     "past",
+     "late",
+     "later than"
+    ],
+    [
+     "period",
+     "deadline",
+     "time limit",
+     "time"
+    ]
+   ],
+   "mustNotSay": [
+    "will still be accepted",
+    "claims filed before",
+    "entertaining"
+   ]
+  },
+  {
+   "id": "D2F-030",
+   "lang": "en",
+   "category": "government",
+   "source": "Any person aggrieved by the decision may lodge an appeal with the Regional Board within 30 days of receipt thereof.",
+   "mustKeep": [
+    [
+     "may",
+     "can"
+    ],
+    [
+     "appeal"
+    ],
+    [
+     "regional board"
+    ],
+    [
+     "30 days"
+    ],
+    [
+     "receipt",
+     "receiving",
+     "receive",
+     "received",
+     "getting",
+     "get"
+    ]
+   ],
+   "mustNotSay": [
+    "must appeal",
+    "the decision is final",
+    "30 days before"
+   ]
+  },
+  {
+   "id": "D2F-031",
+   "lang": "en",
+   "category": "government",
+   "source": "Residents in low-lying areas are hereby advised to evacuate immediately should the water level exceed 18 metres.",
+   "mustKeep": [
+    [
+     "residents",
+     "people who live",
+     "people living"
+    ],
+    [
+     "evacuate",
+     "leave",
+     "move out",
+     "get out"
+    ],
+    [
+     "immediately",
+     "right away",
+     "at once",
+     "straight away"
+    ],
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "18"
+    ]
+   ],
+   "mustNotSay": [
+    "may stay",
+    "below 18",
+    "do not evacuate"
+   ]
+  },
+  {
+   "id": "D2F-032",
+   "lang": "en",
+   "category": "government",
+   "source": "Payment of the property tax may be made in four equal instalments, the first of which falls due on 31 March.",
+   "mustKeep": [
+    [
+     "may",
+     "can"
+    ],
+    [
+     "four",
+     "4"
+    ],
+    [
+     "equal"
+    ],
+    [
+     "31 March",
+     "March 31"
+    ],
+    [
+     "first",
+     "1st"
+    ]
+   ],
+   "mustNotSay": [
+    "must be made in four",
+    "the last of which",
+    "five"
+   ]
+  },
+  {
+   "id": "D2F-033",
+   "lang": "en",
+   "category": "government",
+   "source": "No person shall be denied assistance on account of the inability to pay the processing fee.",
+   "mustKeep": [
+    [
+     "no person",
+     "no one",
+     "nobody",
+     "not",
+     "n't"
+    ],
+    [
+     "denied",
+     "refused",
+     "turned away",
+     "turned down"
+    ],
+    [
+     "fee"
+    ],
+    [
+     "inability",
+     "cannot pay",
+     "can't pay",
+     "not able to pay",
+     "unable to pay",
+     "could not pay"
+    ]
+   ],
+   "mustNotSay": [
+    "may be refused if they cannot pay",
+    "only those who can pay",
+    "must pay before"
+   ]
+  },
+  {
+   "id": "D2F-034",
+   "lang": "en",
+   "category": "tax",
+   "source": "Taxpayers whose annual gross income does not exceed $12,000 are exempt from filing a return.",
+   "mustKeep": [
+    [
+     "12,000"
+    ],
+    [
+     "not exceed",
+     "no more than",
+     "not more than",
+     "or less",
+     "up to",
+     "is not over",
+     "not over",
+     "at most",
+     "not above"
+    ],
+    [
+     "exempt",
+     "do not have to",
+     "don't have to",
+     "do not need to",
+     "no need",
+     "excused",
+     "need not"
+    ]
+   ],
+   "mustNotSay": [
+    "must file",
+    "more than $12,000 a year do not",
+    "above $12,000 are exempt"
+   ]
+  },
+  {
+   "id": "D2F-035",
+   "lang": "en",
+   "category": "tax",
+   "source": "A surcharge of 25% shall be imposed in addition to the tax due where the return is filed late.",
+   "mustKeep": [
+    [
+     "25%"
+    ],
+    [
+     "in addition",
+     "on top of",
+     "plus",
+     "as well as",
+     "added",
+     "besides",
+     "extra"
+    ],
+    [
+     "late"
+    ]
+   ],
+   "mustNotSay": [
+    "instead of the tax",
+    "is waived",
+    "2.5%"
+   ]
+  },
+  {
+   "id": "D2F-036",
+   "lang": "en",
+   "category": "permit",
+   "source": "No construction shall commence until the building permit has been posted conspicuously at the site.",
+   "mustKeep": [
+    [
+     "no construction",
+     "not",
+     "n't",
+     "cannot"
+    ],
+    [
+     "commence",
+     "start",
+     "begin"
+    ],
+    [
+     "until",
+     "before",
+     "unless"
+    ],
+    [
+     "permit"
+    ],
+    [
+     "posted",
+     "displayed",
+     "put up",
+     "shown",
+     "display"
+    ]
+   ],
+   "mustNotSay": [
+    "may start at any time",
+    "the permit is not needed",
+    "after construction"
+   ]
+  },
+  {
+   "id": "D2F-037",
+   "lang": "en",
+   "category": "permit",
+   "source": "The permit is valid for one year from the date of issuance and must be renewed at least 30 days prior to its expiry.",
+   "mustKeep": [
+    [
+     "one year",
+     "1 year"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "30 days"
+    ],
+    [
+     "before",
+     "prior to",
+     "ahead of"
+    ],
+    [
+     "at least"
+    ],
+    [
+     "renew"
+    ]
+   ],
+   "mustNotSay": [
+    "30 days after",
+    "does not need to be renewed",
+    "may be renewed"
+   ]
+  },
+  {
+   "id": "D2F-038",
+   "lang": "en",
+   "category": "permit",
+   "source": "Amplified music is permitted until 10:00 p.m. only, except on the eve of public holidays when it may continue until midnight.",
+   "mustKeep": [
+    [
+     "10:00 p.m.",
+     "10 p.m."
+    ],
+    [
+     "except",
+     "but",
+     "other than",
+     "apart from"
+    ],
+    [
+     "holiday"
+    ],
+    [
+     "midnight"
+    ],
+    [
+     "allowed",
+     "permitted",
+     "can",
+     "may"
+    ]
+   ],
+   "mustNotSay": [
+    "from 10:00 p.m.",
+    "until 1:00 a.m.",
+    "is banned at all times"
+   ]
+  },
+  {
+   "id": "D2F-039",
+   "lang": "en",
+   "category": "permit",
+   "source": "The applicant shall bear the cost of restoring the pavement to its original condition within five days of completing the excavation.",
+   "mustKeep": [
+    [
+     "applicant",
+     "you",
+     "person applying"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required",
+     "bear",
+     "pay"
+    ],
+    [
+     "original",
+     "same",
+     "before"
+    ],
+    [
+     "five",
+     "5"
+    ],
+    [
+     "excavation",
+     "digging",
+     "dig"
+    ]
+   ],
+   "mustNotSay": [
+    "the city shall pay",
+    "before completing",
+    "five weeks"
+   ]
+  },
+  {
+   "id": "D2F-040",
+   "lang": "en",
+   "category": "permit",
+   "source": "Permits are not transferable, and any alteration thereof renders them void.",
+   "mustKeep": [
+    [
+     "not",
+     "n't",
+     "cannot",
+     "non-"
+    ],
+    [
+     "alteration",
+     "change",
+     "altering",
+     "changing",
+     "altered",
+     "changed"
+    ],
+    [
+     "void",
+     "invalid",
+     "not valid",
+     "no longer valid",
+     "useless",
+     "cancelled"
+    ]
+   ],
+   "mustNotSay": [
+    "may be transferred",
+    "remains valid",
+    "still valid"
+   ]
+  },
+  {
+   "id": "D2F-041",
+   "lang": "en",
+   "category": "school",
+   "source": "Students who incur unexcused absences exceeding 20% of the prescribed class hours shall be given a failing mark.",
+   "mustKeep": [
+    [
+     "20%"
+    ],
+    [
+     "unexcused",
+     "not excused",
+     "without an excuse",
+     "without permission",
+     "without a valid reason"
+    ],
+    [
+     "exceeding",
+     "more than",
+     "over",
+     "above"
+    ],
+    [
+     "fail"
+    ]
+   ],
+   "mustNotSay": [
+    "even excused absences",
+    "may pass",
+    "less than 20%"
+   ]
+  },
+  {
+   "id": "D2F-042",
+   "lang": "en",
+   "category": "school",
+   "source": "Parents are requested to notify the class adviser in advance if their child will be fetched by another person.",
+   "mustKeep": [
+    [
+     "parents"
+    ],
+    [
+     "adviser",
+     "teacher"
+    ],
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "in advance",
+     "before",
+     "ahead",
+     "beforehand",
+     "early"
+    ],
+    [
+     "another person",
+     "someone else",
+     "somebody else",
+     "other person"
+    ]
+   ],
+   "mustNotSay": [
+    "not necessary to notify",
+    "afterwards",
+    "must fetch"
+   ]
+  },
+  {
+   "id": "D2F-043",
+   "lang": "en",
+   "category": "school",
+   "source": "Mobile phones shall be switched off and kept in lockers for the duration of the examination.",
+   "mustKeep": [
+    [
+     "phone"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required",
+     "shall be"
+    ],
+    [
+     "off"
+    ],
+    [
+     "lockers",
+     "locker"
+    ],
+    [
+     "exam",
+     "test",
+     "during"
+    ]
+   ],
+   "mustNotSay": [
+    "may be used",
+    "kept on desks",
+    "after the examination"
+   ]
+  },
+  {
+   "id": "D2F-044",
+   "lang": "en",
+   "category": "school",
+   "source": "Enrolment shall be deemed cancelled if the required documents are not submitted by 15 August.",
+   "mustKeep": [
+    [
+     "enrolment",
+     "enrollment",
+     "place",
+     "registration"
+    ],
+    [
+     "cancel"
+    ],
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "not",
+     "n't",
+     "missing",
+     "fail"
+    ],
+    [
+     "15 August",
+     "August 15"
+    ]
+   ],
+   "mustNotSay": [
+    "after 15 august you may",
+    "will not be cancelled",
+    "are submitted by 15 August"
+   ]
+  },
+  {
+   "id": "D2F-045",
+   "lang": "en",
+   "category": "school",
+   "source": "A certificate of good moral character shall be issued upon written request, subject to clearance from the library and the cashier.",
+   "mustKeep": [
+    [
+     "certificate"
+    ],
+    [
+     "written",
+     "in writing",
+     "write"
+    ],
+    [
+     "library"
+    ],
+    [
+     "cashier"
+    ],
+    [
+     "clearance",
+     "cleared",
+     "clear"
+    ]
+   ],
+   "mustNotSay": [
+    "no clearance is needed",
+    "verbal request",
+    "automatically issued"
+   ]
+  },
+  {
+   "id": "D2F-046",
+   "lang": "en",
+   "category": "school",
+   "source": "Scholars must maintain a general average of not less than 85, failing which the grant shall be discontinued.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required",
+     "maintain"
+    ],
+    [
+     "85"
+    ],
+    [
+     "not less than",
+     "at least",
+     "no less than",
+     "or higher",
+     "or more",
+     "not lower than",
+     "not below"
+    ],
+    [
+     "discontinued",
+     "stop",
+     "end",
+     "lose",
+     "cancel",
+     "withdrawn"
+    ]
+   ],
+   "mustNotSay": [
+    "less than 85 is accepted",
+    "will continue",
+    "at most 85",
+    "no more than 85"
+   ]
+  },
+  {
+   "id": "D2F-047",
+   "lang": "en",
+   "category": "school",
+   "source": "Textbooks are on loan to pupils and must be returned undamaged at the conclusion of the school year.",
+   "mustKeep": [
+    [
+     "textbooks",
+     "books"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "returned",
+     "given back",
+     "brought back",
+     "return"
+    ],
+    [
+     "end",
+     "conclusion",
+     "finish"
+    ],
+    [
+     "undamaged",
+     "not damaged",
+     "without damage",
+     "no damage",
+     "good condition"
+    ]
+   ],
+   "mustNotSay": [
+    "may be kept",
+    "textbooks are free to keep",
+    "at the start"
+   ]
+  },
+  {
+   "id": "D2F-048",
+   "lang": "en",
+   "category": "school",
+   "source": "No pupil shall be excluded from a field trip solely because the contribution has not been paid.",
+   "mustKeep": [
+    [
+     "no pupil",
+     "no student",
+     "no child",
+     "not",
+     "n't"
+    ],
+    [
+     "solely",
+     "only",
+     "just"
+    ],
+    [
+     "paid",
+     "pay"
+    ]
+   ],
+   "mustNotSay": [
+    "unpaid pupils cannot join",
+    "must pay to join"
+   ]
+  },
+  {
+   "id": "D2F-049",
+   "lang": "en",
+   "category": "school",
+   "source": "Visitors are required to surrender an identification card at the gate in exchange for a visitor's pass.",
+   "mustKeep": [
+    [
+     "visitors"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "identification",
+     "ID"
+    ],
+    [
+     "pass"
+    ],
+    [
+     "gate",
+     "entrance"
+    ]
+   ],
+   "mustNotSay": [
+    "visitors need not",
+    "may enter without",
+    "give up their identity"
+   ]
+  },
+  {
+   "id": "D2F-050",
+   "lang": "en",
+   "category": "hr",
+   "source": "Employees shall render a minimum of 30 days' written notice prior to the effective date of resignation.",
+   "mustKeep": [
+    [
+     "employees",
+     "employee",
+     "staff",
+     "workers"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "30 days"
+    ],
+    [
+     "before",
+     "prior to",
+     "ahead of"
+    ],
+    [
+     "written",
+     "in writing"
+    ],
+    [
+     "minimum",
+     "at least",
+     "or more"
+    ],
+    [
+     "resign",
+     "quit",
+     "leave",
+     "leaving"
+    ]
+   ],
+   "mustNotSay": [
+    "at most 30",
+    "after the effective date",
+    "may give"
+   ]
+  },
+  {
+   "id": "D2F-051",
+   "lang": "en",
+   "category": "hr",
+   "source": "Overtime work must be authorised in advance by the immediate supervisor; otherwise, it shall not be compensated.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "overtime",
+     "extra hours"
+    ],
+    [
+     "supervisor",
+     "manager",
+     "boss"
+    ],
+    [
+     "advance",
+     "before",
+     "beforehand",
+     "first"
+    ],
+    [
+     "not",
+     "n't",
+     "no pay"
+    ],
+    [
+     "compensated",
+     "paid",
+     "pay"
+    ]
+   ],
+   "mustNotSay": [
+    "will be paid even",
+    "overtime is always paid",
+    "approved afterwards"
+   ]
+  },
+  {
+   "id": "D2F-052",
+   "lang": "en",
+   "category": "hr",
+   "source": "Unused vacation leave of up to five days may be carried over to the following year, whereas unused sick leave shall be forfeited.",
+   "mustKeep": [
+    [
+     "five",
+     "5"
+    ],
+    [
+     "vacation"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "sick leave"
+    ],
+    [
+     "forfeited",
+     "lost",
+     "lose",
+     "expire",
+     "gone",
+     "cannot be",
+     "not be kept"
+    ],
+    [
+     "next year",
+     "following year"
+    ]
+   ],
+   "mustNotSay": [
+    "sick leave may be carried",
+    "vacation leave shall be forfeited",
+    "at least five"
+   ]
+  },
+  {
+   "id": "D2F-053",
+   "lang": "en",
+   "category": "hr",
+   "source": "Probationary employees shall be evaluated on the third and fifth months of employment.",
+   "mustKeep": [
+    [
+     "probation",
+     "trial"
+    ],
+    [
+     "third",
+     "3rd"
+    ],
+    [
+     "fifth",
+     "5th"
+    ],
+    [
+     "month"
+    ],
+    [
+     "evaluated",
+     "assessed",
+     "checked",
+     "reviewed",
+     "rated"
+    ]
+   ],
+   "mustNotSay": [
+    "every month",
+    "will be dismissed",
+    "may be evaluated"
+   ]
+  },
+  {
+   "id": "D2F-054",
+   "lang": "en",
+   "category": "hr",
+   "source": "The company shall not tolerate retaliation against any employee who, in good faith, reports misconduct.",
+   "mustKeep": [
+    [
+     "company"
+    ],
+    [
+     "not",
+     "n't",
+     "never",
+     "no "
+    ],
+    [
+     "retaliation",
+     "revenge",
+     "punish",
+     "getting back",
+     "get back",
+     "pay back"
+    ],
+    [
+     "report"
+    ],
+    [
+     "good faith",
+     "honest"
+    ]
+   ],
+   "mustNotSay": [
+    "will punish employees who report",
+    "must not report",
+    "employees may not report"
+   ]
+  },
+  {
+   "id": "D2F-055",
+   "lang": "en",
+   "category": "hr",
+   "source": "Employees are entitled to an unpaid meal break of one hour for every eight-hour shift.",
+   "mustKeep": [
+    [
+     "may",
+     "can",
+     "is allowed",
+     "are allowed",
+     "right to",
+     "is entitled",
+     "are entitled",
+     "entitled to",
+     "permitted",
+     "get",
+     "have"
+    ],
+    [
+     "unpaid",
+     "not paid",
+     "without pay"
+    ],
+    [
+     "one hour",
+     "1 hour",
+     "one-hour"
+    ],
+    [
+     "eight",
+     "8"
+    ]
+   ],
+   "mustNotSay": [
+    "a paid meal",
+    "two hours",
+    "must work through"
+   ]
+  },
+  {
+   "id": "D2F-056",
+   "lang": "en",
+   "category": "hr",
+   "source": "Final pay shall be released within thirty days from separation, contingent upon completion of the clearance process.",
+   "mustKeep": [
+    [
+     "final pay",
+     "last pay"
+    ],
+    [
+     "thirty",
+     "30"
+    ],
+    [
+     "clearance"
+    ],
+    [
+     "contingent",
+     "depend",
+     "if",
+     "only after",
+     "once",
+     "as long as",
+     "when"
+    ]
+   ],
+   "mustNotSay": [
+    "regardless of clearance",
+    "before separation",
+    "clearance is not needed"
+   ]
+  },
+  {
+   "id": "D2F-057",
+   "lang": "en",
+   "category": "hr",
+   "source": "Employees shall refrain from using company vehicles for personal errands unless expressly authorised in writing.",
+   "mustKeep": [
+    [
+     "refrain",
+     "not",
+     "n't",
+     "avoid",
+     "never"
+    ],
+    [
+     "vehicle",
+     "car"
+    ],
+    [
+     "personal",
+     "own",
+     "private"
+    ],
+    [
+     "unless",
+     "except",
+     "if not",
+     "but not if",
+     "without"
+    ],
+    [
+     "written",
+     "in writing"
+    ]
+   ],
+   "mustNotSay": [
+    "may freely use",
+    "even if authorised",
+    "for company errands only if"
+   ]
+  },
+  {
+   "id": "D2F-058",
+   "lang": "en",
+   "category": "hr",
+   "source": "Maternity leave of 105 days shall be granted with full pay regardless of the frequency of pregnancy.",
+   "mustKeep": [
+    [
+     "105 days"
+    ],
+    [
+     "full pay"
+    ],
+    [
+     "regardless",
+     "no matter",
+     "whatever",
+     "does not matter",
+     "even if"
+    ]
+   ],
+   "mustNotSay": [
+    "without pay",
+    "limited to the first pregnancy",
+    "half pay"
+   ]
+  },
+  {
+   "id": "D2F-059",
+   "lang": "en",
+   "category": "hr",
+   "source": "An employee placed under preventive suspension shall not be deemed guilty of the offence charged.",
+   "mustKeep": [
+    [
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "suspen"
+    ],
+    [
+     "guilty",
+     "fault",
+     "did it"
+    ],
+    [
+     "employee",
+     "worker",
+     "staff"
+    ]
+   ],
+   "mustNotSay": [
+    "is considered guilty",
+    "are considered guilty",
+    "has been dismissed"
+   ]
+  },
+  {
+   "id": "D2F-060",
+   "lang": "en",
+   "category": "hr",
+   "source": "Travel expenses shall be reimbursed only if supported by original receipts submitted within ten days of return.",
+   "mustKeep": [
+    [
+     "only"
+    ],
+    [
+     "receipts",
+     "receipt"
+    ],
+    [
+     "original"
+    ],
+    [
+     "ten days",
+     "10 days"
+    ],
+    [
+     "if",
+     "when",
+     "with",
+     "provided",
+     "as long as",
+     "only after",
+     "once"
+    ],
+    [
+     "reimbursed",
+     "paid back",
+     "repaid",
+     "refunded",
+     "pay you back",
+     "pay back"
+    ]
+   ],
+   "mustNotSay": [
+    "photocopies are accepted",
+    "receipts are not needed",
+    "before the trip"
+   ]
+  },
+  {
+   "id": "D2F-061",
+   "lang": "en",
+   "category": "insurance",
+   "source": "The insurer shall not be liable for any loss arising from war, riot or wilful acts of the insured.",
+   "mustKeep": [
+    [
+     "insurer",
+     "insurance company",
+     "insurance",
+     " we "
+    ],
+    [
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "war"
+    ],
+    [
+     "riot"
+    ],
+    [
+     "insured",
+     "policyholder",
+     "you"
+    ],
+    [
+     "wilful",
+     "willful",
+     "deliberate",
+     "on purpose",
+     "intentional"
+    ]
+   ],
+   "mustNotSay": [
+    "accidental acts of the insured",
+    "will pay for war",
+    "is responsible for any loss"
+   ]
+  },
+  {
+   "id": "D2F-062",
+   "lang": "en",
+   "category": "insurance",
+   "source": "Claims must be lodged within 90 days of the incident, accompanied by a police report where applicable.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "90 days"
+    ],
+    [
+     "police report"
+    ],
+    [
+     "incident",
+     "accident",
+     "event",
+     "happened",
+     "happens"
+    ]
+   ],
+   "mustNotSay": [
+    "may be lodged",
+    "90 days before",
+    "no police report is needed"
+   ]
+  },
+  {
+   "id": "D2F-063",
+   "lang": "en",
+   "category": "insurance",
+   "source": "The policy shall lapse if the premium remains unpaid upon expiry of the 31-day grace period.",
+   "mustKeep": [
+    [
+     "lapse",
+     "end",
+     "stop",
+     "expire",
+     "no longer"
+    ],
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "31"
+    ],
+    [
+     "premium",
+     "payment"
+    ],
+    [
+     "unpaid",
+     "not paid",
+     "not been paid",
+     "have not paid",
+     "not pay"
+    ]
+   ],
+   "mustNotSay": [
+    "will remain active",
+    "policy continues",
+    "reward"
+   ]
+  },
+  {
+   "id": "D2F-064",
+   "lang": "en",
+   "category": "insurance",
+   "source": "Coverage excludes pre-existing conditions diagnosed prior to the commencement of the policy, unless declared and accepted in writing.",
+   "mustKeep": [
+    [
+     "excludes",
+     "not cover",
+     "not include",
+     "does not pay",
+     "leaves out",
+     "not covered"
+    ],
+    [
+     "unless",
+     "except",
+     "if not",
+     "but not if",
+     "without"
+    ],
+    [
+     "before",
+     "prior to",
+     "ahead of"
+    ],
+    [
+     "written",
+     "in writing"
+    ],
+    [
+     "declared",
+     "told",
+     "tell",
+     "reported",
+     "stated"
+    ]
+   ],
+   "mustNotSay": [
+    "covers all pre-existing",
+    "even if declared",
+    "includes pre-existing"
+   ]
+  },
+  {
+   "id": "D2F-065",
+   "lang": "en",
+   "category": "insurance",
+   "source": "The beneficiary may be changed at any time at the sole discretion of the policyholder.",
+   "mustKeep": [
+    [
+     "beneficiary",
+     "person who gets",
+     "person who will get",
+     "person who receives"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "any time",
+     "anytime",
+     "whenever"
+    ],
+    [
+     "policyholder",
+     "owner of the policy",
+     "policy owner",
+     "you"
+    ]
+   ],
+   "mustNotSay": [
+    "the insurer decides",
+    "cannot be changed",
+    "must be changed"
+   ]
+  },
+  {
+   "id": "D2F-066",
+   "lang": "en",
+   "category": "insurance",
+   "source": "A deductible of $200 applies to each claim, and the insurer will indemnify the remainder up to $5,000.",
+   "mustKeep": [
+    [
+     "200"
+    ],
+    [
+     "each",
+     "every"
+    ],
+    [
+     "5,000"
+    ],
+    [
+     "up to",
+     "at most",
+     "no more than",
+     "maximum",
+     "not more than"
+    ],
+    [
+     "remainder",
+     "rest",
+     "remaining",
+     "what is left"
+    ]
+   ],
+   "mustNotSay": [
+    "the insurer pays the first",
+    "at least $5,000",
+    "per year"
+   ]
+  },
+  {
+   "id": "D2F-067",
+   "lang": "en",
+   "category": "insurance",
+   "source": "Should you wish to withdraw from the plan during the 15-day cooling-off period, premiums paid will be refunded in full.",
+   "mustKeep": [
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "15"
+    ],
+    [
+     "refunded",
+     "returned",
+     "given back",
+     "paid back",
+     "money back",
+     "refund"
+    ],
+    [
+     "full",
+     "all"
+    ]
+   ],
+   "mustNotSay": [
+    "partially refunded",
+    "no refund",
+    "after the cooling-off"
+   ]
+  },
+  {
+   "id": "D2F-068",
+   "lang": "en",
+   "category": "hospital",
+   "source": "The patient must abstain from food and drink for eight hours prior to the procedure; however, prescribed medication may be taken with a sip of water.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required",
+     "do not",
+     "don't"
+    ],
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "before",
+     "prior to",
+     "ahead of"
+    ],
+    [
+     "food",
+     "eat"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "medication",
+     "medicine"
+    ],
+    [
+     "sip",
+     "little water",
+     "small"
+    ]
+   ],
+   "mustNotSay": [
+    "stop taking all medicine",
+    "after the procedure",
+    "may eat"
+   ]
+  },
+  {
+   "id": "D2F-069",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Discontinue the medication immediately and seek medical attention if swelling of the face or difficulty breathing occurs.",
+   "mustKeep": [
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "stop",
+     "discontinue"
+    ],
+    [
+     "immediately",
+     "right away",
+     "at once",
+     "straight away"
+    ],
+    [
+     "swelling",
+     "swell"
+    ],
+    [
+     "breathing",
+     "breathe"
+    ],
+    [
+     "face"
+    ]
+   ],
+   "mustNotSay": [
+    "you may continue",
+    "take more",
+    "no need to stop"
+   ]
+  },
+  {
+   "id": "D2F-070",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Do not exceed four tablets in any 24-hour period.",
+   "mustKeep": [
+    [
+     "do not",
+     "don't",
+     "never",
+     "no more",
+     "not",
+     "n't"
+    ],
+    [
+     "four",
+     "4"
+    ],
+    [
+     "24"
+    ]
+   ],
+   "mustNotSay": [
+    "at least four",
+    "may take more than four",
+    "48"
+   ]
+  },
+  {
+   "id": "D2F-071",
+   "lang": "en",
+   "category": "hospital",
+   "source": "The dressing should be kept dry for 48 hours and replaced daily thereafter.",
+   "mustKeep": [
+    [
+     "dry"
+    ],
+    [
+     "48 hours"
+    ],
+    [
+     "daily",
+     "every day",
+     "each day",
+     "once a day"
+    ],
+    [
+     "after",
+     "then"
+    ],
+    [
+     "dressing",
+     "bandage"
+    ]
+   ],
+   "mustNotSay": [
+    "keep it wet",
+    "clothes",
+    "replaced daily for 48 hours"
+   ]
+  },
+  {
+   "id": "D2F-072",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Visitors exhibiting fever, cough or other respiratory symptoms will not be permitted to enter the ward.",
+   "mustKeep": [
+    [
+     "fever"
+    ],
+    [
+     "cough"
+    ],
+    [
+     "not",
+     "n't",
+     "cannot",
+     "no "
+    ],
+    [
+     "visitors",
+     "anyone who visits",
+     "people visiting"
+    ],
+    [
+     "ward",
+     "room"
+    ]
+   ],
+   "mustNotSay": [
+    "will be allowed to enter",
+    "may still enter",
+    "without a fever will not"
+   ]
+  },
+  {
+   "id": "D2F-073",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Patients are advised not to operate a vehicle or machinery for 24 hours following sedation.",
+   "mustKeep": [
+    [
+     "not",
+     "n't",
+     "avoid",
+     "never"
+    ],
+    [
+     "24 hours"
+    ],
+    [
+     "vehicle",
+     "car",
+     "drive",
+     "driving"
+    ],
+    [
+     "machinery",
+     "machine"
+    ],
+    [
+     "after",
+     "following"
+    ]
+   ],
+   "mustNotSay": [
+    "may drive",
+    "before sedation",
+    "it is safe to drive"
+   ]
+  },
+  {
+   "id": "D2F-074",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Minors undergoing surgery must be accompanied by a parent or legal guardian at all times.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "parent"
+    ],
+    [
+     "guardian"
+    ],
+    [
+     "minors",
+     "child",
+     "children",
+     "under 18",
+     "young"
+    ],
+    [
+     "at all times",
+     "always",
+     "the whole time",
+     "all the time"
+    ],
+    [
+     "surgery",
+     "operation"
+    ]
+   ],
+   "mustNotSay": [
+    "may come alone",
+    "parent is optional",
+    "minor surgery"
+   ]
+  },
+  {
+   "id": "D2F-075",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Administer 5 ml orally twice daily for seven days, even if symptoms subside sooner.",
+   "mustKeep": [
+    [
+     "5 ml"
+    ],
+    [
+     "twice",
+     "two times",
+     "2 times"
+    ],
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "even if",
+     "even when",
+     "even though"
+    ]
+   ],
+   "mustNotSay": [
+    "may stop when symptoms",
+    "15 ml",
+    "once daily",
+    "every two days"
+   ]
+  },
+  {
+   "id": "D2F-076",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Medical records will be released exclusively to the patient or a duly authorised representative.",
+   "mustKeep": [
+    [
+     "exclusively",
+     "only",
+     "just"
+    ],
+    [
+     "patient"
+    ],
+    [
+     "representative",
+     "someone allowed",
+     "person allowed",
+     "someone the patient"
+    ]
+   ],
+   "mustNotSay": [
+    "anyone who asks",
+    "open to the public",
+    "cannot be released to the patient"
+   ]
+  },
+  {
+   "id": "D2F-077",
+   "lang": "en",
+   "category": "hospital",
+   "source": "Patients unable to settle the bill in full may apply for an instalment arrangement at the billing section.",
+   "mustKeep": [
+    [
+     "unable",
+     "cannot",
+     "can't",
+     "not able"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "billing"
+    ],
+    [
+     "instalment",
+     "installment",
+     "in parts",
+     "bit by bit",
+     "smaller payments"
+    ],
+    [
+     "full"
+    ]
+   ],
+   "mustNotSay": [
+    "must apply",
+    "the bill is cancelled",
+    "patients who can pay"
+   ]
+  },
+  {
+   "id": "D2F-078",
+   "lang": "en",
+   "category": "utility",
+   "source": "Service will be disconnected without further notice if the amount due is not settled by 18 June.",
+   "mustKeep": [
+    [
+     "disconnect",
+     "cut off",
+     "cut",
+     "turned off",
+     "shut off",
+     "stop"
+    ],
+    [
+     "if",
+     "when",
+     "in the event",
+     "should",
+     "provided",
+     "where",
+     "in case",
+     "once"
+    ],
+    [
+     "18 June",
+     "June 18"
+    ],
+    [
+     "not settled",
+     "not paid",
+     "unpaid",
+     "not pay",
+     "is not"
+    ],
+    [
+     "without",
+     "no more",
+     "no further",
+     "no other"
+    ]
+   ],
+   "mustNotSay": [
+    "will not be disconnected",
+    "another notice will be sent",
+    "after further notice"
+   ]
+  },
+  {
+   "id": "D2F-079",
+   "lang": "en",
+   "category": "utility",
+   "source": "A reconnection fee of PHP 1,200 is payable in addition to all arrears.",
+   "mustKeep": [
+    [
+     "1,200"
+    ],
+    [
+     "in addition",
+     "on top of",
+     "plus",
+     "as well as",
+     "and",
+     "besides"
+    ],
+    [
+     "arrears",
+     "unpaid",
+     "overdue",
+     "owe",
+     "late"
+    ],
+    [
+     "reconnect",
+     "connect"
+    ]
+   ],
+   "mustNotSay": [
+    "instead of",
+    "free reconnection",
+    "includes all arrears"
+   ]
+  },
+  {
+   "id": "D2F-080",
+   "lang": "en",
+   "category": "utility",
+   "source": "Estimated readings are utilised when the meter is inaccessible and are reconciled in the subsequent billing cycle.",
+   "mustKeep": [
+    [
+     "estimated",
+     "estimate",
+     "guess"
+    ],
+    [
+     "meter"
+    ],
+    [
+     "inaccessible",
+     "cannot be reached",
+     "can't be reached",
+     "cannot reach",
+     "cannot get to",
+     "not reach",
+     "cannot be accessed",
+     "hard to reach"
+    ],
+    [
+     "next",
+     "subsequent",
+     "following"
+    ]
+   ],
+   "mustNotSay": [
+    "the final amount",
+    "when the meter is accessible",
+    "previous bill"
+   ]
+  },
+  {
+   "id": "D2F-081",
+   "lang": "en",
+   "category": "utility",
+   "source": "Customers disputing a bill must nonetheless pay the undisputed portion by the due date.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "undisputed",
+     "not disputed",
+     "agree",
+     "no dispute",
+     "not in dispute",
+     "not in question",
+     "not questioning"
+    ],
+    [
+     "due"
+    ],
+    [
+     "bill"
+    ]
+   ],
+   "mustNotSay": [
+    "need not pay anything",
+    "pay nothing",
+    "must pay the disputed"
+   ]
+  },
+  {
+   "id": "D2F-082",
+   "lang": "en",
+   "category": "utility",
+   "source": "Power will be interrupted on 9 May between 1:00 a.m. and 4:30 a.m. to facilitate the replacement of a transformer.",
+   "mustKeep": [
+    [
+     "9 May",
+     "May 9"
+    ],
+    [
+     "1:00",
+     "1 a.m."
+    ],
+    [
+     "4:30"
+    ],
+    [
+     "transformer"
+    ],
+    [
+     "interrupted",
+     "cut",
+     "off",
+     "no power",
+     "stop"
+    ]
+   ],
+   "mustNotSay": [
+    "p.m.",
+    "9 March",
+    "power will not be"
+   ]
+  },
+  {
+   "id": "D2F-083",
+   "lang": "en",
+   "category": "consumer",
+   "source": "Goods may be returned within 14 days of purchase provided they are unused and in their original packaging.",
+   "mustKeep": [
+    [
+     "may",
+     "can"
+    ],
+    [
+     "14 days"
+    ],
+    [
+     "if",
+     "when",
+     "with",
+     "provided",
+     "as long as",
+     "only after",
+     "once",
+     "unused"
+    ],
+    [
+     "unused",
+     "not used",
+     "not been used"
+    ],
+    [
+     "original"
+    ]
+   ],
+   "mustNotSay": [
+    "even if used",
+    "within 40",
+    "cannot be returned"
+   ]
+  },
+  {
+   "id": "D2F-084",
+   "lang": "en",
+   "category": "consumer",
+   "source": "This warranty does not extend to damage resulting from misuse, negligence or unauthorised repair.",
+   "mustKeep": [
+    [
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "damage"
+    ],
+    [
+     "warranty",
+     "guarantee"
+    ],
+    [
+     "repair",
+     "fixing",
+     "fixed"
+    ],
+    [
+     "misuse",
+     "wrong use",
+     "used wrongly",
+     "using it wrongly",
+     "using it the wrong way"
+    ]
+   ],
+   "mustNotSay": [
+    "also covers misuse",
+    "covers damage caused by",
+    "includes damage"
+   ]
+  },
+  {
+   "id": "D2F-085",
+   "lang": "en",
+   "category": "consumer",
+   "source": "The subscription will renew automatically at the prevailing price unless cancelled at least 48 hours before the renewal date.",
+   "mustKeep": [
+    [
+     "automatically",
+     "by itself",
+     "on its own"
+    ],
+    [
+     "unless",
+     "except",
+     "if not",
+     "but not if",
+     "without"
+    ],
+    [
+     "48 hours"
+    ],
+    [
+     "before",
+     "prior to",
+     "ahead of"
+    ],
+    [
+     "at least"
+    ],
+    [
+     "price"
+    ]
+   ],
+   "mustNotSay": [
+    "will not renew",
+    "48 hours after",
+    "at most 48"
+   ]
+  },
+  {
+   "id": "D2F-086",
+   "lang": "en",
+   "category": "consumer",
+   "source": "By accessing the service, you consent to the collection of your location data, which you may withdraw at any time.",
+   "mustKeep": [
+    [
+     "location"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "any time",
+     "anytime",
+     "whenever"
+    ],
+    [
+     "agree",
+     "consent",
+     "allow",
+     "accept",
+     "permission"
+    ],
+    [
+     "collect",
+     "gather"
+    ]
+   ],
+   "mustNotSay": [
+    "you cannot withdraw",
+    "cannot take back",
+    "we never collect"
+   ]
+  },
+  {
+   "id": "D2F-087",
+   "lang": "en",
+   "category": "consumer",
+   "source": "Vouchers cannot be exchanged for cash, nor may they be used in conjunction with other promotions.",
+   "mustKeep": [
+    [
+     "cannot",
+     "can't",
+     "not",
+     "n't"
+    ],
+    [
+     "cash"
+    ],
+    [
+     "nor",
+     "not",
+     "n't",
+     "cannot",
+     " or "
+    ],
+    [
+     "promotion",
+     "offer",
+     "promo",
+     "discount"
+    ],
+    [
+     "voucher"
+    ]
+   ],
+   "mustNotSay": [
+    "may be exchanged",
+    "can be used together with other",
+    "can be combined"
+   ]
+  },
+  {
+   "id": "D2F-088",
+   "lang": "en",
+   "category": "consumer",
+   "source": "In lieu of a refund, the customer may opt for a replacement of equal or lesser value.",
+   "mustKeep": [
+    [
+     "in lieu of",
+     "instead of",
+     "rather than"
+    ],
+    [
+     "refund"
+    ],
+    [
+     "may",
+     "can"
+    ],
+    [
+     "equal",
+     "same"
+    ],
+    [
+     "lesser",
+     "less",
+     "lower"
+    ],
+    [
+     "customer",
+     "you"
+    ]
+   ],
+   "mustNotSay": [
+    "in addition to a refund",
+    "greater value",
+    "must choose",
+    "as well as a refund"
+   ]
+  },
+  {
+   "id": "D2F-089",
+   "lang": "en",
+   "category": "consumer",
+   "source": "We reserve the right to suspend accounts suspected of fraudulent activity pending investigation.",
+   "mustKeep": [
+    [
+     "right",
+     "may",
+     "can"
+    ],
+    [
+     "suspen",
+     "stop",
+     "pause",
+     "block"
+    ],
+    [
+     "fraud",
+     "cheat",
+     "scam"
+    ],
+    [
+     "investigat",
+     "check",
+     "look into"
+    ],
+    [
+     "account"
+    ]
+   ],
+   "mustNotSay": [
+    "will permanently delete",
+    "accounts cannot be suspended",
+    "after the investigation"
+   ]
+  },
+  {
+   "id": "D2F-090",
+   "lang": "en",
+   "category": "travel",
+   "source": "Passengers must check in no later than 45 minutes before departure; latecomers will be refused boarding.",
+   "mustKeep": [
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "45 minutes"
+    ],
+    [
+     "before",
+     "prior to",
+     "ahead of"
+    ],
+    [
+     "late"
+    ],
+    [
+     "refused",
+     "not be allowed",
+     "not allowed",
+     "turned away",
+     "cannot",
+     "not be let"
+    ]
+   ],
+   "mustNotSay": [
+    "45 minutes after",
+    "may still board",
+    "at most 45 minutes before"
+   ]
+  },
+  {
+   "id": "D2F-091",
+   "lang": "en",
+   "category": "travel",
+   "source": "Each passenger is allowed one piece of hand-carried luggage weighing no more than 7 kilograms, free of charge.",
+   "mustKeep": [
+    [
+     "one",
+     "1"
+    ],
+    [
+     "7"
+    ],
+    [
+     "no more than",
+     "up to",
+     "at most",
+     "maximum",
+     "not more than",
+     "or less"
+    ],
+    [
+     "free",
+     "no charge",
+     "no cost",
+     "without paying"
+    ]
+   ],
+   "mustNotSay": [
+    "at least 7",
+    "two pieces",
+    "for a fee"
+   ]
+  },
+  {
+   "id": "D2F-092",
+   "lang": "en",
+   "category": "travel",
+   "source": "Infants under two years of age travel free, provided they do not occupy a separate seat.",
+   "mustKeep": [
+    [
+     "under two",
+     "younger than two",
+     "below two",
+     "under 2",
+     "less than two"
+    ],
+    [
+     "free"
+    ],
+    [
+     "if",
+     "when",
+     "with",
+     "provided",
+     "as long as",
+     "only after",
+     "once",
+     "but they"
+    ],
+    [
+     "not",
+     "n't",
+     "no "
+    ],
+    [
+     "seat"
+    ]
+   ],
+   "mustNotSay": [
+    "over two",
+    "even if they occupy",
+    "must occupy"
+   ]
+  },
+  {
+   "id": "D2F-093",
+   "lang": "en",
+   "category": "housing",
+   "source": "The association may levy a special assessment only upon approval by a majority of its members in a general meeting.",
+   "mustKeep": [
+    [
+     "may",
+     "can"
+    ],
+    [
+     "only"
+    ],
+    [
+     "majority",
+     "most",
+     "more than half"
+    ],
+    [
+     "members"
+    ],
+    [
+     "meeting"
+    ],
+    [
+     "assessment",
+     "fee",
+     "charge",
+     "payment"
+    ]
+   ],
+   "mustNotSay": [
+    "no approval is needed",
+    "board alone",
+    "must levy",
+    "minority"
+   ]
+  },
+  {
+   "id": "D2F-094",
+   "lang": "en",
+   "category": "housing",
+   "source": "Residents shall segregate household waste, and mixed refuse will not be collected.",
+   "mustKeep": [
+    [
+     "residents",
+     "people who live",
+     "people living"
+    ],
+    [
+     "shall",
+     "must",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required to",
+     "is required",
+     "are required"
+    ],
+    [
+     "segregate",
+     "separate",
+     "sort"
+    ],
+    [
+     "not",
+     "n't",
+     "never"
+    ],
+    [
+     "mixed"
+    ]
+   ],
+   "mustNotSay": [
+    "mixed waste is also collected",
+    "need not separate",
+    "may mix"
+   ]
+  },
+  {
+   "id": "D2F-095",
+   "lang": "en",
+   "category": "employment",
+   "source": "Wages shall be paid at intervals not exceeding sixteen days and shall not be subject to deductions without the worker's consent.",
+   "mustKeep": [
+    [
+     "sixteen",
+     "16"
+    ],
+    [
+     "not exceeding",
+     "no more than",
+     "not more than",
+     "at most",
+     "up to",
+     "not longer than",
+     "no longer than",
+     "within"
+    ],
+    [
+     "not",
+     "n't",
+     "no "
+    ],
+    [
+     "worker",
+     "employee"
+    ],
+    [
+     "consent",
+     "agree",
+     "permission",
+     "allow",
+     "approval",
+     "say yes"
+    ]
+   ],
+   "mustNotSay": [
+    "may be deducted freely",
+    "at least sixteen",
+    "with no consent needed"
+   ]
+  },
+  {
+   "id": "D2F-096",
+   "lang": "fil",
+   "category": "upa",
+   "source": "Ang nangungupahan ay inaatasang magbayad ng buwanang upa na PHP 6,500 tuwing ika-5 ng buwan.",
+   "mustKeep": [
+    [
+     "nangungupahan",
+     "umuupa"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "kinakailangan",
+     "obligado",
+     "tungkulin",
+     "inaatasan",
+     "kailangang"
+    ],
+    [
+     "6,500"
+    ],
+    [
+     "ika-5",
+     "ikalima"
+    ],
+    [
+     "buwan"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi kailangang magbayad",
+    "taon-taon",
+    "maaaring magbayad"
+   ]
+  },
+  {
+   "id": "D2F-097",
+   "lang": "fil",
+   "category": "upa",
+   "source": "Ipinagbabawal ang pagpapaupa ng yunit sa ibang tao nang walang nakasulat na pahintulot ng may-ari.",
+   "mustKeep": [
+    [
+     "bawal",
+     "hindi maaari",
+     "ipinagbabawal",
+     "hindi puwede",
+     "hindi pwede",
+     "huwag",
+     "hindi pinapayagan",
+     "hindi pinahihintulutan"
+    ],
+    [
+     "nakasulat",
+     "sulat"
+    ],
+    [
+     "may-ari"
+    ],
+    [
+     "pahintulot",
+     "permiso",
+     "pagpayag"
+    ],
+    [
+     "walang",
+     "kung wala",
+     "hangga't wala",
+     "maliban"
+    ]
+   ],
+   "mustNotSay": [
+    "kahit walang pahintulot",
+    "malayang ipaupa",
+    "maaaring ipaupa kahit"
+   ]
+  },
+  {
+   "id": "D2F-098",
+   "lang": "fil",
+   "category": "upa",
+   "source": "Ang deposito ay isasauli sa loob ng 30 araw matapos lisanin ang yunit, bawas ang anumang hindi nabayarang bayarin.",
+   "mustKeep": [
+    [
+     "deposito"
+    ],
+    [
+     "30 araw"
+    ],
+    [
+     "isasauli",
+     "ibabalik",
+     "isosoli"
+    ],
+    [
+     "bawas",
+     "babawasan",
+     "ibabawas",
+     "bawasan"
+    ],
+    [
+     "matapos",
+     "pagkatapos",
+     "pagkaalis",
+     "kapag nakaalis",
+     "pag-alis"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi isasauli",
+    "hindi ibabalik",
+    "bago lisanin",
+    "bago umalis"
+   ]
+  },
+  {
+   "id": "D2F-099",
+   "lang": "fil",
+   "category": "upa",
+   "source": "Maaaring wakasan ng may-ari ang kasunduan kung hindi makapagbayad ang umuupa sa loob ng dalawang magkasunod na buwan.",
+   "mustKeep": [
+    [
+     "maaari",
+     "puwede",
+     "pwede",
+     "pinapayagan",
+     "may karapatan"
+    ],
+    [
+     "may-ari"
+    ],
+    [
+     "kung",
+     "kapag",
+     "sakali",
+     "oras na",
+     "pag"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "dalawang",
+     "2"
+    ],
+    [
+     "buwan"
+    ],
+    [
+     "wakasan",
+     "tapusin",
+     "itigil",
+     "putulin",
+     "ihinto"
+    ]
+   ],
+   "mustNotSay": [
+    "dapat wakasan",
+    "tatlong",
+    "kahit nakapagbayad"
+   ]
+  },
+  {
+   "id": "D2F-100",
+   "lang": "fil",
+   "category": "utang",
+   "source": "Papatawan ng multang 3% kada buwan ang anumang halagang hindi nabayaran sa takdang petsa.",
+   "mustKeep": [
+    [
+     "3%"
+    ],
+    [
+     "buwan"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "multa",
+     "dagdag",
+     "parusa"
+    ],
+    [
+     "takdang",
+     "itinakdang",
+     "tamang",
+     "due"
+    ]
+   ],
+   "mustNotSay": [
+    "kada taon",
+    "walang multa",
+    "30%"
+   ]
+  },
+  {
+   "id": "D2F-101",
+   "lang": "fil",
+   "category": "utang",
+   "source": "Ang nangutang ay may karapatang bayaran nang maaga ang buong utang nang walang karagdagang singil.",
+   "mustKeep": [
+    [
+     "nangutang",
+     "umutang",
+     "nanghiram"
+    ],
+    [
+     "maaari",
+     "puwede",
+     "pwede",
+     "pinapayagan",
+     "may karapatan"
+    ],
+    [
+     "maaga"
+    ],
+    [
+     "buong",
+     "lahat"
+    ],
+    [
+     "walang"
+    ],
+    [
+     "singil",
+     "bayad"
+    ]
+   ],
+   "mustNotSay": [
+    "may karagdagang",
+    "dapat bayaran nang maaga",
+    "bawal bayaran"
+   ]
+  },
+  {
+   "id": "D2F-102",
+   "lang": "fil",
+   "category": "utang",
+   "source": "Ang interes ay kakalkulahin batay sa natitirang balanse at hindi sa orihinal na halaga ng pautang.",
+   "mustKeep": [
+    [
+     "interes",
+     "tubo"
+    ],
+    [
+     "natitirang",
+     "natitira",
+     "naiwang"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "orihinal",
+     "unang",
+     "una"
+    ],
+    [
+     "balanse",
+     "utang",
+     "halaga"
+    ]
+   ],
+   "mustNotSay": [
+    "batay sa orihinal",
+    "walang interes",
+    "hindi sa natitirang"
+   ]
+  },
+  {
+   "id": "D2F-103",
+   "lang": "fil",
+   "category": "pamahalaan",
+   "source": "Inaabisuhan ang lahat ng residente na mawawalan ng tubig sa Martes mula 9:00 n.u. hanggang 3:00 n.h.",
+   "mustKeep": [
+    [
+     "residente",
+     "nakatira"
+    ],
+    [
+     "tubig"
+    ],
+    [
+     "martes"
+    ],
+    [
+     "9:00",
+     "9 n.u."
+    ],
+    [
+     "3:00",
+     "3 n.h."
+    ]
+   ],
+   "mustNotSay": [
+    "miyerkules",
+    "walang mawawalan ng tubig",
+    "mawawalan ng kuryente"
+   ]
+  },
+  {
+   "id": "D2F-104",
+   "lang": "fil",
+   "category": "pamahalaan",
+   "source": "Ang mga aplikante ay kinakailangang personal na humarap at magsumite ng dalawang balidong ID.",
+   "mustKeep": [
+    [
+     "aplikante",
+     "nag-aaplay",
+     "nag-a-apply"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "kinakailangan",
+     "obligado",
+     "tungkulin",
+     "inaatasan",
+     "kailangang"
+    ],
+    [
+     "personal",
+     "mismo"
+    ],
+    [
+     "dalawang",
+     "2"
+    ],
+    [
+     "ID"
+    ]
+   ],
+   "mustNotSay": [
+    "puwedeng kinatawan na lang",
+    "isang balidong",
+    "hindi kailangang"
+   ]
+  },
+  {
+   "id": "D2F-105",
+   "lang": "fil",
+   "category": "pamahalaan",
+   "source": "Hindi na tatanggapin ang mga aplikasyong isusumite pagkalipas ng ika-30 ng Setyembre.",
+   "mustKeep": [
+    [
+     "hindi"
+    ],
+    [
+     "aplikasyon"
+    ],
+    [
+     "30"
+    ],
+    [
+     "setyembre"
+    ],
+    [
+     "pagkalipas",
+     "pagkatapos",
+     "lampas",
+     "makalipas",
+     "paglipas",
+     "matapos"
+    ]
+   ],
+   "mustNotSay": [
+    "tatanggapin pa rin",
+    "bago ang ika-30",
+    "bago mag"
+   ]
+  },
+  {
+   "id": "D2F-106",
+   "lang": "fil",
+   "category": "pamahalaan",
+   "source": "Ang tulong pinansiyal ay ipagkakaloob lamang sa mga pamilyang may buwanang kita na hindi hihigit sa PHP 12,000.",
+   "mustKeep": [
+    [
+     "lamang",
+     "lang"
+    ],
+    [
+     "pamilya"
+    ],
+    [
+     "12,000"
+    ],
+    [
+     "hindi hihigit",
+     "hindi lalampas",
+     "hindi lalagpas",
+     "hindi sobra",
+     "hindi lampas",
+     "hanggang",
+     "pababa",
+     "o mas mababa"
+    ],
+    [
+     "kita"
+    ]
+   ],
+   "mustNotSay": [
+    "kumikita ng hindi bababa",
+    "bawat pamilya ay makatatanggap"
+   ]
+  },
+  {
+   "id": "D2F-107",
+   "lang": "fil",
+   "category": "pamahalaan",
+   "source": "Ang sinumang lumabag sa ordinansang ito ay pagmumultahin ng PHP 1,000 o pagsisilbihin sa komunidad nang walong oras.",
+   "mustKeep": [
+    [
+     "1,000"
+    ],
+    [
+     " o "
+    ],
+    [
+     "walong",
+     "8"
+    ],
+    [
+     "oras"
+    ],
+    [
+     "lumabag",
+     "sumuway",
+     "lalabag",
+     "hindi sumunod"
+    ],
+    [
+     "komunidad",
+     "pamayanan"
+    ]
+   ],
+   "mustNotSay": [
+    "at pagsisilbihin",
+    "walang multa",
+    "walong araw"
+   ]
+  },
+  {
+   "id": "D2F-108",
+   "lang": "fil",
+   "category": "permit",
+   "source": "Ang permit ay may bisa sa loob ng isang taon at hindi maaaring ilipat sa ibang tao.",
+   "mustKeep": [
+    [
+     "permit"
+    ],
+    [
+     "isang taon",
+     "1 taon"
+    ],
+    [
+     "bawal",
+     "hindi maaari",
+     "ipinagbabawal",
+     "hindi puwede",
+     "hindi pwede",
+     "huwag",
+     "hindi pinapayagan",
+     "hindi pinahihintulutan"
+    ],
+    [
+     "iba"
+    ]
+   ],
+   "mustNotSay": [
+    "puwede ring ilipat",
+    "malayang ilipat",
+    "habambuhay"
+   ]
+  },
+  {
+   "id": "D2F-109",
+   "lang": "fil",
+   "category": "permit",
+   "source": "Bago simulan ang konstruksiyon, dapat munang kumuha ng clearance mula sa barangay.",
+   "mustKeep": [
+    [
+     "bago"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "kinakailangan",
+     "obligado",
+     "tungkulin",
+     "inaatasan",
+     "kailangang"
+    ],
+    [
+     "clearance"
+    ],
+    [
+     "barangay"
+    ],
+    [
+     "konstruk",
+     "pagtatayo",
+     "paggawa"
+    ]
+   ],
+   "mustNotSay": [
+    "pagkatapos simulan",
+    "hindi kailangan ng clearance",
+    "matapos ang konstruksiyon"
+   ]
+  },
+  {
+   "id": "D2F-110",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Ang mag-aaral na lumiban nang mahigit tatlong araw ay dapat magharap ng sertipikong medikal.",
+   "mustKeep": [
+    [
+     "mag-aaral",
+     "estudyante"
+    ],
+    [
+     "mahigit",
+     "higit",
+     "lampas",
+     "sobra"
+    ],
+    [
+     "tatlong",
+     "3"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "kinakailangan",
+     "obligado",
+     "tungkulin",
+     "inaatasan",
+     "kailangang"
+    ],
+    [
+     "medikal",
+     "doktor"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi kailangang",
+    "wala pang tatlong",
+    "maaaring magharap"
+   ]
+  },
+  {
+   "id": "D2F-111",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Mahigpit na ipinagbabawal ang paggamit ng cellphone sa oras ng klase maliban kung may pahintulot ng guro.",
+   "mustKeep": [
+    [
+     "bawal",
+     "hindi maaari",
+     "ipinagbabawal",
+     "hindi puwede",
+     "hindi pwede",
+     "huwag",
+     "hindi pinapayagan",
+     "hindi pinahihintulutan"
+    ],
+    [
+     "cellphone",
+     "telepono"
+    ],
+    [
+     "klase"
+    ],
+    [
+     "maliban",
+     "liban"
+    ],
+    [
+     "guro",
+     "titser"
+    ]
+   ],
+   "mustNotSay": [
+    "kahit may pahintulot",
+    "malayang gumamit",
+    "laging pinapayagan"
+   ]
+  },
+  {
+   "id": "D2F-112",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Hinihiling sa mga magulang na dumalo sa pagpupulong sa ika-12 ng Hulyo upang talakayin ang marka ng mga bata.",
+   "mustKeep": [
+    [
+     "magulang"
+    ],
+    [
+     "12"
+    ],
+    [
+     "hulyo"
+    ],
+    [
+     "pulong",
+     "miting",
+     "meeting"
+    ],
+    [
+     "marka",
+     "grado"
+    ]
+   ],
+   "mustNotSay": [
+    "bawal dumalo",
+    "hunyo",
+    "hindi kailangang dumalo"
+   ]
+  },
+  {
+   "id": "D2F-113",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Walang mag-aaral ang pagbabawalang kumuha ng pagsusulit dahil lamang sa hindi nabayarang matrikula.",
+   "mustKeep": [
+    [
+     "walang",
+     "hindi"
+    ],
+    [
+     "mag-aaral",
+     "estudyante"
+    ],
+    [
+     "pagsusulit",
+     "eksam",
+     "exam",
+     "test"
+    ],
+    [
+     "matrikula",
+     "tuition"
+    ],
+    [
+     "lamang",
+     "lang"
+    ]
+   ],
+   "mustNotSay": [
+    "bawal kumuha ng pagsusulit ang may utang",
+    "dapat munang bayaran"
+   ]
+  },
+  {
+   "id": "D2F-114",
+   "lang": "fil",
+   "category": "trabaho",
+   "source": "Ang empleyado ay dapat magbigay ng nakasulat na abiso 30 araw bago ang petsa ng kaniyang pagbibitiw.",
+   "mustKeep": [
+    [
+     "empleyado",
+     "manggagawa",
+     "kawani"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "kinakailangan",
+     "obligado",
+     "tungkulin",
+     "inaatasan",
+     "kailangang"
+    ],
+    [
+     "nakasulat",
+     "sulat"
+    ],
+    [
+     "30 araw"
+    ],
+    [
+     "bago"
+    ]
+   ],
+   "mustNotSay": [
+    "pagkatapos ng petsa",
+    "30 araw matapos",
+    "maaaring hindi magbigay"
+   ]
+  },
+  {
+   "id": "D2F-115",
+   "lang": "fil",
+   "category": "trabaho",
+   "source": "Hindi babayaran ang overtime na walang paunang pag-apruba ng superbisor.",
+   "mustKeep": [
+    [
+     "hindi",
+     "walang bayad"
+    ],
+    [
+     "overtime"
+    ],
+    [
+     "pag-apruba",
+     "aprub",
+     "pahintulot",
+     "permiso",
+     "pagpayag"
+    ],
+    [
+     "superbisor",
+     "supervisor",
+     "boss"
+    ],
+    [
+     "walang",
+     "kung hindi",
+     "wala"
+    ]
+   ],
+   "mustNotSay": [
+    "babayaran kahit",
+    "laging babayaran",
+    "babayaran pa rin"
+   ]
+  },
+  {
+   "id": "D2F-116",
+   "lang": "fil",
+   "category": "trabaho",
+   "source": "Ang mga kawani ay may karapatan sa limang araw na bayad na bakasyon pagkaraan ng isang taon ng paglilingkod.",
+   "mustKeep": [
+    [
+     "kawani",
+     "empleyado",
+     "manggagawa"
+    ],
+    [
+     "limang",
+     "5"
+    ],
+    [
+     "bayad"
+    ],
+    [
+     "isang taon",
+     "1 taon"
+    ],
+    [
+     "pagkaraan",
+     "pagkatapos",
+     "matapos",
+     "makalipas",
+     "paglipas",
+     "kapag"
+    ]
+   ],
+   "mustNotSay": [
+    "walang bayad na bakasyon",
+    "bago matapos ang",
+    "limang linggo"
+   ]
+  },
+  {
+   "id": "D2F-117",
+   "lang": "fil",
+   "category": "ospital",
+   "source": "Huwag kumain o uminom ng anuman sa loob ng walong oras bago ang operasyon.",
+   "mustKeep": [
+    [
+     "bawal",
+     "hindi maaari",
+     "ipinagbabawal",
+     "hindi puwede",
+     "hindi pwede",
+     "huwag",
+     "hindi pinapayagan",
+     "hindi pinahihintulutan"
+    ],
+    [
+     "kumain",
+     "kain"
+    ],
+    [
+     "uminom",
+     "inom"
+    ],
+    [
+     "walong",
+     "8"
+    ],
+    [
+     "bago"
+    ]
+   ],
+   "mustNotSay": [
+    "pagkatapos ng operasyon",
+    "maaari pang kumain",
+    "puwede pang kumain"
+   ]
+  },
+  {
+   "id": "D2F-118",
+   "lang": "fil",
+   "category": "ospital",
+   "source": "Inumin ang gamot nang tatlong beses sa isang araw pagkatapos kumain, maliban kung iba ang ipinayo ng doktor.",
+   "mustKeep": [
+    [
+     "gamot"
+    ],
+    [
+     "tatlong",
+     "3"
+    ],
+    [
+     "araw"
+    ],
+    [
+     "pagkatapos",
+     "matapos",
+     "pagkakain"
+    ],
+    [
+     "maliban",
+     "liban"
+    ],
+    [
+     "doktor"
+    ]
+   ],
+   "mustNotSay": [
+    "bago kumain",
+    "dalawang beses",
+    "walang laman ang tiyan"
+   ]
+  },
+  {
+   "id": "D2F-119",
+   "lang": "fil",
+   "category": "ospital",
+   "source": "Itigil agad ang paggamit ng gamot at kumonsulta sa doktor kapag nagkaroon ng pamamantal o hirap sa paghinga.",
+   "mustKeep": [
+    [
+     "itigil",
+     "ihinto",
+     "tigil"
+    ],
+    [
+     "agad",
+     "kaagad"
+    ],
+    [
+     "doktor"
+    ],
+    [
+     "kung",
+     "kapag",
+     "sakali",
+     "oras na",
+     "pag"
+    ],
+    [
+     "pantal",
+     "pamamantal"
+    ],
+    [
+     "paghinga",
+     "huminga"
+    ]
+   ],
+   "mustNotSay": [
+    "ituloy pa rin",
+    "huwag itigil",
+    "dagdagan ang"
+   ]
+  },
+  {
+   "id": "D2F-120",
+   "lang": "fil",
+   "category": "seguro",
+   "source": "Hindi saklaw ng seguro ang pinsalang dulot ng sinadyang kapabayaan ng nakaseguro.",
+   "mustKeep": [
+    [
+     "hindi"
+    ],
+    [
+     "pinsala",
+     "sira"
+    ],
+    [
+     "sinadya",
+     "sadya"
+    ],
+    [
+     "seguro",
+     "insurance"
+    ]
+   ],
+   "mustNotSay": [
+    "saklaw din",
+    "babayaran din ng seguro",
+    "sakop pa rin"
+   ]
+  },
+  {
+   "id": "D2F-121",
+   "lang": "fil",
+   "category": "seguro",
+   "source": "Mawawalan ng bisa ang polisiya kung hindi mabayaran ang hulog sa loob ng 31 araw mula sa takdang petsa.",
+   "mustKeep": [
+    [
+     "mawawalan",
+     "hindi na",
+     "matatapos",
+     "mapapaso",
+     "titigil"
+    ],
+    [
+     "kung",
+     "kapag",
+     "sakali",
+     "oras na",
+     "pag"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "31 araw"
+    ],
+    [
+     "hulog",
+     "bayad"
+    ]
+   ],
+   "mustNotSay": [
+    "mananatiling may bisa",
+    "13 araw",
+    "kahit hindi mabayaran"
+   ]
+  },
+  {
+   "id": "D2F-122",
+   "lang": "fil",
+   "category": "kuryente",
+   "source": "Puputulin ang serbisyo ng kuryente nang walang karagdagang abiso kung hindi mabayaran ang buong halaga hanggang Hunyo 20.",
+   "mustKeep": [
+    [
+     "puputulin",
+     "mapuputol",
+     "puputulan"
+    ],
+    [
+     "kuryente"
+    ],
+    [
+     "walang",
+     "hindi na"
+    ],
+    [
+     "kung",
+     "kapag",
+     "sakali",
+     "oras na",
+     "pag"
+    ],
+    [
+     "hunyo 20",
+     "ika-20 ng hunyo"
+    ],
+    [
+     "buong",
+     "lahat"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi puputulin",
+    "kalahati",
+    "may abiso pa"
+   ]
+  },
+  {
+   "id": "D2F-123",
+   "lang": "fil",
+   "category": "kuryente",
+   "source": "Ang bayad sa muling pagkakabit na PHP 800 ay hiwalay pa sa natitirang atraso.",
+   "mustKeep": [
+    [
+     "800"
+    ],
+    [
+     "hiwalay",
+     "bukod",
+     "iba pa",
+     "dagdag"
+    ],
+    [
+     "atraso",
+     "utang",
+     "hindi nabayaran",
+     "hindi pa nababayaran"
+    ]
+   ],
+   "mustNotSay": [
+    "kasama na ang atraso",
+    "libre ang",
+    "walang bayad"
+   ]
+  },
+  {
+   "id": "D2F-124",
+   "lang": "fil",
+   "category": "mamimili",
+   "source": "Maaaring ibalik ang produkto sa loob ng pitong araw basta't hindi pa ito nagagamit at kalakip ang resibo.",
+   "mustKeep": [
+    [
+     "maaari",
+     "puwede",
+     "pwede",
+     "pinapayagan",
+     "may karapatan"
+    ],
+    [
+     "pitong",
+     "7"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "resibo"
+    ],
+    [
+     "basta",
+     "kung",
+     "kapag"
+    ]
+   ],
+   "mustNotSay": [
+    "kahit nagamit na",
+    "kahit walang resibo",
+    "bawal ibalik"
+   ]
+  },
+  {
+   "id": "D2F-125",
+   "lang": "fil",
+   "category": "paglalakbay",
+   "source": "Ang mga pasaherong mahuhuli sa oras ng pag-alis ay hindi pasasakayin at hindi rin ibabalik ang kanilang ibinayad.",
+   "mustKeep": [
+    [
+     "pasahero"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "mahuhuli",
+     "huli",
+     "nahuli",
+     "late"
+    ],
+    [
+     "ibabalik",
+     "isasauli",
+     "refund",
+     "isosoli"
+    ],
+    [
+     "binayad",
+     "bayad"
+    ]
+   ],
+   "mustNotSay": [
+    "pasasakayin pa rin",
+    "ibabalik ang buong",
+    "may refund"
+   ]
+  },
+  {
+   "id": "D2F-126",
+   "lang": "mixed",
+   "category": "trabaho",
+   "source": "Ang empleyado ay required na mag-submit ng medical certificate kapag lumampas sa dalawang araw ang kaniyang sick leave.",
+   "mustKeep": [
+    [
+     "empleyado",
+     "kawani"
+    ],
+    [
+     "required",
+     "dapat",
+     "kailangan",
+     "kinakailangan",
+     "obligado",
+     "tungkulin",
+     "inaatasan",
+     "kailangang"
+    ],
+    [
+     "medical",
+     "medikal",
+     "doktor"
+    ],
+    [
+     "kung",
+     "kapag",
+     "sakali",
+     "oras na",
+     "pag"
+    ],
+    [
+     "dalawang",
+     "2"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi required",
+    "optional",
+    "wala pang dalawang"
+   ]
+  },
+  {
+   "id": "D2F-127",
+   "lang": "mixed",
+   "category": "utang",
+   "source": "Ang late payment ay may penalty na PHP 250 kada linggo until the account is fully settled.",
+   "mustKeep": [
+    [
+     "250"
+    ],
+    [
+     "linggo"
+    ],
+    [
+     "until",
+     "hanggang"
+    ],
+    [
+     "penalty",
+     "multa"
+    ],
+    [
+     "late",
+     "huli",
+     "nahuli"
+    ]
+   ],
+   "mustNotSay": [
+    "kada buwan",
+    "walang penalty",
+    "no penalty"
+   ]
+  },
+  {
+   "id": "D2F-128",
+   "lang": "mixed",
+   "category": "upa",
+   "source": "Strictly no subleasing ang unit na ito unless may written consent ang may-ari.",
+   "mustKeep": [
+    [
+     "no ",
+     "bawal",
+     "hindi maaari",
+     "ipinagbabawal",
+     "hindi puwede",
+     "hindi pwede",
+     "huwag",
+     "hindi pinapayagan",
+     "hindi pinahihintulutan"
+    ],
+    [
+     "unless",
+     "maliban",
+     "kung walang",
+     "hangga't walang"
+    ],
+    [
+     "written",
+     "nakasulat",
+     "sulat",
+     "in writing"
+    ],
+    [
+     "may-ari",
+     "owner"
+    ],
+    [
+     "subleas",
+     "sublet",
+     "paupa",
+     "rent"
+    ]
+   ],
+   "mustNotSay": [
+    "may sublease",
+    "kahit walang consent",
+    "verbal consent"
+   ]
+  },
+  {
+   "id": "D2F-129",
+   "lang": "mixed",
+   "category": "konsyumer",
+   "source": "Ang refund ay ipoproseso within 15 working days matapos ma-approve ang inyong request.",
+   "mustKeep": [
+    [
+     "refund",
+     "ibabalik"
+    ],
+    [
+     "15"
+    ],
+    [
+     "working days",
+     "araw ng trabaho",
+     "business days"
+    ],
+    [
+     "matapos",
+     "pagkatapos",
+     "kapag",
+     "after"
+    ],
+    [
+     "approve",
+     "aprub"
+    ]
+   ],
+   "mustNotSay": [
+    "bago ma-approve",
+    "walang refund",
+    "calendar days"
+   ]
+  },
+  {
+   "id": "D2F-130",
+   "lang": "mixed",
+   "category": "paaralan",
+   "source": "Students who are late for more than 15 minutes ay hindi papapasukin sa examination room without an admission slip.",
+   "mustKeep": [
+    [
+     "15"
+    ],
+    [
+     "hindi"
+    ],
+    [
+     "slip"
+    ],
+    [
+     "more than",
+     "mahigit",
+     "higit",
+     "lampas",
+     "sobra",
+     "over"
+    ],
+    [
+     "without",
+     "walang",
+     "kung wala",
+     "unless"
+    ],
+    [
+     "exam",
+     "pagsusulit"
+    ]
+   ],
+   "mustNotSay": [
+    "papapasukin pa rin",
+    "less than 15",
+    "kahit walang slip"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "D2D-01",
+   "lang": "en",
+   "passages": [
+    "This residential lease is entered into between Corvane Property Holdings (the \"Lessor\") and the occupant named in the signature page (the \"Lessee\") for Unit 4B, Halden Court. The term shall commence on 1 February and run for twelve months.",
+    "Rent of $980 is payable in advance on the first day of each month by bank transfer. Any sum received after the sixth day shall attract a late charge of $45.",
+    "Upon signing, the Lessee shall lodge a security deposit equal to one month's rent. The deposit will be refunded within 21 days of the unit being vacated, less the cost of cleaning and of any damage exceeding fair wear and tear.",
+    "Water and refuse collection are included in the rent. Electricity, gas and internet subscriptions are for the account of the Lessee.",
+    "The Lessor shall attend to defects in plumbing, heating and wiring within five working days of a written report. Urgent defects, such as a burst pipe, shall be reported by telephone to the building superintendent at any hour.",
+    "No animal shall be kept in the unit without prior written consent. Where consent is given, an additional non-refundable charge of $150 applies per animal.",
+    "The Lessee may not sublet the unit or offer it for short-term holiday accommodation. Guests may remain for no more than fourteen consecutive nights.",
+    "The Lessee shall not paint walls, drill into tiled surfaces or install fixtures unless the Lessor has approved the work in writing.",
+    "Should the Lessee wish to vacate before the end of the term, sixty days' written notice is required, together with a break fee equivalent to one month's rent.",
+    "One parking bay in the basement is allocated to each unit. Vehicles left in another bay or in the fire lane may be towed at the owner's expense.",
+    "Quiet hours are observed between 10 p.m. and 7 a.m. Repeated complaints from neighbouring units constitute a breach of this lease."
+   ]
+  },
+  {
+   "id": "D2D-02",
+   "lang": "en",
+   "passages": [
+    "Brookmere Community Clinic is open Monday to Friday from 8:00 a.m. to 6:00 p.m. and on Saturday from 9:00 a.m. to noon. It is closed on Sundays and public holidays.",
+    "Appointments may be scheduled by telephone or through the patient portal. Patients are requested to arrive ten minutes ahead of the scheduled time to complete registration.",
+    "Cancellations must be made no fewer than 24 hours beforehand. A charge of $25 will be levied for missed appointments.",
+    "New patients shall present a photo identification card, proof of address and a list of medicines currently being taken.",
+    "Repeat prescriptions are processed within two working days of the request. Controlled medicines will be renewed only after a consultation with a physician.",
+    "Laboratory results are ordinarily released within five working days. The nurse will telephone the patient where a result requires urgent attention; all other results are posted to the patient portal.",
+    "Patients scheduled for fasting blood tests should consume nothing but water for ten hours before the sample is drawn.",
+    "Children under sixteen must be accompanied by a parent or guardian. Another adult may attend only with a signed letter of authority from the parent.",
+    "Interpreters are available free of charge in six languages. Requests should be made at the time of booking.",
+    "Influenza vaccination is offered without charge to patients aged 65 and above, pregnant patients and those with chronic lung disease. All others pay $18.",
+    "For emergencies outside clinic hours, patients should proceed to Eastvale General Hospital or call the emergency number. The clinic does not treat life-threatening conditions.",
+    "Concerns about the standard of care may be submitted in writing to the practice manager, who will reply within fifteen working days."
+   ]
+  },
+  {
+   "id": "D2D-03",
+   "lang": "en",
+   "passages": [
+    "Membership of Ironleaf Fitness Centre is open to persons aged sixteen and above. Applicants under eighteen require the signature of a parent or guardian.",
+    "The standard plan costs $39 per month and the off-peak plan $24 per month. Off-peak members may enter between 10 a.m. and 4 p.m. on weekdays only.",
+    "A joining fee of $30 is collected once, at enrolment, and is not refundable.",
+    "Fees are debited automatically on the third day of each month. Where a debit is declined, access will be suspended until the balance has been settled.",
+    "Members may freeze their membership for a period of one to three months in any calendar year on account of illness, pregnancy or travel. No monthly fee is charged while the freeze is in effect.",
+    "Membership may be terminated by giving thirty days' notice by email or at the front desk. Fees remain payable during the notice period.",
+    "Group classes must be reserved through the mobile application up to seven days beforehand. Members who fail to attend three reserved classes in a month will lose booking privileges for two weeks.",
+    "Each member may bring one guest per month free of charge. Additional guest visits are $10 each.",
+    "Lockers are provided for use during visits only. Padlocks left overnight will be removed and the contents retained at reception for fourteen days.",
+    "Clean indoor footwear and a towel are compulsory on the training floor. Equipment shall be wiped down after use.",
+    "Personal training is offered by certified staff at $45 per session, or $200 for a package of five sessions.",
+    "Members exercise at their own risk and are advised to consult a physician before starting if they have a heart condition or are recovering from an injury."
+   ]
+  },
+  {
+   "id": "D2D-04",
+   "lang": "en",
+   "passages": [
+    "The Lumora Mobile 20 plan provides 20 GB of data, unlimited domestic calls and 500 text messages per billing month for $28.",
+    "The minimum contract period is eighteen months from activation. Thereafter the plan continues monthly until either side ends it.",
+    "Once the monthly data allowance has been consumed, speed is reduced to 1 Mbps for the remainder of the billing month. No excess data charges are applied.",
+    "Unused data is not carried forward to the next billing month.",
+    "Roaming is deactivated by default. Once activated through the account page, it is charged at $6 per day in participating countries.",
+    "Customers who terminate within the minimum contract period shall pay $10 for each month remaining, together with any unpaid handset balance.",
+    "A lost or stolen SIM must be reported to customer care without delay so that the line may be blocked. A replacement SIM costs $5 and is dispatched within two working days.",
+    "Bills are issued electronically on the 12th and fall due on the 27th. A paper bill may be requested for $2 per month.",
+    "Existing numbers may be transferred from another provider. The transfer ordinarily takes one working day, and the former service should not be cancelled until it is complete.",
+    "Customers may move to a higher plan at any time. A move to a lower plan is permitted once every six months.",
+    "Lumora may monitor network traffic for congestion but does not inspect the content of messages or calls.",
+    "Complaints not resolved within thirty days may be referred to the Communications Ombudsman at no cost."
+   ]
+  },
+  {
+   "id": "D2D-05",
+   "lang": "en",
+   "passages": [
+    "Tickets for Redfern Coachlines may be purchased online, at terminal counters or from the driver, subject to seat availability. Fares bought from the driver are payable in cash only.",
+    "Passengers should be at the boarding gate fifteen minutes before departure. The coach will not wait for late arrivals.",
+    "Tickets cancelled more than 48 hours before departure are refunded less a $4 processing charge. No refund is given for cancellations made after that time.",
+    "A travel date may be altered once without charge up to two hours before departure, provided that seats remain on the new service.",
+    "Each passenger may stow two suitcases of up to 23 kilograms in the hold and carry one small bag on board. Further pieces cost $8 each.",
+    "Children under four travel free on an adult's lap. Those aged four to twelve pay half the adult fare.",
+    "Bicycles are accepted only if dismantled and boxed, and must be booked at least one day in advance.",
+    "Assistance dogs travel free of charge. Other animals are not conveyed.",
+    "Where a service is delayed by more than ninety minutes owing to a cause within the company's control, passengers may claim half the fare by way of compensation.",
+    "Coaches equipped with a wheelchair lift operate on all main routes. Passengers requiring the lift should notify the company 36 hours ahead.",
+    "Articles left on board are held at the central depot for thirty days, after which they are donated to charity.",
+    "Smoking, vaping and the consumption of alcohol are prohibited on board. Passengers who disregard this rule may be set down at the next stop."
+   ]
+  },
+  {
+   "id": "D2D-06",
+   "lang": "en",
+   "passages": [
+    "This policy applies to all regular employees of Tannery Row Foods. Temporary and contract workers are governed by the terms of their individual agreements.",
+    "Regular employees accrue annual leave at the rate of 1.25 days for each completed month of service, equivalent to fifteen days a year.",
+    "Annual leave of three days or more must be applied for at least two weeks beforehand through the staff portal. Shorter absences require two days' notice.",
+    "Supervisors shall approve or decline an application within three working days. Leave may be declined where it would leave a shift short of staff.",
+    "Up to five days of unused annual leave may be carried into the next calendar year. Any remainder is forfeited on 31 December and is not convertible to cash.",
+    "Employees who are unwell shall telephone their supervisor before the start of the shift. A medical certificate is required for absences of more than two consecutive days.",
+    "Paid sick leave is limited to ten days per year. Further absence on medical grounds is unpaid unless the human resources manager determines otherwise.",
+    "Birth mothers are entitled to sixteen weeks of leave on full pay. The other parent is entitled to three weeks, to be taken within six months of the birth.",
+    "Bereavement leave of four paid days is granted upon the death of a spouse, child, parent or sibling, and of one day for other relatives.",
+    "Employees summoned for jury service or as a witness continue to receive their ordinary pay upon presentation of the summons.",
+    "Employees who work on a public holiday receive double pay or a substitute day off, at their election.",
+    "Unpaid leave for study may be granted to employees with at least two years of service, for a maximum of one year."
+   ]
+  },
+  {
+   "id": "D2D-07",
+   "lang": "en",
+   "passages": [
+    "Thank you for choosing the Norvik FrostLine refrigerator. This warranty is given by Norvik Home Appliances to the original purchaser and is not transferable.",
+    "The appliance is warranted against defects in materials and workmanship for two years from the date of purchase. The compressor is warranted for ten years.",
+    "During the warranty period the company will, at its option, repair or replace a defective appliance. Parts and labour are free of charge.",
+    "The warranty does not extend to damage caused by power surges, flooding, pests or incorrect installation, nor to scratches and dents reported more than seven days after delivery.",
+    "Light bulbs, door seals and water filters are consumable items and are excluded from cover.",
+    "The warranty becomes void where the appliance has been repaired by persons other than an authorised technician or where the serial number has been removed.",
+    "To arrange service, telephone the service line or complete the online form, quoting the model number and serial number. Both appear on the label inside the left wall of the cabinet.",
+    "The original sales receipt must be produced at the time of the technician's visit. Without it, the date of manufacture will be treated as the date of purchase.",
+    "A technician will attend within four working days in urban areas and within ten working days elsewhere.",
+    "Use of the appliance in a restaurant, shop or other commercial setting reduces the warranty period to six months.",
+    "After delivery, the appliance should stand upright for four hours before being connected to the power supply. The recommended setting is 4 degrees Celsius.",
+    "The warranty may be extended by a further three years for $89, provided that the extension is bought within ninety days of purchase."
+   ]
+  },
+  {
+   "id": "D2D-08",
+   "lang": "fil",
+   "passages": [
+    "Ang klase sa Mababang Paaralan ng San Lirio ay nagsisimula ng 7:15 ng umaga at nagtatapos ng 3:30 ng hapon, Lunes hanggang Biyernes.",
+    "Ang mag-aaral na dumating pagkalipas ng 7:30 ay dapat kumuha ng admission slip sa tanggapan ng prinsipal bago pumasok sa silid-aralan. Ang ikatlong pagkahuli sa isang buwan ay ipaaalam sa magulang.",
+    "Sa bawat pagliban, kinakailangang magsumite ng liham-paliwanag na nilagdaan ng magulang. Kapag umabot sa tatlong araw o higit pa ang pagliban dahil sa karamdaman, kailangan ang sertipiko ng doktor.",
+    "Ang kumpletong uniporme ay isinusuot tuwing Lunes, Martes at Huwebes. Maaaring magsuot ng PE uniform tuwing Miyerkules at simpleng puting kamiseta tuwing Biyernes.",
+    "Ang mga cellphone ay hindi maaaring gamitin sa loob ng paaralan. Ang makukumpiskang cellphone ay ibibigay lamang sa magulang o tagapag-alaga.",
+    "Ang mga aklat ay ipinahihiram nang libre. Ang nawala o nasirang aklat ay dapat palitan o bayaran sa halagang itinakda ng aklatan.",
+    "Ang mga mag-aaral sa Baitang 1 hanggang 3 ay ibibigay lamang sa sundo na nakatala sa fetcher's card. Kung iba ang susundo, kailangang tumawag ang magulang sa guro bago mag-alas dos ng hapon.",
+    "May libreng pananghalian para sa mga batang kulang sa timbang, ayon sa pagtatasa ng nars ng paaralan. Hindi kailangang mag-aplay ang magulang.",
+    "Ang mga report card ay ipinamamahagi sa pulong ng mga magulang, isang linggo matapos ang bawat markahan.",
+    "Ang pambubulas ay mahigpit na ipinagbabawal. Maaaring isumbong ito nang palihim sa guidance counselor, na kikilos sa loob ng dalawang araw ng pasok.",
+    "Sinususpinde ang klase kapag itinaas ang Signal Bilang 1 ng bagyo. Ang anunsiyo ay ipadadala sa pamamagitan ng text bago mag-5:00 ng umaga."
+   ]
+  },
+  {
+   "id": "D2D-09",
+   "lang": "fil",
+   "passages": [
+    "Ang Barangay Malinaw ay nagbibigay ng barangay clearance, sertipiko ng paninirahan, sertipiko ng indigency para sa mga kapos-palad at permit sa maliliit na negosyo.",
+    "Bukas ang tanggapan mula Lunes hanggang Biyernes, 8:00 ng umaga hanggang 5:00 ng hapon. Tuwing Sabado, hanggang tanghali lamang ang serbisyo.",
+    "Para sa barangay clearance, magdala ng isang balidong ID at cedula. Ang bayad ay PHP 50 at inilalabas ang dokumento sa loob ng araw ding iyon.",
+    "Ang sertipiko ng paninirahan ay ipinagkakaloob sa mga nakatira sa barangay nang hindi bababa sa anim na buwan. Kailangan ang katibayan ng tirahan, gaya ng resibo ng kuryente o kasunduan sa upa.",
+    "Ang sertipiko ng indigency ay walang bayad. Magsasagawa muna ng pagbisita sa bahay ang kawani ng barangay bago ito ibigay.",
+    "Ang mga bagong tindahan at karinderya ay dapat kumuha ng permit sa negosyo bago magbukas. Ang bayad ay PHP 300 kada taon at kailangang i-renew tuwing Enero.",
+    "Ang magdaraos ng pagtitipon sa kalsada ay dapat mag-aplay nang hindi bababa sa pitong araw bago ang okasyon. Ang daan ay hindi maaaring isara nang lampas sa hatinggabi.",
+    "Ang paggamit ng videoke at malalakas na tugtugin ay hanggang 10:00 ng gabi lamang. Ang lalabag ay pagmumultahin ng PHP 500.",
+    "Ang mga alitan ng magkakapitbahay ay idinudulog muna sa Lupon para sa pag-aayos. Ipatatawag ang magkabilang panig sa loob ng limang araw mula sa pagsusumite ng reklamo.",
+    "Maaaring kumuha ng dokumento ang isang kinatawan kung may dalang liham ng awtorisasyon at kopya ng ID ng taong kaniyang kinakatawan.",
+    "Ang basura ay kinokolekta tuwing Martes at Sabado. Ang hindi pinaghiwalay na nabubulok at di-nabubulok ay hindi kukunin."
+   ]
+  },
+  {
+   "id": "D2D-10",
+   "lang": "fil",
+   "passages": [
+    "Ang Agos-Bayan Water Service ay nagbabasa ng metro tuwing unang linggo ng buwan. Tiyaking walang nakaharang sa metro upang mabasa ito nang tama.",
+    "Ang bill ay ipinahahatid sa loob ng limang araw matapos ang pagbasa at dapat bayaran sa loob ng labinlimang araw mula sa petsa nito.",
+    "Maaaring magbayad sa tanggapan, sa mga awtorisadong sentro ng pagbabayad o sa pamamagitan ng mobile wallet. Hindi tumatanggap ng bayad ang mga tagabasa ng metro.",
+    "Ang halagang hindi nabayaran sa takdang araw ay papatawan ng 5% multa.",
+    "Puputulin ang koneksiyon kapag dalawang buwan nang hindi nababayaran ang bill. Magpapadala ng paunawa pitong araw bago ang pagputol.",
+    "Upang maibalik ang serbisyo, kailangang bayaran ang lahat ng atraso at ang reconnection fee na PHP 400. Ikakabit muli ang tubig sa loob ng 24 oras.",
+    "Pananagutan ng customer ang mga tagas mula sa metro papasok sa bahay. Ang mga tagas bago ang metro ay aayusin ng kompanya nang walang bayad.",
+    "Kung kahina-hinalang mataas ang bill, maaaring humiling ng pagsusuri ng metro sa halagang PHP 150. Isasauli ang bayad kung mapatunayang may depekto ang metro.",
+    "Para sa bagong koneksiyon, magsumite ng balidong ID, titulo o kasunduan sa upa, at sedula. Ang singil sa pagkakabit ay PHP 3,200 at maaaring hulugan nang apat na buwan.",
+    "Ang mga kabahayang kumokonsumo ng hindi hihigit sa 10 metro kubiko ay nagbabayad lamang ng pinakamababang singil na PHP 180.",
+    "Kapag may nakatakdang pagkukumpuni, iaanunsiyo ang pagkawala ng tubig tatlong araw bago ito. Magpapadala ng trak ng tubig kung tatagal ito nang lampas 12 oras.",
+    "Ang paglipat ng account sa bagong may-ari o umuupa ay nangangailangan ng nilagdaang form at ng bayad na resibo ng huling bill."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "D2Q-001",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "What happens if I pay a week late?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "D2Q-002",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "When do I get my deposit back after I move out?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-003",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "Do I have to pay for electricity myself?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-004",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "Can I get a cat?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-005",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "I got a job in another city and need to leave early. What will it cost me?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-006",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "Water is pouring from a broken pipe at 2 in the morning. Who do I call?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-007",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "Am I allowed to change the color of my bedroom?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-008",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "My sister wants to stay with me for a month, is that ok?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-009",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "Will my rent go up next year?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-010",
+   "lang": "en",
+   "document": "D2D-01",
+   "question": "Is there a laundry room in the building?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-011",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "Are you open on Saturday afternoons?",
+   "answerable": true,
+   "answerPassage": 0
+  },
+  {
+   "id": "D2Q-012",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "I forgot to show up yesterday. Will I be charged?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-013",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "It's my first visit. What should I bring?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-014",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "Can I have coffee before my blood test?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-015",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "Can my mother bring my 9 year old son instead of me?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-016",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "My father doesn't speak English well. Can someone translate for him?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-017",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "How will I find out what my tests showed?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-018",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "I was treated badly by a doctor. How do I complain?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "D2Q-019",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "Do you do teeth cleaning?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-020",
+   "lang": "en",
+   "document": "D2D-02",
+   "question": "Can a doctor visit me at home?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-021",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "My daughter is 17. Can she sign up by herself?",
+   "answerable": true,
+   "answerPassage": 0
+  },
+  {
+   "id": "D2Q-022",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "What's the cheapest way to join if I can only come around lunchtime?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "D2Q-023",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "I broke my leg. Can I pause paying for a while?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-024",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "How do I quit the gym?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-025",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "Can I bring my friend along to try it out?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-026",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "I left my things in there last night and now my lock is gone. Where is my stuff?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-027",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "How much is it to have a coach?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-028",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "Why won't the door let me in after my card payment bounced?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-029",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "Does the gym have a swimming pool?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-030",
+   "lang": "en",
+   "document": "D2D-03",
+   "question": "Is there a student discount?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-031",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "What happens when I use up all my internet?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-032",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "I'm flying abroad next week. Will my phone work there and how much is it?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-033",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "How much do I pay if I leave before my contract is up?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-034",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "Someone took my phone. What should I do?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-035",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "Can I keep my old number when I switch to you?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-036",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "I only used 8 GB, do I get the rest next month?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-037",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "This plan is too big for me. Can I go down to a smaller one?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "D2Q-038",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "When do I have to pay my bill?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-039",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "Can I share my data with my wife's phone?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-040",
+   "lang": "en",
+   "document": "D2D-04",
+   "question": "Do you offer home internet?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-041",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "I can't go anymore, my trip is tomorrow. Do I get my money back?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-042",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "Can I switch to a different day?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-043",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "How many bags can I take?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-044",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "Do I need to buy a seat for my 2 year old?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-045",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "The bus was two hours late because it broke down. Am I owed anything?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-046",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "I think I forgot my umbrella on the bus. How do I get it back?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-047",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "Can my small dog ride with me?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-048",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "My husband uses a wheelchair. What do we need to do?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "D2Q-049",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "Is there Wi-Fi on the bus?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-050",
+   "lang": "en",
+   "document": "D2D-05",
+   "question": "Do seniors get a cheaper fare?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-051",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "How many vacation days do I get?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "D2Q-052",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "I want to take a whole week off in June. When do I have to ask?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-053",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "What happens to my leftover days at the end of the year?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-054",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "Do I need a note from the doctor if I'm sick for just one day?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-055",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "My wife is having a baby. How much time can I take off?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-056",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "My grandmother passed away. Do I get time off?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-057",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "I had to work on New Year's Day. What do I get for it?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-058",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "Can I take a year away to go back to college?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "D2Q-059",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "Can I work from home on Fridays?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-060",
+   "lang": "en",
+   "document": "D2D-06",
+   "question": "When do we get our yearly bonus?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-061",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "How long is the fridge covered for?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "D2Q-062",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "My cousin fixes appliances. If he opens it up, do I lose my warranty?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-063",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "Where do I find the serial number?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-064",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "I lost the paper from the store. Is that a problem?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-065",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "How soon will someone come to fix it?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-066",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "It just arrived. Can I plug it in straight away?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-067",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "I want to use it in my small cafe. Does that change anything?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "D2Q-068",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "Can I pay to get more years of cover?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "D2Q-069",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "Can I return the fridge if I don't like the color?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-070",
+   "lang": "en",
+   "document": "D2D-07",
+   "question": "How much electricity does it use in a month?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-071",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Tinanghali ng gising ang anak ko at 7:45 na kami nakarating. Ano ang gagawin namin?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "D2Q-072",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Tatlong araw nang may lagnat ang anak ko, ano ang kailangan kong ipasa?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-073",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Kinuha ng titser ang cellphone ng anak ko. Paano ko ito makukuha?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-074",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Nawala ng bata ang libro niya. Magbabayad ba kami?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-075",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Puwede bang ang kapitbahay ang sumundo sa anak kong nasa Grade 2?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-076",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Inaaway lagi ang anak ko ng mga kaklase niya. Kanino ako lalapit?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "D2Q-077",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "May pasok ba kapag may bagyo?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-078",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Ano ang isusuot ng bata tuwing Biyernes?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-079",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "Magkano ang matrikula?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-080",
+   "lang": "fil",
+   "document": "D2D-08",
+   "question": "May school bus ba ang paaralan?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-081",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Kailangan ko ng clearance para sa trabaho. Magkano at ano ang dadalhin ko?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-082",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Gusto kong magtayo ng maliit na sari-sari store. Ano ang kailangan ko?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-083",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Hanggang anong oras puwedeng kumanta ang kapitbahay namin?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-084",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "May trabaho ako, puwede bang kapatid ko ang kumuha ng papeles ko?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "D2Q-085",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Nag-aaway kami ng katabing bahay dahil sa bakod. Saan ako magrereklamo?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-086",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Kailan dumadaan ang trak ng basura?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-087",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Magpapa-birthday kami sa labas ng bahay at haharangan ang kalye. Kailan dapat magpaalam?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-088",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Dalawang buwan pa lang ako rito. Makakakuha na ba ako ng patunay na dito ako nakatira?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "D2Q-089",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "Paano magparehistro para makaboto?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-090",
+   "lang": "fil",
+   "document": "D2D-09",
+   "question": "May libreng bakuna ba para sa aso?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-091",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Saan puwedeng magbayad ng tubig?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "D2Q-092",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Gaano katagal bago nila ako putulan kung wala pa akong pambayad?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "D2Q-093",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Naputulan na kami. Ano ang gagawin para magkatubig ulit?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "D2Q-094",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "May tumutulo sa tubo sa loob ng bakuran ko. Sino ang magpapaayos?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "D2Q-095",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Bakit biglang lumaki ang babayaran ko? Puwede bang ipa-check ang metro?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "D2Q-096",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Magkano magpakabit ng tubig sa bagong bahay?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "D2Q-097",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Kalilipat ko lang at nakapangalan pa sa dating nakatira ang bill. Paano ko ito ipapangalan sa akin?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "D2Q-098",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Malalaman ba namin nang maaga kung mawawalan ng tubig dahil may aayusin sila?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "D2Q-099",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "May diskuwento ba ang mga senior citizen?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "D2Q-100",
+   "lang": "fil",
+   "document": "D2D-10",
+   "question": "Ligtas bang inumin ang tubig mula sa gripo?",
+   "answerable": false,
+   "answerPassage": null
+  }
+ ]
+}

@@ -13,7 +13,7 @@ function offline(): Plugin {
     apply: 'build',
     generateBundle(_options, bundle) {
       // Large reading files are saved the first time they are needed, not up front.
-      const files = Object.keys(bundle).filter((name) => !/pdf|mammoth|heldout|dev-/i.test(name) && !name.endsWith('.map'));
+      const files = Object.keys(bundle).filter((name) => !/pdf|mammoth|heldout|dev[-_]/i.test(name) && !name.endsWith('.map'));
       const list = ['./', './manifest.webmanifest', './icons/icon.svg', ...files.filter((name) => name !== 'index.html').map((name) => `./${name}`)];
       const id = createHash('sha256').update(JSON.stringify(list)).update(String((bundle['index.html'] as { source?: unknown } | undefined)?.source ?? '')).digest('hex').slice(0, 12);
       const source = readFileSync('src/sw.js', 'utf8').replace('__CACHE_ID__', `${version}-${id}`).replace('__FILES__', JSON.stringify(list));

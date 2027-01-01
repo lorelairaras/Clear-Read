@@ -1,5 +1,5 @@
 import { detectLanguage } from './language';
-import { addressRanges, compareMeaning } from './meaning';
+import { addressRanges, compareMeaning, doubledNumbers } from './meaning';
 import type { Language, MeaningProblem, Segment } from './types';
 import { ENGLISH_RULES, FILIPINO_RULES, type WordingRule } from './wording';
 
@@ -57,10 +57,12 @@ export function reword(text: string, language: 'en' | 'fil'): { text: string; ch
     const rule = lookup.get(match.toLowerCase().replace(/\s+/g, ' '));
     if (!rule || (rule.when && !rule.when(before, text.slice(offset + match.length)))) return match;
     changes.push([match, rule.to]);
+    // Some words add nothing. Taking out the first word would also need a new capital, so that one stays.
+    if (!rule.to && (starts || !/^\s+\p{L}/u.test(text.slice(offset + match.length)))) { changes.pop(); return match; }
     const to = starts && /^\p{Lu}/u.test(match) ? capitalize(rule.to) : rule.to;
     swaps.push({ at: offset, from: match, to });
-    return `\u0001${to}`;
-  });
+    return to ? `\u0001${to}` : '\u0002';
+  }).replace(/\u0002\s+/g, '');
   // Keep "a" and "an" right in front of a swapped word.
   result = result.replace(/\b(a|an)(\s+)\u0001(\p{L}+)/giu, (all: string, article: string, space: string, letter: string, offset: number) => {
     // "Form A" and "Vitamin A" are names. Only a sentence can start with a capital article.
@@ -79,6 +81,13 @@ export function plainSentence(segment: Pick<Segment, 'id' | 'text' | 'kind'>, do
   // Mixed sentences go through both lists. Each only matches whole words of its own language.
   let text = segment.text;
   const changes: WordChange[] = [];
+  const locked = lockedRanges(text);
+  for (const { from, to, digits } of doubledNumbers(text).filter((place) => !locked.some(([start, end]) => place.from >= start && place.from < end)).reverse()) {
+    changes.unshift([text.slice(from, to), digits]);
+    text = text.slice(0, from) + digits + text.slice(to);
+  }
+  // Checked when it was found: both numbers were equal. The checks below compare with this text.
+  const counted = text;
   for (const key of ['en', 'fil'] as const) {
     if (language !== key && language !== 'mixed') continue;
     const next = reword(text, key);
@@ -86,7 +95,7 @@ export function plainSentence(segment: Pick<Segment, 'id' | 'text' | 'kind'>, do
     changes.push(...next.changes);
   }
   if (!changes.length) return original;
-  const problems = options.check === false ? [] : compareMeaning(segment.text, text);
+  const problems = options.check === false ? [] : compareMeaning(counted, text);
   if (problems.length) return { ...original, status: 'kept', changes, problems };
   return { ...original, text, status: 'reworded', changes };
 }

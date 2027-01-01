@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { detectLanguage } from '../../src/domain/language';
 import { compareMeaning } from '../../src/domain/meaning';
@@ -38,9 +39,6 @@ describe('sentences that must stay exactly as written', () => {
     'Exhibits A and B must be attached to the complaint.',
     'Take the tablet immediately before meals.',
     'Members shall have the right to appeal.',
-    'This contract shall expire on 5 June 2027.',
-    'The lessor shall not be liable for any loss.',
-    'Interest shall accrue each month.',
     'If the tenant shall pay late, a fee applies.',
     'The employee was terminated for cause.',
     'The commencement exercises will be held on 5 June 2027.',
@@ -80,18 +78,15 @@ describe('sentences that must stay exactly as written', () => {
     "If you are not permitted to work, call the office.",
     "The mortgage is prior to all other claims.",
     // Second independent review, 2027-01-01.
-    'The repeal of the ordinance shall take effect on January 1.',
     'He was arrested by virtue of a warrant.',
     'The landlord is named as an additional insured on the policy.',
     "The consent of the parents is required to travel abroad.",
     "A guardian is required to open an account.",
     "At least three members are required to form a quorum.",
-    "The contractor shall commence work within five days.",
     "Members shall get a free copy.",
     "The seller shall keep the deposit if the buyer cancels.",
     "The company shall not pay for lost items.",
     "The doctor shall refer to the patient’s chart.",
-    "The cancellation of your insurance shall take effect on June 30.",
     "The rule applies whether or not more than 10 people attend.",
     "State your place and date of birth.",
     "The land is free of charge or encumbrance.",
@@ -108,7 +103,6 @@ describe('sentences that must stay exactly as written', () => {
     "Time runs upon receipt of the decision by the lawyer.",
     "Any inquiries into the accident must stop.",
     "Show proof of residence for at least one year.",
-    "Entry is not permitted to persons under 18.",
     "Deaths must be notified.",
     "The allowance is in addition to your salary.",
     "The penalty is not less than 10 nor more than 50 pesos.",
@@ -146,4 +140,61 @@ describe('meaning checks added after the review', () => {
     ['email changed', 'Write to assistance@dswd.example.', 'Write to help@dswd.example.', 'address'],
     ['web address added', 'Bring your papers.', 'Send your papers to www.evil.example.', 'address'],
   ])('%s', (_name, source, output, problem) => expect(compareMeaning(source, output)).toContain(problem));
+});
+
+/** These once came out with a wrong duty ("the contract must expire"). Now "shall" becomes "will" where nobody has to act. */
+describe('what will happen is not a duty', () => {
+  it.each([
+    ["This contract shall expire on 5 June 2027.", "This contract will expire on 5 June 2027."],
+    ["The lessor shall not be liable for any loss.", "The lessor will not be liable for any loss."],
+    ["Interest shall accrue each month.", "Interest will accrue each month."],
+    ["The repeal of the ordinance shall take effect on January 1.", "The repeal of the ordinance will take effect on January 1."],
+    ["The contractor shall commence work within five days.", "The contractor must start work within five days."],
+    ["The cancellation of your insurance shall take effect on June 30.", "The cancellation of your insurance will take effect on June 30."],
+    ["Entry is not permitted to persons under 18.", "Entry is not permitted to people under 18."],
+    ['The deposit shall be forfeited.', 'The deposit will be forfeited.'],
+    ['If the fee shall be charged, tell us.', 'If the fee shall be charged, tell us.'],
+    ['"Premises" shall mean the building.', '"Premises" means the building.'],
+  ])('%s', (source, output) => expect(plain(source)).toBe(output));
+});
+
+describe('numbers written twice', () => {
+  it.each([
+    ['Return it within thirty (30) days.', 'Return it within 30 days.'],
+    ['Pay one hundred twenty (120) pesos.', 'Pay 120 pesos.'],
+    ['About forty percent (40%) agreed.', 'About 40% agreed.'],
+    ['Magbayad sa loob ng tatlumpung (30) araw.', 'Magbayad sa loob ng 30 araw.'],
+    // The two numbers are different, so the reader has to see both.
+    ['Return it within thirty (60) days.', 'Return it within thirty (60) days.'],
+    ['Pay one hundred twenty (20) pesos.', 'Pay one hundred twenty (20) pesos.'],
+    ['Choose between ten and twenty (20) units.', 'Choose between ten and twenty (20) units.'],
+    ['Come on the fifth (5) day.', 'Come on the fifth (5) day.'],
+    ['Read chapter two (2%) first.', 'Read chapter two (2%) first.'],
+    ['The form says “thirty (30) days”.', 'The form says “thirty (30) days”.'],
+  ])('%s', (source, output) => expect(plain(source)).toBe(output));
+});
+
+describe('everyday words for formal ones', () => {
+  it.each([
+    ['Should you require assistance, call us.', 'If you need help, call us.'],
+    ['Employees are entitled to five days of leave.', 'Employees have a right to five days of leave.'],
+    ['The lease is hereby cancelled.', 'The lease is cancelled.'],
+    ['You may file an appeal as per the rules.', 'You may file an appeal according to the rules.'],
+    ['We reserve the right to close accounts.', 'We may close accounts.'],
+    ['Kindly submit the duly accomplished form.', 'Please submit the completed form.'],
+    ['The stub does not constitute approval.', 'The stub does not count as approval.'],
+  ])('%s', (source, output) => expect(plain(source)).toBe(output));
+});
+
+/** Sentences from the review of 2027-01-01, each followed by the output that was read and accepted. */
+describe('review sentences', () => {
+  const lines = readFileSync('tests/fixtures/wording-review.txt', 'utf8').trim().split(/\r?\n/);
+  const pairs = lines.flatMap((line, index) => (index % 2 ? [] : [[line, lines[index + 1]!.slice(2)] as const]));
+  it.each(pairs)('%s', (source, output) => expect(plainSentence({ id: 'x', text: source, kind: 'text' }, detectLanguage(source)).text).toBe(output));
+  it.each([
+    'The Tenant is solely responsible for any damage caused by guests.',
+    'Take two (2) 500 mg tablets.',
+    'The Contractor shall apply two coats of paint.',
+    'Employees shall keep their seniority.',
+  ])('stays as it is: %s', (text) => expect(plain(text)).toBe(text));
 });

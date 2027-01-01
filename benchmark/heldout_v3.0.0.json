@@ -1,0 +1,5740 @@
+{
+ "version": "3.0.0",
+ "authoring": "Written by a separate agent without access to the implementation. Synthetic. Not reviewed by a human or native speaker.",
+ "changelog": "3.0.0 (2027-01-01): new sentences and questions. Replaces the sentences of heldout.json 1.0.0 and heldout-questions 2.0.0, which had been scored several times.",
+ "fidelity": [
+  {
+   "id": "H3F-001",
+   "lang": "en",
+   "category": "loan",
+   "source": "The Borrower shall remit each monthly amortization of PHP 4,850 on or before the 15th day of the month.",
+   "mustKeep": [
+    [
+     "borrower",
+     "you"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ],
+    [
+     "4,850"
+    ],
+    [
+     "15th",
+     "15"
+    ],
+    [
+     "on or before",
+     "by ",
+     "no later than",
+     "not later than"
+    ]
+   ],
+   "mustNotSay": [
+    "after the 15th",
+    "may pay",
+    "may remit"
+   ]
+  },
+  {
+   "id": "H3F-002",
+   "lang": "en",
+   "category": "loan",
+   "source": "Failure to settle the outstanding balance within 30 days of the due date shall result in a penalty charge equivalent to 3% of the unpaid amount.",
+   "mustKeep": [
+    [
+     "30 days"
+    ],
+    [
+     "3%",
+     "3 percent",
+     "three percent"
+    ],
+    [
+     "unpaid",
+     "still owe",
+     "not paid",
+     "outstanding",
+     "not yet paid"
+    ],
+    [
+     "penalty",
+     "fee",
+     "charge",
+     "fine"
+    ]
+   ],
+   "mustNotSay": [
+    "30 days before the due date",
+    "3% of the amount paid",
+    "no penalty"
+   ]
+  },
+  {
+   "id": "H3F-003",
+   "lang": "en",
+   "category": "loan",
+   "source": "The Lender reserves the right to accelerate the entire obligation should the Borrower default on two consecutive installments.",
+   "mustKeep": [
+    [
+     "lender",
+     "we ",
+     "bank"
+    ],
+    [
+     "two",
+     "2"
+    ],
+    [
+     "consecutive",
+     "in a row",
+     "one after"
+    ],
+    [
+     "entire",
+     "whole",
+     "full",
+     "all "
+    ],
+    [
+     "if ",
+     "in the event",
+     "should ",
+     "when ",
+     "where ",
+     "in case",
+     "provided",
+     "on condition",
+     "as long as",
+     "whenever",
+     "once "
+    ]
+   ],
+   "mustNotSay": [
+    "lender must",
+    "non-consecutive",
+    "waive the right"
+   ]
+  },
+  {
+   "id": "H3F-004",
+   "lang": "en",
+   "category": "loan",
+   "source": "Prepayment of the loan, whether in whole or in part, may be made at any time without incurring a pre-termination fee.",
+   "mustKeep": [
+    [
+     "at any time",
+     "anytime",
+     "any time",
+     "whenever"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could"
+    ],
+    [
+     "without",
+     "no ",
+     "not ",
+     "free of"
+    ],
+    [
+     "fee",
+     "charge",
+     "cost"
+    ]
+   ],
+   "mustNotSay": [
+    "you must prepay",
+    "with a pre-termination fee",
+    "only in whole"
+   ]
+  },
+  {
+   "id": "H3F-005",
+   "lang": "en",
+   "category": "loan",
+   "source": "A co-maker is jointly and severally liable with the principal debtor for the full amount of the indebtedness.",
+   "mustKeep": [
+    [
+     "co-maker",
+     "co maker",
+     "cosigner",
+     "co-signer"
+    ],
+    [
+     "full",
+     "whole",
+     "entire",
+     "all "
+    ],
+    [
+     "liable",
+     "responsible",
+     "owe",
+     "answerable",
+     "must pay",
+     "has to pay"
+    ]
+   ],
+   "mustNotSay": [
+    "not liable",
+    "half of",
+    "only if the principal debtor agrees"
+   ]
+  },
+  {
+   "id": "H3F-006",
+   "lang": "en",
+   "category": "lease",
+   "source": "The Lessee shall not sublet the premises, or any portion thereof, without the prior written consent of the Lessor.",
+   "mustKeep": [
+    [
+     "lessee",
+     "tenant",
+     "renter",
+     "you"
+    ],
+    [
+     "not ",
+     "no ",
+     "cannot",
+     "can't",
+     "n't",
+     "never",
+     "without",
+     "neither",
+     "nobody",
+     "no one"
+    ],
+    [
+     "written",
+     "in writing"
+    ],
+    [
+     "consent",
+     "permission",
+     "approval",
+     "agree",
+     "say yes"
+    ],
+    [
+     "lessor",
+     "landlord",
+     "landlady",
+     "owner"
+    ],
+    [
+     "portion",
+     "part",
+     "any of"
+    ]
+   ],
+   "mustNotSay": [
+    "verbal consent",
+    "is free to sublet",
+    "after subletting"
+   ]
+  },
+  {
+   "id": "H3F-007",
+   "lang": "en",
+   "category": "lease",
+   "source": "Upon expiration of the term, the security deposit shall be refunded within 60 days, less any unpaid utility charges and the cost of necessary repairs.",
+   "mustKeep": [
+    [
+     "60 days",
+     "sixty days"
+    ],
+    [
+     "deposit"
+    ],
+    [
+     "less",
+     "minus",
+     "after taking",
+     "deduct",
+     "taking away",
+     "except",
+     "subtract"
+    ],
+    [
+     "unpaid",
+     "not paid",
+     "owed",
+     "owing"
+    ],
+    [
+     "repair",
+     "fix"
+    ]
+   ],
+   "mustNotSay": [
+    "before the term ends",
+    "plus any unpaid",
+    "shall be forfeited"
+   ]
+  },
+  {
+   "id": "H3F-008",
+   "lang": "en",
+   "category": "lease",
+   "source": "Rent for the second year of occupancy shall be subject to an escalation not exceeding five percent (5%) of the rate then in force.",
+   "mustKeep": [
+    [
+     "second year",
+     "2nd year",
+     "year two",
+     "year 2"
+    ],
+    [
+     "5%",
+     "five percent"
+    ],
+    [
+     "not exceeding",
+     "not more than",
+     "no more than",
+     "at most",
+     "up to",
+     "maximum",
+     "not go over",
+     "not be more"
+    ]
+   ],
+   "mustNotSay": [
+    "at least 5%",
+    "at least five percent",
+    "first year"
+   ]
+  },
+  {
+   "id": "H3F-009",
+   "lang": "en",
+   "category": "lease",
+   "source": "Either party may terminate this agreement by furnishing the other with at least forty-five (45) days' advance written notice.",
+   "mustKeep": [
+    [
+     "either",
+     "both",
+     "any one of",
+     "each"
+    ],
+    [
+     "45",
+     "forty-five"
+    ],
+    [
+     "at least",
+     "minimum",
+     "no less than",
+     "not less than",
+     "or more"
+    ],
+    [
+     "written",
+     "in writing"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could"
+    ]
+   ],
+   "mustNotSay": [
+    "only the landlord",
+    "at most",
+    "both parties must terminate"
+   ]
+  },
+  {
+   "id": "H3F-010",
+   "lang": "en",
+   "category": "contract",
+   "source": "This Agreement shall supersede all prior understandings, whether oral or written, between the parties with respect to the subject matter hereof.",
+   "mustKeep": [
+    [
+     "supersede",
+     "replace",
+     "take the place",
+     "takes the place",
+     "override",
+     "cancel"
+    ],
+    [
+     "oral",
+     "spoken",
+     "verbal",
+     "said"
+    ],
+    [
+     "written",
+     "in writing",
+     "wrote"
+    ],
+    [
+     "all ",
+     "every",
+     "any "
+    ]
+   ],
+   "mustNotSay": [
+    "in addition to all prior",
+    "only oral",
+    "does not replace"
+   ]
+  },
+  {
+   "id": "H3F-011",
+   "lang": "en",
+   "category": "contract",
+   "source": "Neither party shall be held liable for any delay in performance attributable to circumstances beyond its reasonable control.",
+   "mustKeep": [
+    [
+     "neither",
+     "no party",
+     "not ",
+     "no side",
+     "nobody",
+     "no one"
+    ],
+    [
+     "delay",
+     "late",
+     "slow"
+    ],
+    [
+     "beyond",
+     "outside",
+     "cannot control",
+     "can't control",
+     "not in"
+    ]
+   ],
+   "mustNotSay": [
+    "both parties are liable",
+    "within its reasonable control",
+    "each party is liable"
+   ]
+  },
+  {
+   "id": "H3F-012",
+   "lang": "en",
+   "category": "contract",
+   "source": "The Contractor shall indemnify the Client against all claims arising from the negligence of the Contractor's personnel.",
+   "mustKeep": [
+    [
+     "contractor"
+    ],
+    [
+     "client",
+     "customer"
+    ],
+    [
+     "negligen",
+     "careless",
+     "not being careful",
+     "lack of care"
+    ],
+    [
+     "claim",
+     "demand",
+     "lawsuit"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "client shall indemnify",
+    "client must",
+    "negligence of the client"
+   ]
+  },
+  {
+   "id": "H3F-013",
+   "lang": "en",
+   "category": "contract",
+   "source": "Any amendment to this contract shall be deemed void unless it is reduced to writing and signed by both parties.",
+   "mustKeep": [
+    [
+     "unless",
+     "only if",
+     "only when",
+     "if it is not",
+     "if it isn't",
+     "except"
+    ],
+    [
+     "writ",
+     "wrote"
+    ],
+    [
+     "sign"
+    ],
+    [
+     "both"
+    ]
+   ],
+   "mustNotSay": [
+    "either party",
+    "signed by one",
+    "is valid even if"
+   ]
+  },
+  {
+   "id": "H3F-014",
+   "lang": "en",
+   "category": "contract",
+   "source": "Notwithstanding the foregoing, the Supplier may withhold delivery until such time as the overdue invoices have been settled in full.",
+   "mustKeep": [
+    [
+     "supplier",
+     "seller"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could",
+     "hold back",
+     "keep back"
+    ],
+    [
+     "until"
+    ],
+    [
+     "in full",
+     "fully",
+     "completely",
+     "all "
+    ],
+    [
+     "overdue",
+     "late",
+     "past due",
+     "unpaid"
+    ]
+   ],
+   "mustNotSay": [
+    "supplier must deliver",
+    "settled in part",
+    "may withhold payment"
+   ]
+  },
+  {
+   "id": "H3F-015",
+   "lang": "en",
+   "category": "government notice",
+   "source": "Applicants who fail to claim their certificates within ninety (90) calendar days shall be required to submit a new application.",
+   "mustKeep": [
+    [
+     "90",
+     "ninety"
+    ],
+    [
+     "days"
+    ],
+    [
+     "new application",
+     "apply again",
+     "reapply",
+     "re-apply",
+     "apply anew"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "working days",
+    "need not",
+    "not required"
+   ]
+  },
+  {
+   "id": "H3F-016",
+   "lang": "en",
+   "category": "government notice",
+   "source": "Pursuant to Municipal Ordinance No. 118, the burning of household refuse is strictly prohibited within residential zones.",
+   "mustKeep": [
+    [
+     "118"
+    ],
+    [
+     "burn"
+    ],
+    [
+     "prohibited",
+     "not allowed",
+     "banned",
+     "forbidden",
+     "must not",
+     "not permitted",
+     "cannot",
+     "may not",
+     "do not",
+     "against"
+    ],
+    [
+     "residential",
+     "home",
+     "where people live",
+     "housing"
+    ]
+   ],
+   "mustNotSay": [
+    "is permitted within",
+    "is allowed in",
+    "commercial zones"
+   ]
+  },
+  {
+   "id": "H3F-017",
+   "lang": "en",
+   "category": "government notice",
+   "source": "The public is hereby advised that the Civil Registry Office will be closed from 3 to 7 March and will resume operations on 10 March.",
+   "mustKeep": [
+    [
+     "3 to 7 march",
+     "3 and 7 march",
+     "march 3 to 7",
+     "3 march to 7 march",
+     "3 through 7 march"
+    ],
+    [
+     "10 march",
+     "march 10"
+    ],
+    [
+     "closed",
+     "not open",
+     "shut"
+    ],
+    [
+     "resume",
+     "open",
+     "start",
+     "restart",
+     "begin again",
+     "back"
+    ]
+   ],
+   "mustNotSay": [
+    "closed on 10 march",
+    "reopen on 7 march",
+    "will be open from 3"
+   ]
+  },
+  {
+   "id": "H3F-018",
+   "lang": "en",
+   "category": "government notice",
+   "source": "Property owners whose assessments remain unpaid as of 30 June shall be liable for a surcharge of 2% per month, not to exceed 36 months.",
+   "mustKeep": [
+    [
+     "30 june",
+     "june 30"
+    ],
+    [
+     "2%",
+     "two percent"
+    ],
+    [
+     "per month",
+     "a month",
+     "every month",
+     "each month",
+     "monthly"
+    ],
+    [
+     "36"
+    ]
+   ],
+   "mustNotSay": [
+    "2% per year",
+    "at least 36",
+    "30 july"
+   ]
+  },
+  {
+   "id": "H3F-019",
+   "lang": "en",
+   "category": "government notice",
+   "source": "Residents who were not enumerated during the census period may coordinate with the nearest field office to ensure their inclusion.",
+   "mustKeep": [
+    [
+     "resident",
+     "people who live",
+     "people living"
+    ],
+    [
+     "not ",
+     "no ",
+     "cannot",
+     "can't",
+     "n't",
+     "never",
+     "without",
+     "neither",
+     "nobody",
+     "no one"
+    ],
+    [
+     "nearest",
+     "closest"
+    ],
+    [
+     "office"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could",
+     "contact"
+    ]
+   ],
+   "mustNotSay": [
+    "residents must coordinate",
+    "who were counted",
+    "will be excluded"
+   ]
+  },
+  {
+   "id": "H3F-020",
+   "lang": "en",
+   "category": "government notice",
+   "source": "The agency shall act on complete applications within seven working days from receipt thereof, excluding weekends and public holidays.",
+   "mustKeep": [
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "working days",
+     "business days",
+     "work days"
+    ],
+    [
+     "complete"
+    ],
+    [
+     "excluding",
+     "not counting",
+     "except",
+     "not including",
+     "leaving out",
+     "without"
+    ],
+    [
+     "receipt",
+     "receiv",
+     "get",
+     "got"
+    ]
+   ],
+   "mustNotSay": [
+    "seven calendar days",
+    "including weekends and public holidays too",
+    "incomplete applications"
+   ]
+  },
+  {
+   "id": "H3F-021",
+   "lang": "en",
+   "category": "school rules",
+   "source": "Students who incur more than ten unexcused absences in a semester shall be dropped from the class roll.",
+   "mustKeep": [
+    [
+     "more than",
+     "over ",
+     "above"
+    ],
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "unexcused",
+     "without a valid",
+     "without an excuse",
+     "not excused",
+     "without permission"
+    ],
+    [
+     "semester",
+     "term"
+    ],
+    [
+     "dropped",
+     "removed",
+     "taken off"
+    ]
+   ],
+   "mustNotSay": [
+    "fewer than ten",
+    "ten excused",
+    "may choose to drop"
+   ]
+  },
+  {
+   "id": "H3F-022",
+   "lang": "en",
+   "category": "school rules",
+   "source": "Parents are requested to notify the class adviser, in writing, of any medication that a pupil must take during school hours.",
+   "mustKeep": [
+    [
+     "parent",
+     "guardian"
+    ],
+    [
+     "writing",
+     "written",
+     "write"
+    ],
+    [
+     "medic",
+     "drug",
+     "pills"
+    ],
+    [
+     "adviser",
+     "advisor",
+     "teacher"
+    ],
+    [
+     "school hours",
+     "school time",
+     "at school",
+     "school day",
+     "hours of school"
+    ]
+   ],
+   "mustNotSay": [
+    "after school hours",
+    "pupils must notify",
+    "by phone"
+   ]
+  },
+  {
+   "id": "H3F-023",
+   "lang": "en",
+   "category": "school rules",
+   "source": "The use of mobile devices during examinations is prohibited except where expressly authorized by the invigilator.",
+   "mustKeep": [
+    [
+     "mobile",
+     "phone",
+     "cell"
+    ],
+    [
+     "exam",
+     "test"
+    ],
+    [
+     "except",
+     "unless",
+     "only if",
+     "only when",
+     "other than"
+    ],
+    [
+     "invigilator",
+     "supervisor",
+     "proctor",
+     "person watching",
+     "examiner",
+     "teacher"
+    ]
+   ],
+   "mustNotSay": [
+    "devices are allowed during exam",
+    "authorized by the student",
+    "is encouraged"
+   ]
+  },
+  {
+   "id": "H3F-024",
+   "lang": "en",
+   "category": "school rules",
+   "source": "A student who commences the program after the third week shall be ineligible for a refund of tuition.",
+   "mustKeep": [
+    [
+     "after the third week",
+     "after the 3rd week",
+     "after week three",
+     "after week 3",
+     "after the third"
+    ],
+    [
+     "ineligible",
+     "not eligible",
+     "cannot",
+     "not qualif",
+     "no refund",
+     "not get",
+     "can't",
+     "not be able",
+     "not entitled",
+     "unable"
+    ],
+    [
+     "refund",
+     "money back",
+     "paid back"
+    ]
+   ],
+   "mustNotSay": [
+    "before the third week",
+    "shall be eligible for",
+    "will get a refund"
+   ]
+  },
+  {
+   "id": "H3F-025",
+   "lang": "en",
+   "category": "school rules",
+   "source": "Scholars must maintain a general average of no less than 85 percent and must not receive a failing grade in any subject.",
+   "mustKeep": [
+    [
+     "85"
+    ],
+    [
+     "no less than",
+     "at least",
+     "or higher",
+     "not less than",
+     "minimum",
+     "or above",
+     "not lower than"
+    ],
+    [
+     "not ",
+     "no ",
+     "never",
+     "without"
+    ],
+    [
+     "fail"
+    ],
+    [
+     "any ",
+     "every",
+     "all "
+    ]
+   ],
+   "mustNotSay": [
+    "no more than 85",
+    "at most 85",
+    "may receive a failing"
+   ]
+  },
+  {
+   "id": "H3F-026",
+   "lang": "en",
+   "category": "school rules",
+   "source": "Library materials that are lost or irreparably damaged shall be replaced by the borrower with an identical title or its monetary equivalent.",
+   "mustKeep": [
+    [
+     "lost",
+     "lose",
+     "missing"
+    ],
+    [
+     "damaged",
+     "broken"
+    ],
+    [
+     "replace"
+    ],
+    [
+     "borrower",
+     "person who borrowed",
+     "you",
+     "whoever borrowed"
+    ],
+    [
+     " or "
+    ]
+   ],
+   "mustNotSay": [
+    "the library shall replace",
+    "need not be replaced",
+    "lost and damaged"
+   ]
+  },
+  {
+   "id": "H3F-027",
+   "lang": "en",
+   "category": "work rules",
+   "source": "Employees are entitled to five days of paid bereavement leave upon the death of an immediate family member.",
+   "mustKeep": [
+    [
+     "five",
+     "5"
+    ],
+    [
+     "paid"
+    ],
+    [
+     "death",
+     "dies",
+     "died",
+     "passed away",
+     "passes away",
+     "loss"
+    ],
+    [
+     "family",
+     "relative"
+    ],
+    [
+     "employee",
+     "worker",
+     "staff",
+     "you"
+    ]
+   ],
+   "mustNotSay": [
+    "unpaid",
+    "any friend",
+    "not entitled"
+   ]
+  },
+  {
+   "id": "H3F-028",
+   "lang": "en",
+   "category": "work rules",
+   "source": "Overtime work must be approved in advance by the department head; unauthorized overtime will not be compensated.",
+   "mustKeep": [
+    [
+     "approved",
+     "approval",
+     "permission",
+     "agreed",
+     "allowed"
+    ],
+    [
+     "in advance",
+     "before",
+     "ahead",
+     "beforehand",
+     "first"
+    ],
+    [
+     "head",
+     "manager",
+     "boss"
+    ],
+    [
+     "not ",
+     "no ",
+     "cannot",
+     "can't",
+     "n't",
+     "never",
+     "without",
+     "neither",
+     "nobody",
+     "no one",
+     "unpaid"
+    ],
+    [
+     "overtime",
+     "extra hours",
+     "extra work"
+    ]
+   ],
+   "mustNotSay": [
+    "approved afterwards",
+    "will be paid even",
+    "approved by the employee"
+   ]
+  },
+  {
+   "id": "H3F-029",
+   "lang": "en",
+   "category": "work rules",
+   "source": "Any personnel found to have falsified attendance records shall be subject to disciplinary action, up to and including dismissal.",
+   "mustKeep": [
+    [
+     "falsif",
+     "fake",
+     "false",
+     "lied",
+     "untrue"
+    ],
+    [
+     "attendance",
+     "time record"
+    ],
+    [
+     "up to",
+     "including",
+     "even",
+     "as far as"
+    ],
+    [
+     "dismiss",
+     "fired",
+     "termina",
+     "losing",
+     "lose",
+     "removed",
+     "removal"
+    ]
+   ],
+   "mustNotSay": [
+    "shall always be dismissed",
+    "excluding dismissal",
+    "not including dismissal"
+   ]
+  },
+  {
+   "id": "H3F-030",
+   "lang": "en",
+   "category": "work rules",
+   "source": "The probationary period shall not exceed six months, during which the employer may terminate the engagement for just cause.",
+   "mustKeep": [
+    [
+     "six",
+     "6"
+    ],
+    [
+     "not exceed",
+     "not be more",
+     "no more",
+     "at most",
+     "not go over",
+     "up to",
+     "not last",
+     "no longer",
+     "not be longer",
+     "maximum"
+    ],
+    [
+     "employer",
+     "company",
+     "boss",
+     "we "
+    ],
+    [
+     "cause",
+     "reason"
+    ]
+   ],
+   "mustNotSay": [
+    "at least six months",
+    "without cause",
+    "employee must terminate"
+   ]
+  },
+  {
+   "id": "H3F-031",
+   "lang": "en",
+   "category": "work rules",
+   "source": "Employees shall refrain from disclosing confidential client information to third parties, even after the cessation of their employment.",
+   "mustKeep": [
+    [
+     "confidential",
+     "private",
+     "secret"
+    ],
+    [
+     "client",
+     "customer"
+    ],
+    [
+     "after",
+     "once",
+     "when"
+    ],
+    [
+     "refrain",
+     "not ",
+     "never",
+     "avoid",
+     "keep",
+     "stop"
+    ],
+    [
+     "third part",
+     "other people",
+     "outsider",
+     "others",
+     "anyone else",
+     "outside"
+    ]
+   ],
+   "mustNotSay": [
+    "until their employment ends",
+    "may disclose",
+    "only while employed"
+   ]
+  },
+  {
+   "id": "H3F-032",
+   "lang": "en",
+   "category": "work rules",
+   "source": "Requests for shift changes shall be submitted no fewer than three days beforehand and are subject to the supervisor's approval.",
+   "mustKeep": [
+    [
+     "three",
+     "3"
+    ],
+    [
+     "no fewer than",
+     "at least",
+     "not less than",
+     "minimum",
+     "not fewer than",
+     "or more"
+    ],
+    [
+     "before",
+     "in advance",
+     "ahead"
+    ],
+    [
+     "approv",
+     "agree",
+     "permission",
+     "say yes"
+    ],
+    [
+     "shift"
+    ]
+   ],
+   "mustNotSay": [
+    "no more than three",
+    "at most three",
+    "approval is not needed"
+   ]
+  },
+  {
+   "id": "H3F-033",
+   "lang": "en",
+   "category": "insurance",
+   "source": "The Insurer shall not be liable for loss or damage caused directly or indirectly by wear and tear, rust, or gradual deterioration.",
+   "mustKeep": [
+    [
+     "insurer",
+     "insurance company",
+     "we ",
+     "company"
+    ],
+    [
+     "not ",
+     "no ",
+     "cannot",
+     "can't",
+     "n't",
+     "never",
+     "without",
+     "neither",
+     "nobody",
+     "no one"
+    ],
+    [
+     "rust"
+    ],
+    [
+     "loss",
+     "damage"
+    ],
+    [
+     "directly or indirectly",
+     "direct or indirect",
+     "in any way"
+    ]
+   ],
+   "mustNotSay": [
+    "shall be liable",
+    "will cover rust",
+    "directly only"
+   ]
+  },
+  {
+   "id": "H3F-034",
+   "lang": "en",
+   "category": "insurance",
+   "source": "Claims must be lodged within 14 days of the occurrence, accompanied by a police report where theft is alleged.",
+   "mustKeep": [
+    [
+     "14",
+     "fourteen"
+    ],
+    [
+     "police"
+    ],
+    [
+     "theft",
+     "stole",
+     "stolen",
+     "steal"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ],
+    [
+     "claim"
+    ]
+   ],
+   "mustNotSay": [
+    "14 months",
+    "where no theft",
+    "police report is optional"
+   ]
+  },
+  {
+   "id": "H3F-035",
+   "lang": "en",
+   "category": "insurance",
+   "source": "Coverage shall lapse if the premium remains unpaid at the conclusion of the 31-day grace period.",
+   "mustKeep": [
+    [
+     "31"
+    ],
+    [
+     "unpaid",
+     "not paid",
+     "not been paid",
+     "haven't paid",
+     "have not paid",
+     "still owe"
+    ],
+    [
+     "if ",
+     "in the event",
+     "should ",
+     "when ",
+     "where ",
+     "in case",
+     "provided",
+     "on condition",
+     "as long as",
+     "whenever",
+     "once "
+    ],
+    [
+     "lapse",
+     "end",
+     "stop",
+     "expire",
+     "cancel"
+    ]
+   ],
+   "mustNotSay": [
+    "coverage will continue",
+    "shall not lapse",
+    "31 months"
+   ]
+  },
+  {
+   "id": "H3F-036",
+   "lang": "en",
+   "category": "insurance",
+   "source": "The beneficiary may elect to receive the proceeds either in a lump sum or in monthly installments over ten years.",
+   "mustKeep": [
+    [
+     "beneficiary",
+     "person who",
+     "receiver",
+     "you"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could",
+     "choose"
+    ],
+    [
+     "lump sum",
+     "one payment",
+     "all at once",
+     "single payment",
+     "one time",
+     "one go"
+    ],
+    [
+     " or "
+    ],
+    [
+     "ten years",
+     "10 years"
+    ],
+    [
+     "month"
+    ]
+   ],
+   "mustNotSay": [
+    "must receive the proceeds in",
+    "over ten months",
+    "the insurer may elect"
+   ]
+  },
+  {
+   "id": "H3F-037",
+   "lang": "en",
+   "category": "insurance",
+   "source": "Pre-existing conditions not disclosed at the time of application shall constitute grounds for denial of benefits.",
+   "mustKeep": [
+    [
+     "not disclosed",
+     "undisclosed",
+     "not declared",
+     "not told",
+     "did not tell",
+     "not mention",
+     "not reveal",
+     "didn't tell",
+     "not shared",
+     "not say",
+     "not made known"
+    ],
+    [
+     "apply",
+     "applied",
+     "application"
+    ],
+    [
+     "denial",
+     "deny",
+     "refus",
+     "denied",
+     "reject",
+     "turn down",
+     "not giving"
+    ]
+   ],
+   "mustNotSay": [
+    "even if disclosed",
+    "shall be covered",
+    "conditions that were disclosed"
+   ]
+  },
+  {
+   "id": "H3F-038",
+   "lang": "en",
+   "category": "insurance",
+   "source": "A deductible of $250 applies to each claim, regardless of the number of persons insured under the policy.",
+   "mustKeep": [
+    [
+     "250"
+    ],
+    [
+     "each",
+     "every",
+     "per "
+    ],
+    [
+     "regardless",
+     "no matter",
+     "whatever",
+     "however many",
+     "even if",
+     "does not matter",
+     "doesn't matter"
+    ],
+    [
+     "claim"
+    ]
+   ],
+   "mustNotSay": [
+    "each person",
+    "250 per year",
+    "multiplied by the number"
+   ]
+  },
+  {
+   "id": "H3F-039",
+   "lang": "en",
+   "category": "health",
+   "source": "Patients are instructed to abstain from food for at least eight hours prior to the procedure; however, clear water is permitted.",
+   "mustKeep": [
+    [
+     "eight",
+     "8"
+    ],
+    [
+     "at least",
+     "minimum",
+     "or more",
+     "not less than"
+    ],
+    [
+     "before",
+     "prior",
+     "ahead"
+    ],
+    [
+     "water"
+    ],
+    [
+     "not ",
+     "abstain",
+     "avoid",
+     "stop",
+     "no food",
+     "fast",
+     "without",
+     "refrain"
+    ]
+   ],
+   "mustNotSay": [
+    "after the procedure",
+    "water is not",
+    "at most eight"
+   ]
+  },
+  {
+   "id": "H3F-040",
+   "lang": "en",
+   "category": "health",
+   "source": "Discontinue use of this medication immediately and consult a physician if symptoms persist for more than three days.",
+   "mustKeep": [
+    [
+     "three",
+     "3"
+    ],
+    [
+     "more than",
+     "over",
+     "longer than",
+     "beyond"
+    ],
+    [
+     "stop",
+     "discontinue",
+     "quit",
+     "do not use",
+     "don't use",
+     "do not continue"
+    ],
+    [
+     "doctor",
+     "physician",
+     "medical"
+    ],
+    [
+     "if ",
+     "in the event",
+     "should ",
+     "when ",
+     "where ",
+     "in case",
+     "provided",
+     "on condition",
+     "as long as",
+     "whenever",
+     "once "
+    ]
+   ],
+   "mustNotSay": [
+    "no need to stop",
+    "less than three",
+    "without consulting"
+   ]
+  },
+  {
+   "id": "H3F-041",
+   "lang": "en",
+   "category": "health",
+   "source": "This product is contraindicated in individuals with severe hepatic impairment and should not be administered to children under 12.",
+   "mustKeep": [
+    [
+     "12",
+     "twelve"
+    ],
+    [
+     "under",
+     "below",
+     "younger",
+     "less than"
+    ],
+    [
+     "liver",
+     "hepatic"
+    ],
+    [
+     "severe",
+     "serious",
+     "bad "
+    ],
+    [
+     "not ",
+     "no ",
+     "cannot",
+     "can't",
+     "n't",
+     "never",
+     "without",
+     "neither",
+     "nobody",
+     "no one"
+    ],
+    [
+     "child",
+     "kid"
+    ]
+   ],
+   "mustNotSay": [
+    "children over 12",
+    "is safe for",
+    "mild"
+   ]
+  },
+  {
+   "id": "H3F-042",
+   "lang": "en",
+   "category": "health",
+   "source": "Visitors exhibiting respiratory symptoms shall be denied entry to the neonatal ward.",
+   "mustKeep": [
+    [
+     "visitor",
+     "visit",
+     "guest"
+    ],
+    [
+     "respiratory",
+     "breathing",
+     "cough"
+    ],
+    [
+     "denied",
+     "not ",
+     "refused",
+     "cannot",
+     "can't",
+     "kept out",
+     "no "
+    ],
+    [
+     "neonatal",
+     "newborn",
+     "baby",
+     "babies"
+    ]
+   ],
+   "mustNotSay": [
+    "shall be allowed entry",
+    "patients shall be denied",
+    "welcome to enter"
+   ]
+  },
+  {
+   "id": "H3F-043",
+   "lang": "en",
+   "category": "health",
+   "source": "Informed consent must be obtained from the patient, or from a legal guardian where the patient is a minor, before treatment commences.",
+   "mustKeep": [
+    [
+     "consent",
+     "permission",
+     "agree"
+    ],
+    [
+     "guardian"
+    ],
+    [
+     "minor",
+     "under 18",
+     "child",
+     "not an adult",
+     "under age",
+     "underage"
+    ],
+    [
+     "before",
+     "prior"
+    ],
+    [
+     "treatment",
+     "care"
+    ]
+   ],
+   "mustNotSay": [
+    "after treatment",
+    "consent is not needed",
+    "only from the guardian"
+   ]
+  },
+  {
+   "id": "H3F-044",
+   "lang": "en",
+   "category": "health",
+   "source": "Unused vaccines shall be discarded six hours after the vial has been opened.",
+   "mustKeep": [
+    [
+     "six",
+     "6"
+    ],
+    [
+     "after",
+     "once",
+     "since",
+     "later"
+    ],
+    [
+     "opened",
+     "open",
+     "opening"
+    ],
+    [
+     "discard",
+     "throw",
+     "dispose",
+     "get rid",
+     "thrown"
+    ]
+   ],
+   "mustNotSay": [
+    "six days",
+    "kept for later",
+    "six hours before"
+   ]
+  },
+  {
+   "id": "H3F-045",
+   "lang": "en",
+   "category": "bills",
+   "source": "Please disregard this notice if payment has already been made.",
+   "mustKeep": [
+    [
+     "disregard",
+     "ignore",
+     "pay no attention",
+     "forget",
+     "skip",
+     "no need"
+    ],
+    [
+     "already"
+    ],
+    [
+     "if ",
+     "in the event",
+     "should ",
+     "when ",
+     "where ",
+     "in case",
+     "provided",
+     "on condition",
+     "as long as",
+     "whenever",
+     "once "
+    ],
+    [
+     "pay",
+     "paid"
+    ]
+   ],
+   "mustNotSay": [
+    "do not ignore",
+    "if payment has not",
+    "if you have not paid"
+   ]
+  },
+  {
+   "id": "H3F-046",
+   "lang": "en",
+   "category": "bills",
+   "source": "A reconnection fee of $35 will be levied on accounts disconnected for non-payment.",
+   "mustKeep": [
+    [
+     "35"
+    ],
+    [
+     "reconnect",
+     "connect"
+    ],
+    [
+     "disconnected",
+     "cut off",
+     "cut",
+     "shut off",
+     "turned off"
+    ],
+    [
+     "non-payment",
+     "not paid",
+     "not paying",
+     "unpaid",
+     "nonpayment",
+     "didn't pay",
+     "did not pay"
+    ]
+   ],
+   "mustNotSay": [
+    "waived",
+    "35%",
+    "every month"
+   ]
+  },
+  {
+   "id": "H3F-047",
+   "lang": "en",
+   "category": "bills",
+   "source": "Disputes concerning billed consumption must be raised within 20 days of the statement date, failing which the amount shall be deemed correct.",
+   "mustKeep": [
+    [
+     "20",
+     "twenty"
+    ],
+    [
+     "within",
+     "in the"
+    ],
+    [
+     "statement",
+     "bill"
+    ],
+    [
+     "correct",
+     "right",
+     "accurate",
+     "true",
+     "accepted"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "shall be deemed incorrect",
+    "20 days before",
+    "need not be raised"
+   ]
+  },
+  {
+   "id": "H3F-048",
+   "lang": "en",
+   "category": "bills",
+   "source": "The meter reading was estimated because our personnel were unable to gain access to the premises on 12 August.",
+   "mustKeep": [
+    [
+     "estimat",
+     "guess",
+     "approximate"
+    ],
+    [
+     "12 august",
+     "august 12"
+    ],
+    [
+     "unable",
+     "could not",
+     "not able",
+     "couldn't",
+     "cannot",
+     "not get",
+     "no access"
+    ],
+    [
+     "meter"
+    ]
+   ],
+   "mustNotSay": [
+    "our staff were able",
+    "actual reading was taken",
+    "12 april"
+   ]
+  },
+  {
+   "id": "H3F-049",
+   "lang": "en",
+   "category": "bills",
+   "source": "Customers enrolled in paperless billing shall receive a rebate of $1.50 per billing cycle, provided that the account is in good standing.",
+   "mustKeep": [
+    [
+     "1.50"
+    ],
+    [
+     "provided",
+     "if ",
+     "as long as",
+     "on condition",
+     "only when"
+    ],
+    [
+     "paperless",
+     "electronic",
+     "online",
+     "email"
+    ],
+    [
+     "per ",
+     "each",
+     "every"
+    ]
+   ],
+   "mustNotSay": [
+    "charge of $1.50",
+    "even if the account is not",
+    "customers without paperless"
+   ]
+  },
+  {
+   "id": "H3F-050",
+   "lang": "en",
+   "category": "bills",
+   "source": "Partial payments will be accepted but will not prevent the disconnection of service.",
+   "mustKeep": [
+    [
+     "partial",
+     "part ",
+     "some of",
+     "less than the full"
+    ],
+    [
+     "accept",
+     "take"
+    ],
+    [
+     "not ",
+     "no ",
+     "cannot",
+     "can't",
+     "n't",
+     "never",
+     "without",
+     "neither",
+     "nobody",
+     "no one"
+    ],
+    [
+     "disconnect",
+     "cut",
+     "shut",
+     "turn"
+    ]
+   ],
+   "mustNotSay": [
+    "will not be accepted",
+    "will prevent the",
+    "full payments will not"
+   ]
+  },
+  {
+   "id": "H3F-051",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "We may modify these terms at our sole discretion, and your continued use of the service constitutes acceptance of the revised terms.",
+   "mustKeep": [
+    [
+     "we "
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could"
+    ],
+    [
+     "continue",
+     "keep",
+     "still",
+     "go on",
+     "ongoing"
+    ],
+    [
+     "accept",
+     "agree"
+    ],
+    [
+     "use",
+     "using"
+    ]
+   ],
+   "mustNotSay": [
+    "you may modify",
+    "we must modify",
+    "does not mean you agree",
+    "we may not"
+   ]
+  },
+  {
+   "id": "H3F-052",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "Items purchased at a discount are non-refundable but may be exchanged within seven days upon presentation of the original receipt.",
+   "mustKeep": [
+    [
+     "non-refundable",
+     "not refundable",
+     "no refund",
+     "cannot be refunded",
+     "not be refunded",
+     "not get your money",
+     "can't be refunded",
+     "cannot get"
+    ],
+    [
+     "exchange",
+     "swap",
+     "change"
+    ],
+    [
+     "seven",
+     "7"
+    ],
+    [
+     "receipt"
+    ]
+   ],
+   "mustNotSay": [
+    "copy of the receipt",
+    "may be refunded",
+    "cannot be exchanged"
+   ]
+  },
+  {
+   "id": "H3F-053",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "Your subscription will be automatically renewed for successive 12-month periods unless cancelled at least 48 hours before the renewal date.",
+   "mustKeep": [
+    [
+     "12"
+    ],
+    [
+     "48"
+    ],
+    [
+     "unless",
+     "except if",
+     "if you do not",
+     "if you don't",
+     "until you"
+    ],
+    [
+     "at least",
+     "minimum",
+     "no less than",
+     "not less than",
+     "or more"
+    ],
+    [
+     "before",
+     "prior"
+    ],
+    [
+     "automatic",
+     "by itself",
+     "on its own"
+    ]
+   ],
+   "mustNotSay": [
+    "48 hours after",
+    "will not be renewed unless",
+    "48 days"
+   ]
+  },
+  {
+   "id": "H3F-054",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "The warranty is rendered void if the product has been tampered with or repaired by an unauthorized technician.",
+   "mustKeep": [
+    [
+     "warranty",
+     "guarantee"
+    ],
+    [
+     "if ",
+     "when",
+     "once"
+    ],
+    [
+     "tamper",
+     "altered",
+     "changed",
+     "interfered",
+     "opened"
+    ],
+    [
+     "unauthorized",
+     "not authorized",
+     "not approved",
+     "unapproved",
+     "not allowed",
+     "without permission"
+    ],
+    [
+     " or "
+    ]
+   ],
+   "mustNotSay": [
+    "warranty remains valid",
+    "by an approved technician",
+    "tampered with and repaired"
+   ]
+  },
+  {
+   "id": "H3F-055",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "Gift vouchers are not redeemable for cash and must be utilized within one year of issuance.",
+   "mustKeep": [
+    [
+     "not ",
+     "cannot",
+     "no "
+    ],
+    [
+     "cash",
+     "money"
+    ],
+    [
+     "one year",
+     "1 year",
+     "12 months",
+     "a year"
+    ],
+    [
+     "within",
+     "in ",
+     "before"
+    ],
+    [
+     "voucher",
+     "card",
+     "certificate"
+    ]
+   ],
+   "mustNotSay": [
+    "are redeemable for cash",
+    "exchanged for cash at any",
+    "two years"
+   ]
+  },
+  {
+   "id": "H3F-056",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "Delivery dates are indicative only, and the seller assumes no responsibility for delays occasioned by adverse weather.",
+   "mustKeep": [
+    [
+     "indicative",
+     "estimate",
+     "guide",
+     "approximate",
+     "rough",
+     "guess",
+     "not exact",
+     "not fixed"
+    ],
+    [
+     "seller",
+     "store",
+     "shop",
+     "we "
+    ],
+    [
+     "no ",
+     "not ",
+     "n't"
+    ],
+    [
+     "weather"
+    ],
+    [
+     "delay",
+     "late"
+    ]
+   ],
+   "mustNotSay": [
+    "dates are guaranteed",
+    "the buyer assumes",
+    "seller is responsible for delays"
+   ]
+  },
+  {
+   "id": "H3F-057",
+   "lang": "en",
+   "category": "consumer terms",
+   "source": "We do not sell your personal information; however, we may share it with service providers who assist us in fulfilling your orders.",
+   "mustKeep": [
+    [
+     "not ",
+     "never",
+     "n't"
+    ],
+    [
+     "sell"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could",
+     "might"
+    ],
+    [
+     "share",
+     "give",
+     "pass"
+    ],
+    [
+     "order"
+    ]
+   ],
+   "mustNotSay": [
+    "we may sell",
+    "we never share",
+    "we do not share"
+   ]
+  },
+  {
+   "id": "H3F-058",
+   "lang": "en",
+   "category": "permits",
+   "source": "No person shall operate a food stall without first securing a sanitary permit from the City Health Office.",
+   "mustKeep": [
+    [
+     "no person",
+     "nobody",
+     "no one",
+     "not ",
+     "anyone",
+     "everyone",
+     "you"
+    ],
+    [
+     "without",
+     "before",
+     "unless",
+     "must"
+    ],
+    [
+     "permit"
+    ],
+    [
+     "city health"
+    ],
+    [
+     "food"
+    ]
+   ],
+   "mustNotSay": [
+    "permit is not needed",
+    "after opening",
+    "anyone may operate a food stall without"
+   ]
+  },
+  {
+   "id": "H3F-059",
+   "lang": "en",
+   "category": "permits",
+   "source": "The building permit becomes null and void if construction does not commence within one year from its issuance.",
+   "mustKeep": [
+    [
+     "one year",
+     "1 year",
+     "12 months",
+     "a year"
+    ],
+    [
+     "not ",
+     "n't"
+    ],
+    [
+     "void",
+     "invalid",
+     "not valid",
+     "no longer valid",
+     "cancel",
+     "expire",
+     "useless"
+    ],
+    [
+     "if ",
+     "when",
+     "unless"
+    ],
+    [
+     "begin",
+     "start",
+     "commence"
+    ]
+   ],
+   "mustNotSay": [
+    "remains valid if",
+    "two years",
+    "construction is not finished"
+   ]
+  },
+  {
+   "id": "H3F-060",
+   "lang": "en",
+   "category": "permits",
+   "source": "Vendors shall display their permit in a conspicuous location throughout the duration of the event.",
+   "mustKeep": [
+    [
+     "vendor",
+     "seller"
+    ],
+    [
+     "display",
+     "show",
+     "put up",
+     "post",
+     "hang"
+    ],
+    [
+     "permit"
+    ],
+    [
+     "event"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "need not display",
+    "before the event only",
+    "hidden"
+   ]
+  },
+  {
+   "id": "H3F-061",
+   "lang": "en",
+   "category": "permits",
+   "source": "Applications lacking the requisite signatures will be returned unprocessed, and the filing fee will be forfeited.",
+   "mustKeep": [
+    [
+     "sign"
+    ],
+    [
+     "returned",
+     "sent back",
+     "given back",
+     "send back",
+     "return"
+    ],
+    [
+     "not ",
+     "unprocessed",
+     "without"
+    ],
+    [
+     "fee",
+     "payment"
+    ],
+    [
+     "forfeit",
+     "lose",
+     "lost",
+     "not be given back",
+     "not be returned",
+     "not get",
+     "kept",
+     "not be refunded",
+     "give up"
+    ]
+   ],
+   "mustNotSay": [
+    "fee will be refunded",
+    "will be processed anyway",
+    "fee will be returned"
+   ]
+  },
+  {
+   "id": "H3F-062",
+   "lang": "en",
+   "category": "permits",
+   "source": "Renewal applications received subsequent to 31 January will attract a 25% surcharge.",
+   "mustKeep": [
+    [
+     "31 january",
+     "january 31"
+    ],
+    [
+     "25%",
+     "25 percent"
+    ],
+    [
+     "after",
+     "subsequent",
+     "later than",
+     "past",
+     "beyond"
+    ],
+    [
+     "renew"
+    ]
+   ],
+   "mustNotSay": [
+    "before 31 january",
+    "25% discount",
+    "prior to 31"
+   ]
+  },
+  {
+   "id": "H3F-063",
+   "lang": "en",
+   "category": "benefits",
+   "source": "Recipients are obliged to report any change in household income within ten days of its occurrence.",
+   "mustKeep": [
+    [
+     "ten",
+     "10"
+    ],
+    [
+     "income",
+     "earn",
+     "money"
+    ],
+    [
+     "any ",
+     "every",
+     "each",
+     "all "
+    ],
+    [
+     "report",
+     "tell",
+     "inform",
+     "let us know",
+     "notify"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "may report if they wish",
+    "ten months",
+    "need not report"
+   ]
+  },
+  {
+   "id": "H3F-064",
+   "lang": "en",
+   "category": "benefits",
+   "source": "Benefits erroneously paid to a claimant are recoverable by the Department, irrespective of fault.",
+   "mustKeep": [
+    [
+     "error",
+     "erroneous",
+     "mistake",
+     "wrong",
+     "incorrect"
+    ],
+    [
+     "department"
+    ],
+    [
+     "recover",
+     "take back",
+     "get back",
+     "paid back",
+     "returned",
+     "claim back",
+     "be collected",
+     "repaid",
+     "taken back"
+    ],
+    [
+     "irrespective",
+     "regardless",
+     "no matter",
+     "whoever",
+     "even if",
+     "does not matter",
+     "doesn't matter",
+     "whether"
+    ]
+   ],
+   "mustNotSay": [
+    "only if the claimant is at fault",
+    "benefits correctly paid",
+    "cannot be recovered"
+   ]
+  },
+  {
+   "id": "H3F-065",
+   "lang": "en",
+   "category": "benefits",
+   "source": "An applicant whose claim has been denied may lodge an appeal within 15 working days of receiving the decision.",
+   "mustKeep": [
+    [
+     "15",
+     "fifteen"
+    ],
+    [
+     "working days",
+     "business days",
+     "work days"
+    ],
+    [
+     "appeal",
+     "ask for a review",
+     "challenge",
+     "ask us to look again",
+     "ask for another"
+    ],
+    [
+     "denied",
+     "refused",
+     "rejected",
+     "turned down",
+     "not approved",
+     "said no"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could"
+    ]
+   ],
+   "mustNotSay": [
+    "15 calendar days",
+    "whose claim was approved",
+    "must lodge an appeal"
+   ]
+  },
+  {
+   "id": "H3F-066",
+   "lang": "en",
+   "category": "benefits",
+   "source": "Senior citizens residing with their children are not thereby disqualified from receiving the monthly stipend of PHP 1,000.",
+   "mustKeep": [
+    [
+     "1,000"
+    ],
+    [
+     "not ",
+     "still",
+     "n't"
+    ],
+    [
+     "senior",
+     "older",
+     "elderly",
+     "old people"
+    ],
+    [
+     "month"
+    ],
+    [
+     "child"
+    ]
+   ],
+   "mustNotSay": [
+    "are disqualified",
+    "living alone only",
+    "stop receiving"
+   ]
+  },
+  {
+   "id": "H3F-067",
+   "lang": "en",
+   "category": "benefits",
+   "source": "Maternity benefits shall be payable only to members who have remitted at least three monthly contributions in the preceding twelve-month period.",
+   "mustKeep": [
+    [
+     "only"
+    ],
+    [
+     "at least",
+     "minimum",
+     "or more",
+     "no fewer",
+     "not less"
+    ],
+    [
+     "three",
+     "3"
+    ],
+    [
+     "twelve",
+     "12"
+    ],
+    [
+     "contribution",
+     "payment"
+    ],
+    [
+     "maternity",
+     "pregnan",
+     "birth"
+    ]
+   ],
+   "mustNotSay": [
+    "at most three",
+    "to all members",
+    "following twelve"
+   ]
+  },
+  {
+   "id": "H3F-068",
+   "lang": "en",
+   "category": "travel",
+   "source": "Passengers are advised to proceed to the boarding gate no later than 40 minutes prior to departure.",
+   "mustKeep": [
+    [
+     "40",
+     "forty"
+    ],
+    [
+     "no later than",
+     "by ",
+     "at least",
+     "not later than",
+     "latest"
+    ],
+    [
+     "before",
+     "prior",
+     "ahead"
+    ],
+    [
+     "gate"
+    ]
+   ],
+   "mustNotSay": [
+    "40 minutes after",
+    "up to 40 minutes late",
+    "not advised"
+   ]
+  },
+  {
+   "id": "H3F-069",
+   "lang": "en",
+   "category": "travel",
+   "source": "Travellers in possession of undeclared goods exceeding the duty-free allowance may be subject to seizure of such goods.",
+   "mustKeep": [
+    [
+     "undeclared",
+     "not declared",
+     "not told",
+     "did not declare",
+     "not reported",
+     "have not declared"
+    ],
+    [
+     "exceed",
+     "more than",
+     "over",
+     "above",
+     "beyond"
+    ],
+    [
+     "may ",
+     "might",
+     "could",
+     "can "
+    ],
+    [
+     "seiz",
+     "taken",
+     "take",
+     "confiscat"
+    ]
+   ],
+   "mustNotSay": [
+    "must be seized",
+    "will always be",
+    "properly declared goods",
+    "goods below"
+   ]
+  },
+  {
+   "id": "H3F-070",
+   "lang": "en",
+   "category": "travel",
+   "source": "The airline will provide overnight accommodation where a cancellation is attributable to the carrier, but not where it results from extreme weather.",
+   "mustKeep": [
+    [
+     "airline",
+     "carrier",
+     "we "
+    ],
+    [
+     "not ",
+     "n't",
+     "no "
+    ],
+    [
+     "weather"
+    ],
+    [
+     "cancel"
+    ],
+    [
+     "hotel",
+     "accommodation",
+     "place to stay",
+     "room",
+     "lodging",
+     "somewhere to"
+    ]
+   ],
+   "mustNotSay": [
+    "even in extreme weather",
+    "will not provide overnight accommodation where a cancellation is",
+    "passengers must provide"
+   ]
+  },
+  {
+   "id": "H3F-071",
+   "lang": "en",
+   "category": "travel",
+   "source": "Minors travelling unaccompanied must carry a notarized letter of consent from at least one parent.",
+   "mustKeep": [
+    [
+     "minor",
+     "under 18",
+     "child",
+     "not yet adult",
+     "underage"
+    ],
+    [
+     "alone",
+     "unaccompanied",
+     "without an adult",
+     "by themselves",
+     "without a parent",
+     "on their own"
+    ],
+    [
+     "notar"
+    ],
+    [
+     "at least one",
+     "one or both",
+     "one parent or",
+     "minimum of one"
+    ],
+    [
+     "parent"
+    ]
+   ],
+   "mustNotSay": [
+    "both parents must",
+    "letter is optional",
+    "minors travelling with"
+   ]
+  },
+  {
+   "id": "H3F-072",
+   "lang": "en",
+   "category": "travel",
+   "source": "Passports must be valid for no less than six months beyond the intended date of return.",
+   "mustKeep": [
+    [
+     "six",
+     "6"
+    ],
+    [
+     "no less than",
+     "at least",
+     "not less than",
+     "minimum",
+     "or more"
+    ],
+    [
+     "after",
+     "beyond",
+     "past"
+    ],
+    [
+     "return",
+     "come back",
+     "come home",
+     "coming back"
+    ],
+    [
+     "passport"
+    ]
+   ],
+   "mustNotSay": [
+    "before the date of return",
+    "at most six",
+    "date of departure"
+   ]
+  },
+  {
+   "id": "H3F-073",
+   "lang": "en",
+   "category": "housing",
+   "source": "Residents shall ensure that common hallways remain free of obstruction at all times.",
+   "mustKeep": [
+    [
+     "resident",
+     "you",
+     "people who live"
+    ],
+    [
+     "hallway",
+     "corridor",
+     "passage"
+    ],
+    [
+     "at all times",
+     "always",
+     "all the time",
+     "any time"
+    ],
+    [
+     "free",
+     "clear",
+     "not block",
+     "nothing",
+     "unblocked",
+     "open"
+    ]
+   ],
+   "mustNotSay": [
+    "free to block",
+    "at night only",
+    "some of the time"
+   ]
+  },
+  {
+   "id": "H3F-074",
+   "lang": "en",
+   "category": "housing",
+   "source": "Renovation works generating excessive noise are confined to the hours of 9 a.m. to 5 p.m., Monday through Friday.",
+   "mustKeep": [
+    [
+     "9 a.m",
+     "9 am",
+     "9am",
+     "9:00"
+    ],
+    [
+     "5 p.m",
+     "5 pm",
+     "5pm",
+     "5:00"
+    ],
+    [
+     "monday"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "nois",
+     "loud"
+    ],
+    [
+     "confined",
+     "only",
+     "limited",
+     "restricted"
+    ]
+   ],
+   "mustNotSay": [
+    "any time",
+    "saturday",
+    "before 9"
+   ]
+  },
+  {
+   "id": "H3F-075",
+   "lang": "en",
+   "category": "housing",
+   "source": "Monthly association dues that are not paid by the 10th shall accrue interest at 1.5% per month until fully settled.",
+   "mustKeep": [
+    [
+     "1.5%",
+     "1.5 percent"
+    ],
+    [
+     "10th",
+     "10"
+    ],
+    [
+     "until",
+     "till"
+    ],
+    [
+     "not ",
+     "unpaid",
+     "n't"
+    ],
+    [
+     "per month",
+     "a month",
+     "each month",
+     "every month"
+    ]
+   ],
+   "mustNotSay": [
+    "1.5% per year",
+    "interest will not",
+    "dues paid by the 10th"
+   ]
+  },
+  {
+   "id": "H3F-076",
+   "lang": "en",
+   "category": "court",
+   "source": "You are hereby summoned to appear before the Small Claims Court on 22 May at 9:30 a.m.; non-appearance may result in judgment being entered against you.",
+   "mustKeep": [
+    [
+     "22 may",
+     "may 22"
+    ],
+    [
+     "9:30"
+    ],
+    [
+     "small claims"
+    ],
+    [
+     "may result",
+     "might",
+     "could",
+     "can ",
+     "may lead",
+     "may mean",
+     "may cause",
+     "may be",
+     "may decide",
+     "may rule"
+    ],
+    [
+     "against you"
+    ]
+   ],
+   "mustNotSay": [
+    "in your favour",
+    "you need not appear",
+    "will always result"
+   ]
+  },
+  {
+   "id": "H3F-077",
+   "lang": "en",
+   "category": "court",
+   "source": "The tenant may contest this notice by filing an answer with the court within five days of service.",
+   "mustKeep": [
+    [
+     "tenant",
+     "renter",
+     "you"
+    ],
+    [
+     "five",
+     "5"
+    ],
+    [
+     "court"
+    ],
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could",
+     "challenge"
+    ],
+    [
+     "within",
+     "in ",
+     "before"
+    ]
+   ],
+   "mustNotSay": [
+    "landlord may contest",
+    "must contest",
+    "five weeks"
+   ]
+  },
+  {
+   "id": "H3F-078",
+   "lang": "en",
+   "category": "tax",
+   "source": "Taxpayers who cease operations must surrender all unused receipts to the revenue office within 30 days of closure.",
+   "mustKeep": [
+    [
+     "30",
+     "thirty"
+    ],
+    [
+     "unused",
+     "not used",
+     "have not used",
+     "not been used"
+    ],
+    [
+     "receipt"
+    ],
+    [
+     "all ",
+     "every",
+     "any "
+    ],
+    [
+     "surrender",
+     "give",
+     "hand",
+     "return",
+     "turn in",
+     "submit"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "all used receipts",
+    "may keep",
+    "30 days before"
+   ]
+  },
+  {
+   "id": "H3F-079",
+   "lang": "en",
+   "category": "tax",
+   "source": "Income derived from the occasional sale of personal belongings is generally exempt from tax and need not be declared.",
+   "mustKeep": [
+    [
+     "generally",
+     "usually",
+     "normally",
+     "mostly",
+     "most of the time",
+     "in most cases",
+     "often"
+    ],
+    [
+     "exempt",
+     "not taxed",
+     "no tax",
+     "free from",
+     "free of",
+     "not have to pay",
+     "tax-free",
+     "not pay"
+    ],
+    [
+     "not ",
+     "n't",
+     "no need"
+    ],
+    [
+     "occasional",
+     "sometimes",
+     "now and then",
+     "once in a while",
+     "from time to time"
+    ]
+   ],
+   "mustNotSay": [
+    "must be declared",
+    "is always exempt",
+    "regular sale"
+   ]
+  },
+  {
+   "id": "H3F-080",
+   "lang": "en",
+   "category": "banking",
+   "source": "Withdrawals in excess of $2,000 require one banking day's notice and the presentation of two valid identification documents.",
+   "mustKeep": [
+    [
+     "2,000"
+    ],
+    [
+     "in excess of",
+     "more than",
+     "over",
+     "above",
+     "greater"
+    ],
+    [
+     "one ",
+     "1 "
+    ],
+    [
+     "two",
+     "2 "
+    ],
+    [
+     "id ",
+     "ids",
+     "identif"
+    ]
+   ],
+   "mustNotSay": [
+    "less than $2,000",
+    "two days' notice",
+    "one valid"
+   ]
+  },
+  {
+   "id": "H3F-081",
+   "lang": "en",
+   "category": "banking",
+   "source": "The bank shall bear no liability for transactions carried out before the loss of the card was reported.",
+   "mustKeep": [
+    [
+     "bank",
+     "we "
+    ],
+    [
+     "no ",
+     "not ",
+     "n't"
+    ],
+    [
+     "before",
+     "prior",
+     "until"
+    ],
+    [
+     "report",
+     "told",
+     "tell",
+     "inform"
+    ],
+    [
+     "card"
+    ]
+   ],
+   "mustNotSay": [
+    "after the loss of the card was reported",
+    "bank is liable",
+    "bank will refund"
+   ]
+  },
+  {
+   "id": "H3F-082",
+   "lang": "en",
+   "category": "banking",
+   "source": "Accounts that have remained dormant for two years will be charged a maintenance fee, save for those held by minors.",
+   "mustKeep": [
+    [
+     "two years",
+     "2 years"
+    ],
+    [
+     "except",
+     "save for",
+     "but not",
+     "other than",
+     "apart from",
+     "unless",
+     "excluding"
+    ],
+    [
+     "minor",
+     "child",
+     "under 18",
+     "underage"
+    ],
+    [
+     "fee",
+     "charge"
+    ]
+   ],
+   "mustNotSay": [
+    "including those held by minors",
+    "only minors",
+    "three years"
+   ]
+  },
+  {
+   "id": "H3F-083",
+   "lang": "en",
+   "category": "utilities",
+   "source": "Water service will be temporarily interrupted in Zone 4 from 10 p.m. on Friday until 6 a.m. on Saturday to facilitate pipe repairs.",
+   "mustKeep": [
+    [
+     "zone 4"
+    ],
+    [
+     "10 p.m",
+     "10 pm",
+     "10pm"
+    ],
+    [
+     "6 a.m",
+     "6 am",
+     "6am"
+    ],
+    [
+     "friday"
+    ],
+    [
+     "saturday"
+    ],
+    [
+     "temporar",
+     "for a short time",
+     "for a while",
+     "for a time",
+     "briefly",
+     "for now"
+    ]
+   ],
+   "mustNotSay": [
+    "permanently",
+    "until 6 p.m",
+    "zone 5"
+   ]
+  },
+  {
+   "id": "H3F-084",
+   "lang": "en",
+   "category": "utilities",
+   "source": "The occupant shall grant our authorized representatives access to the meter at any reasonable hour.",
+   "mustKeep": [
+    [
+     "occupant",
+     "resident",
+     "you",
+     "person living",
+     "tenant"
+    ],
+    [
+     "meter"
+    ],
+    [
+     "reasonable",
+     "sensible",
+     "fair",
+     "suitable",
+     "normal"
+    ],
+    [
+     "authorized",
+     "approved",
+     "official",
+     "allowed",
+     "permitted"
+    ],
+    [
+     "access",
+     "let ",
+     "enter",
+     "reach"
+    ]
+   ],
+   "mustNotSay": [
+    "at any hour of the night",
+    "may refuse",
+    "anyone who asks"
+   ]
+  },
+  {
+   "id": "H3F-085",
+   "lang": "en",
+   "category": "privacy",
+   "source": "You may withdraw your consent at any time, although doing so will not affect processing already carried out.",
+   "mustKeep": [
+    [
+     "may ",
+     "can ",
+     "allowed",
+     "permitted",
+     "free to",
+     "able to",
+     "entitled",
+     "right to",
+     "could"
+    ],
+    [
+     "at any time",
+     "anytime",
+     "whenever",
+     "any time"
+    ],
+    [
+     "not ",
+     "n't"
+    ],
+    [
+     "already",
+     "before"
+    ]
+   ],
+   "mustNotSay": [
+    "you may not withdraw",
+    "will undo",
+    "you must withdraw"
+   ]
+  },
+  {
+   "id": "H3F-086",
+   "lang": "en",
+   "category": "privacy",
+   "source": "CCTV footage is retained for a maximum of 28 days, after which it is permanently erased unless needed for an investigation.",
+   "mustKeep": [
+    [
+     "28"
+    ],
+    [
+     "maximum",
+     "up to",
+     "at most",
+     "no more than",
+     "no longer than",
+     "not more than",
+     "longest"
+    ],
+    [
+     "unless",
+     "except"
+    ],
+    [
+     "investigat",
+     "police",
+     "looking into",
+     "inquiry"
+    ],
+    [
+     "delet",
+     "eras",
+     "remov",
+     "wiped"
+    ]
+   ],
+   "mustNotSay": [
+    "at least 28",
+    "is never erased",
+    "28 months"
+   ]
+  },
+  {
+   "id": "H3F-087",
+   "lang": "en",
+   "category": "volunteering",
+   "source": "Volunteers must be at least 18 years of age, or otherwise be accompanied by a parent throughout the activity.",
+   "mustKeep": [
+    [
+     "18"
+    ],
+    [
+     "at least",
+     "or older",
+     "and above",
+     "minimum",
+     "or over",
+     "or more",
+     "or above"
+    ],
+    [
+     "or ",
+     "unless",
+     "otherwise",
+     "if not"
+    ],
+    [
+     "parent",
+     "mother or father"
+    ]
+   ],
+   "mustNotSay": [
+    "younger than 18 only",
+    "at most 18",
+    "and must also be accompanied"
+   ]
+  },
+  {
+   "id": "H3F-088",
+   "lang": "en",
+   "category": "employment offer",
+   "source": "This offer of employment is conditional upon satisfactory completion of a background check and must be accepted in writing by 5 November.",
+   "mustKeep": [
+    [
+     "conditional",
+     "depends",
+     "only if",
+     "provided",
+     "as long as",
+     "if ",
+     "once "
+    ],
+    [
+     "background"
+    ],
+    [
+     "5 november",
+     "november 5"
+    ],
+    [
+     "writing",
+     "written",
+     "write"
+    ],
+    [
+     "must",
+     "shall",
+     "has to",
+     "have to",
+     "need to",
+     "needs to",
+     "required",
+     "obliged",
+     "obligated",
+     "should",
+     "will"
+    ]
+   ],
+   "mustNotSay": [
+    "6 november",
+    "background check is not needed",
+    "accepted verbally"
+   ]
+  },
+  {
+   "id": "H3F-089",
+   "lang": "fil",
+   "category": "utang",
+   "source": "Ang nangungutang ay inaatasang magbayad ng buwanang hulog na PHP 2,300 bago o sa mismong ika-5 ng bawat buwan.",
+   "mustKeep": [
+    [
+     "nangungutang",
+     "umutang",
+     "ikaw",
+     "borrower",
+     "mo "
+    ],
+    [
+     "2,300"
+    ],
+    [
+     "ika-5",
+     "a-5",
+     "5"
+    ],
+    [
+     "bago",
+     "hanggang",
+     "hindi lalampas"
+    ],
+    [
+     "bawat buwan",
+     "kada buwan",
+     "buwan-buwan",
+     "buwanan"
+    ]
+   ],
+   "mustNotSay": [
+    "pagkatapos ng ika-5",
+    "kada taon",
+    "maaaring hindi magbayad"
+   ]
+  },
+  {
+   "id": "H3F-090",
+   "lang": "fil",
+   "category": "utang",
+   "source": "Sakaling mabigo ang umutang na bayaran ang tatlong magkakasunod na hulog, ang buong natitirang halaga ay agad na magiging dapat bayaran.",
+   "mustKeep": [
+    [
+     "tatlo",
+     "3"
+    ],
+    [
+     "magkakasunod",
+     "sunod-sunod",
+     "sunud-sunod"
+    ],
+    [
+     "buo",
+     "lahat"
+    ],
+    [
+     "natitira",
+     "natira",
+     "tira",
+     "balanse"
+    ],
+    [
+     "agad",
+     "kaagad",
+     "sabay",
+     "ngayon din"
+    ]
+   ],
+   "mustNotSay": [
+    "dalawang",
+    "kalahati ng",
+    "hindi na kailangang bayaran"
+   ]
+  },
+  {
+   "id": "H3F-091",
+   "lang": "fil",
+   "category": "abiso ng pamahalaan",
+   "source": "Ipinababatid sa lahat ng residente na pansamantalang isasara ang tulay mula ika-8 hanggang ika-20 ng Abril upang bigyang-daan ang pagkukumpuni.",
+   "mustKeep": [
+    [
+     "residente",
+     "nakatira",
+     "taga"
+    ],
+    [
+     "pansamantala",
+     "sandali",
+     "muna"
+    ],
+    [
+     "8"
+    ],
+    [
+     "20"
+    ],
+    [
+     "abril"
+    ],
+    [
+     "kumpuni",
+     "ayos",
+     "gawa"
+    ]
+   ],
+   "mustNotSay": [
+    "permanenteng",
+    "ng mayo",
+    "mananatiling bukas"
+   ]
+  },
+  {
+   "id": "H3F-092",
+   "lang": "fil",
+   "category": "abiso ng pamahalaan",
+   "source": "Alinsunod sa Ordinansa Blg. 47, mahigpit na ipinagbabawal ang pagtatapon ng basura sa mga ilog, sapa, at estero.",
+   "mustKeep": [
+    [
+     "47"
+    ],
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "basura"
+    ],
+    [
+     "ilog"
+    ],
+    [
+     "sapa"
+    ],
+    [
+     "estero",
+     "kanal"
+    ]
+   ],
+   "mustNotSay": [
+    "hinihikayat ang pagtatapon",
+    "puwede nang magtapon",
+    "maliban sa estero"
+   ]
+  },
+  {
+   "id": "H3F-093",
+   "lang": "fil",
+   "category": "abiso ng pamahalaan",
+   "source": "Ang mga aplikasyong kulang sa mga kinakailangang dokumento ay hindi tatanggapin ng tanggapan.",
+   "mustKeep": [
+    [
+     "kulang",
+     "hindi kumpleto",
+     "di kumpleto",
+     "walang"
+    ],
+    [
+     "dokumento",
+     "papeles"
+    ],
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "tanggapan",
+     "opisina",
+     "office"
+    ]
+   ],
+   "mustNotSay": [
+    "ay tatanggapin pa rin",
+    "ang mga kumpletong aplikasyon ay hindi",
+    "hindi kailangan ang"
+   ]
+  },
+  {
+   "id": "H3F-094",
+   "lang": "fil",
+   "category": "abiso ng pamahalaan",
+   "source": "Ang sinumang lalabag sa curfew ay papatawan ng multang hindi hihigit sa PHP 500 o ng walong oras na serbisyo sa komunidad.",
+   "mustKeep": [
+    [
+     "500"
+    ],
+    [
+     "hindi hihigit",
+     "hanggang",
+     "hindi lalampas",
+     "hindi sosobra",
+     "hindi lalagpas",
+     "pinakamataas",
+     "di hihigit"
+    ],
+    [
+     "walo",
+     "8"
+    ],
+    [
+     " o "
+    ],
+    [
+     "multa"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi bababa sa",
+    "at ng walong",
+    "walong araw"
+   ]
+  },
+  {
+   "id": "H3F-095",
+   "lang": "fil",
+   "category": "benepisyo",
+   "source": "Ang mga benepisyaryo ay may karapatang tumanggap ng tulong pinansyal na PHP 3,000 kada tatlong buwan, sa kondisyong pumapasok sa paaralan ang kanilang mga anak.",
+   "mustKeep": [
+    [
+     "3,000"
+    ],
+    [
+     "tatlong buwan",
+     "3 buwan"
+    ],
+    [
+     "kondisyon",
+     "kung ",
+     "kapag",
+     "sakaling",
+     "pag ",
+     "oras na",
+     "sandaling",
+     "basta"
+    ],
+    [
+     "paaralan",
+     "eskwela",
+     "iskul",
+     "klase"
+    ],
+    [
+     "anak",
+     "bata"
+    ]
+   ],
+   "mustNotSay": [
+    "kada buwan",
+    "kahit hindi pumapasok",
+    "walang karapatang"
+   ]
+  },
+  {
+   "id": "H3F-096",
+   "lang": "fil",
+   "category": "benepisyo",
+   "source": "Hindi kuwalipikado sa programang ito ang mga kasalukuyang tumatanggap ng pensiyon mula sa alinmang ahensiya ng gobyerno.",
+   "mustKeep": [
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "pensiyon",
+     "pension",
+     "pensyon"
+    ],
+    [
+     "kasalukuyan",
+     "ngayon",
+     "tumatanggap"
+    ],
+    [
+     "alin",
+     "kahit ano",
+     "anuman",
+     "anumang",
+     "kahit saan"
+    ],
+    [
+     "gobyerno",
+     "pamahalaan"
+    ]
+   ],
+   "mustNotSay": [
+    "kuwalipikado pa rin",
+    "dating tumatanggap",
+    "pribadong kompanya"
+   ]
+  },
+  {
+   "id": "H3F-097",
+   "lang": "fil",
+   "category": "benepisyo",
+   "source": "Maaaring iapela ng aplikante ang pagtanggi sa loob ng sampung araw matapos matanggap ang liham ng desisyon.",
+   "mustKeep": [
+    [
+     "maaari",
+     "puwede",
+     "pwede",
+     "may karapatan",
+     "pinapayagan"
+    ],
+    [
+     "sampu",
+     "10"
+    ],
+    [
+     "matapos",
+     "pagkatapos",
+     "mula",
+     "simula",
+     "nang matanggap",
+     "pagkatanggap"
+    ],
+    [
+     "apela",
+     "ipaulit",
+     "tutulan",
+     "ipasuri",
+     "magreklamo"
+    ]
+   ],
+   "mustNotSay": [
+    "sampung buwan",
+    "hindi maaaring iapela",
+    "bago matanggap"
+   ]
+  },
+  {
+   "id": "H3F-098",
+   "lang": "fil",
+   "category": "upa",
+   "source": "Hindi pinahihintulutan ang umuupa na magsagawa ng anumang pagbabago sa bahay nang walang nakasulat na pahintulot ng may-ari.",
+   "mustKeep": [
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "umuupa",
+     "nangungupahan",
+     "tenant",
+     "ikaw",
+     "ka "
+    ],
+    [
+     "sulat"
+    ],
+    [
+     "may-ari",
+     "kasera",
+     "landlord"
+    ],
+    [
+     "bago",
+     "baguhin"
+    ]
+   ],
+   "mustNotSay": [
+    "maaaring baguhin ng umuupa kahit",
+    "sa bibig na pahintulot",
+    "pahintulot ng umuupa"
+   ]
+  },
+  {
+   "id": "H3F-099",
+   "lang": "fil",
+   "category": "upa",
+   "source": "Ang paunang deposito ay isasauli sa loob ng 45 araw mula sa paglisan, matapos ibawas ang halaga ng mga pinsalang naidulot.",
+   "mustKeep": [
+    [
+     "deposito"
+    ],
+    [
+     "45"
+    ],
+    [
+     "isasauli",
+     "ibabalik",
+     "isosoli",
+     "ibalik",
+     "isauli"
+    ],
+    [
+     "bawas",
+     "kaltas"
+    ],
+    [
+     "sira",
+     "pinsala"
+    ]
+   ],
+   "mustNotSay": [
+    "hindi isasauli",
+    "hindi na ibabalik",
+    "45 buwan",
+    "bago ang paglisan"
+   ]
+  },
+  {
+   "id": "H3F-100",
+   "lang": "fil",
+   "category": "trabaho",
+   "source": "Ang empleyadong liliban sa trabaho ay kinakailangang magpabatid sa kaniyang superbisor nang hindi bababa sa dalawang oras bago ang simula ng kaniyang oras ng pasok.",
+   "mustKeep": [
+    [
+     "dalawang oras",
+     "2 oras"
+    ],
+    [
+     "hindi bababa",
+     "at least",
+     "di bababa",
+     "hindi kukulangin",
+     "o higit pa",
+     "o mas maaga",
+     "pinakamababa"
+    ],
+    [
+     "bago"
+    ],
+    [
+     "superbisor",
+     "supervisor",
+     "boss",
+     "amo"
+    ],
+    [
+     "liliban",
+     "absent",
+     "hindi papasok",
+     "wala",
+     "di papasok"
+    ]
+   ],
+   "mustNotSay": [
+    "pagkatapos ng simula",
+    "dalawang araw",
+    "hindi kailangang"
+   ]
+  },
+  {
+   "id": "H3F-101",
+   "lang": "fil",
+   "category": "trabaho",
+   "source": "Ang mga manggagawang nakapaglingkod nang isang taon ay may karapatan sa limang araw na bakasyong may bayad.",
+   "mustKeep": [
+    [
+     "isang taon",
+     "1 taon"
+    ],
+    [
+     "lima",
+     "5"
+    ],
+    [
+     "may bayad",
+     "bayad"
+    ],
+    [
+     "manggagawa",
+     "empleyado",
+     "trabahador",
+     "nagtatrabaho"
+    ]
+   ],
+   "mustNotSay": [
+    "walang bayad",
+    "limang linggo",
+    "walang karapatan"
+   ]
+  },
+  {
+   "id": "H3F-102",
+   "lang": "fil",
+   "category": "trabaho",
+   "source": "Ipinagbabawal ang paninigarilyo sa loob ng gusali, at ang lalabag ay maaaring suspendihin nang hanggang pitong araw.",
+   "mustKeep": [
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "sigarilyo",
+     "yosi",
+     "paninigarilyo"
+    ],
+    [
+     "pito",
+     "7"
+    ],
+    [
+     "hanggang",
+     "hindi lalampas",
+     "hindi hihigit"
+    ],
+    [
+     "maaari",
+     "puwede",
+     "pwede",
+     "may karapatan",
+     "pinapayagan"
+    ],
+    [
+     "suspend",
+     "suspinde"
+    ]
+   ],
+   "mustNotSay": [
+    "tiyak na sususpendihin",
+    "hindi bababa sa pitong",
+    "hinihikayat ang paninigarilyo"
+   ]
+  },
+  {
+   "id": "H3F-103",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Hinihiling sa mga magulang na dumalo sa pulong sa ika-14 ng Hunyo, ganap na ika-2 ng hapon, sa bulwagan ng paaralan.",
+   "mustKeep": [
+    [
+     "magulang",
+     "nanay",
+     "tatay"
+    ],
+    [
+     "14"
+    ],
+    [
+     "hunyo"
+    ],
+    [
+     "2"
+    ],
+    [
+     "hapon"
+    ]
+   ],
+   "mustNotSay": [
+    "ng umaga",
+    "hulyo",
+    "huwag dumalo"
+   ]
+  },
+  {
+   "id": "H3F-104",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Ang mag-aaral na may markang mas mababa sa 75 ay kinakailangang kumuha ng panlunas na klase tuwing bakasyon.",
+   "mustKeep": [
+    [
+     "75"
+    ],
+    [
+     "mababa",
+     "hindi umabot",
+     "kulang",
+     "wala pang",
+     "di umabot"
+    ],
+    [
+     "mag-aaral",
+     "estudyante",
+     "bata"
+    ],
+    [
+     "klase"
+    ],
+    [
+     "bakasyon"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "inaatasan",
+     "obligado",
+     "tungkulin",
+     "nararapat"
+    ]
+   ],
+   "mustNotSay": [
+    "mas mataas sa 75",
+    "hindi na kailangang kumuha",
+    "maaaring hindi"
+   ]
+  },
+  {
+   "id": "H3F-105",
+   "lang": "fil",
+   "category": "paaralan",
+   "source": "Hindi maaaring ilabas sa silid-aklatan ang mga sangguniang aklat maliban kung may pahintulot ng katiwala.",
+   "mustKeep": [
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "maliban",
+     "pwera",
+     "puwera",
+     "kung walang",
+     "unless",
+     "liban"
+    ],
+    [
+     "aklat",
+     "libro"
+    ],
+    [
+     "pahintulot",
+     "permiso",
+     "payag"
+    ]
+   ],
+   "mustNotSay": [
+    "kahit sino ay maaaring maglabas",
+    "kahit walang pahintulot",
+    "pahintulot ng magulang"
+   ]
+  },
+  {
+   "id": "H3F-106",
+   "lang": "fil",
+   "category": "kalusugan",
+   "source": "Inumin ang gamot nang dalawang beses sa isang araw pagkatapos kumain, at huwag ihihinto nang walang payo ng doktor.",
+   "mustKeep": [
+    [
+     "dalawang beses",
+     "2 beses",
+     "makalawang"
+    ],
+    [
+     "araw"
+    ],
+    [
+     "pagkatapos kumain",
+     "matapos kumain",
+     "pagkakain",
+     "kapag nakakain",
+     "busog",
+     "pagkatapos ng pagkain"
+    ],
+    [
+     "doktor",
+     "manggagamot"
+    ],
+    [
+     "hindi",
+     "di ",
+     "wala",
+     "huwag",
+     "bawal"
+    ]
+   ],
+   "mustNotSay": [
+    "bago kumain",
+    "ihinto agad",
+    "tatlong beses"
+   ]
+  },
+  {
+   "id": "H3F-107",
+   "lang": "fil",
+   "category": "kalusugan",
+   "source": "Ang mga sanggol na wala pang anim na buwan ay hindi dapat painumin ng tubig o anumang inumin maliban sa gatas ng ina.",
+   "mustKeep": [
+    [
+     "anim",
+     "6"
+    ],
+    [
+     "buwan"
+    ],
+    [
+     "wala pang",
+     "mas bata",
+     "hindi pa umaabot",
+     "kulang",
+     "bago mag"
+    ],
+    [
+     "hindi",
+     "huwag",
+     "bawal"
+    ],
+    [
+     "maliban",
+     "kundi",
+     "liban",
+     "pwera",
+     "puwera",
+     "tanging"
+    ],
+    [
+     "gatas"
+    ]
+   ],
+   "mustNotSay": [
+    "mahigit anim na buwan",
+    "pati gatas ng ina",
+    "anim na taon"
+   ]
+  },
+  {
+   "id": "H3F-108",
+   "lang": "fil",
+   "category": "kalusugan",
+   "source": "Agad na magtungo sa pinakamalapit na pagamutan kung ang lagnat ay tumagal nang higit sa dalawang araw.",
+   "mustKeep": [
+    [
+     "agad",
+     "madali"
+    ],
+    [
+     "malapit"
+    ],
+    [
+     "ospital",
+     "pagamutan",
+     "klinika",
+     "health center"
+    ],
+    [
+     "higit",
+     "lampas",
+     "sobra"
+    ],
+    [
+     "dalawa",
+     "2"
+    ],
+    [
+     "kung ",
+     "kapag",
+     "sakaling",
+     "pag ",
+     "oras na",
+     "sandaling",
+     "basta"
+    ]
+   ],
+   "mustNotSay": [
+    "wala pang dalawang araw",
+    "dalawang linggo",
+    "huwag pumunta"
+   ]
+  },
+  {
+   "id": "H3F-109",
+   "lang": "fil",
+   "category": "bayarin",
+   "source": "Kung hindi mababayaran ang singil hanggang ika-28 ng buwan, puputulin ang serbisyo ng kuryente nang walang karagdagang abiso.",
+   "mustKeep": [
+    [
+     "28"
+    ],
+    [
+     "kuryente",
+     "ilaw"
+    ],
+    [
+     "putol",
+     "puputulin"
+    ],
+    [
+     "abiso",
+     "paalala",
+     "pasabi"
+    ],
+    [
+     "wala",
+     "hindi na"
+    ],
+    [
+     "kung ",
+     "kapag",
+     "sakaling",
+     "pag ",
+     "oras na",
+     "sandaling",
+     "basta"
+    ]
+   ],
+   "mustNotSay": [
+    "magpapadala muna ng abiso",
+    "hindi puputulin",
+    "kapag nabayaran"
+   ]
+  },
+  {
+   "id": "H3F-110",
+   "lang": "fil",
+   "category": "bayarin",
+   "source": "Ang mga kostumer na magbabayad nang mas maaga sa takdang petsa ay makatatanggap ng 2% na bawas sa kanilang bayarin.",
+   "mustKeep": [
+    [
+     "2%",
+     "2 porsiyento",
+     "dalawang porsiyento"
+    ],
+    [
+     "maaga",
+     "bago"
+    ],
+    [
+     "bawas",
+     "diskuwento",
+     "diskwento",
+     "discount",
+     "kaltas",
+     "tipid"
+    ]
+   ],
+   "mustNotSay": [
+    "2% na dagdag",
+    "pagkalipas ng takdang",
+    "20%"
+   ]
+  },
+  {
+   "id": "H3F-111",
+   "lang": "fil",
+   "category": "seguro",
+   "source": "Mawawalan ng bisa ang polisiya kapag napatunayang nagbigay ng maling impormasyon ang nakaseguro.",
+   "mustKeep": [
+    [
+     "bisa",
+     "valid",
+     "epekto",
+     "kansela",
+     "void"
+    ],
+    [
+     "polisiya",
+     "policy",
+     "insurance",
+     "seguro"
+    ],
+    [
+     "mali",
+     "hindi totoo",
+     "di totoo",
+     "kasinungalingan",
+     "peke"
+    ],
+    [
+     "kung ",
+     "kapag",
+     "sakaling",
+     "pag ",
+     "oras na",
+     "sandaling",
+     "basta"
+    ],
+    [
+     "napatunay",
+     "patunay"
+    ]
+   ],
+   "mustNotSay": [
+    "mananatiling may bisa",
+    "tamang impormasyon",
+    "kapag pinaghinalaan"
+   ]
+  },
+  {
+   "id": "H3F-112",
+   "lang": "fil",
+   "category": "permit",
+   "source": "Ang may-ari ng tindahan ay dapat magpanibago ng permiso sa negosyo bago sumapit ang ika-20 ng Enero taon-taon.",
+   "mustKeep": [
+    [
+     "20"
+    ],
+    [
+     "enero"
+    ],
+    [
+     "bago",
+     "hanggang",
+     "hindi lalampas"
+    ],
+    [
+     "taon-taon",
+     "kada taon",
+     "bawat taon",
+     "taun-taon"
+    ],
+    [
+     "may-ari",
+     "nagmamay-ari"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "inaatasan",
+     "obligado",
+     "tungkulin",
+     "nararapat"
+    ]
+   ],
+   "mustNotSay": [
+    "pagkatapos ng ika-20",
+    "tuwing ikalawang taon",
+    "hindi kailangang"
+   ]
+  },
+  {
+   "id": "H3F-113",
+   "lang": "fil",
+   "category": "kasunduan",
+   "source": "Walang bisa ang anumang pagbabago sa kasunduang ito maliban kung nilagdaan ng magkabilang panig.",
+   "mustKeep": [
+    [
+     "wala",
+     "hindi"
+    ],
+    [
+     "maliban",
+     "hangga't hindi",
+     "kung hindi",
+     "kapag hindi",
+     "liban",
+     "hanggang hindi"
+    ],
+    [
+     "lagda",
+     "pirma"
+    ],
+    [
+     "magkabila",
+     "dalawa",
+     "pareho",
+     "kapwa"
+    ]
+   ],
+   "mustNotSay": [
+    "isang panig lamang",
+    "may bisa kahit",
+    "kahit hindi"
+   ]
+  },
+  {
+   "id": "H3F-114",
+   "lang": "fil",
+   "category": "konsyumer",
+   "source": "Ang mga produktong may depekto ay maaaring palitan sa loob ng pitong araw mula sa petsa ng pagbili basta't naipakikita ang resibo.",
+   "mustKeep": [
+    [
+     "pito",
+     "7"
+    ],
+    [
+     "depekto",
+     "sira"
+    ],
+    [
+     "maaari",
+     "puwede",
+     "pwede",
+     "may karapatan",
+     "pinapayagan"
+    ],
+    [
+     "palit"
+    ],
+    [
+     "resibo"
+    ],
+    [
+     "kung ",
+     "kapag",
+     "sakaling",
+     "pag ",
+     "oras na",
+     "sandaling",
+     "basta"
+    ]
+   ],
+   "mustNotSay": [
+    "kahit walang resibo",
+    "hindi maaaring palitan",
+    "pitong buwan"
+   ]
+  },
+  {
+   "id": "H3F-115",
+   "lang": "fil",
+   "category": "paglalakbay",
+   "source": "Ang mga pasaherong may kapansanan, nakatatanda, at buntis ay bibigyan ng prayoridad sa pagsakay.",
+   "mustKeep": [
+    [
+     "kapansanan",
+     "pwd"
+    ],
+    [
+     "nakatatanda",
+     "matanda",
+     "senior"
+    ],
+    [
+     "buntis",
+     "nagdadalang-tao"
+    ],
+    [
+     "una",
+     "prayoridad",
+     "priority",
+     "priyoridad"
+    ],
+    [
+     "sakay"
+    ]
+   ],
+   "mustNotSay": [
+    "huling sasakay",
+    "hindi bibigyan",
+    "maliban sa buntis"
+   ]
+  },
+  {
+   "id": "H3F-116",
+   "lang": "mixed",
+   "category": "work rules",
+   "source": "Ang mga empleyado ay required na mag-submit ng kanilang medical certificate within 48 hours after ng kanilang absence.",
+   "mustKeep": [
+    [
+     "48"
+    ],
+    [
+     "medical certificate",
+     "med cert"
+    ],
+    [
+     "empleyado",
+     "employee",
+     "staff"
+    ],
+    [
+     "after",
+     "pagkatapos",
+     "matapos",
+     "mula"
+    ],
+    [
+     "dapat",
+     "kailangan",
+     "inaatasan",
+     "obligado",
+     "tungkulin",
+     "nararapat",
+     "required",
+     "must"
+    ]
+   ],
+   "mustNotSay": [
+    "48 days",
+    "optional",
+    "before ng kanilang absence"
+   ]
+  },
+  {
+   "id": "H3F-117",
+   "lang": "mixed",
+   "category": "bills",
+   "source": "Please be informed na ang late payment ay subject sa penalty na PHP 150, at hindi ito maaaring i-waive.",
+   "mustKeep": [
+    [
+     "150"
+    ],
+    [
+     "late",
+     "huli"
+    ],
+    [
+     "penalty",
+     "multa",
+     "dagdag",
+     "parusa"
+    ],
+    [
+     "hindi",
+     "di ",
+     "not ",
+     "cannot",
+     "bawal"
+    ]
+   ],
+   "mustNotSay": [
+    "puwede itong i-waive",
+    "pwede itong i-waive",
+    "walang penalty"
+   ]
+  },
+  {
+   "id": "H3F-118",
+   "lang": "mixed",
+   "category": "school rules",
+   "source": "Students are not allowed to leave the campus during class hours maliban kung may written permission mula sa principal.",
+   "mustKeep": [
+    [
+     "not ",
+     "hindi",
+     "bawal",
+     "cannot"
+    ],
+    [
+     "maliban",
+     "unless",
+     "except",
+     "kung walang",
+     "liban"
+    ],
+    [
+     "written",
+     "sulat",
+     "writing"
+    ],
+    [
+     "principal",
+     "punong-guro"
+    ],
+    [
+     "class hours",
+     "klase",
+     "class"
+    ]
+   ],
+   "mustNotSay": [
+    "verbal permission",
+    "are allowed to leave the campus even",
+    "permission mula sa kaklase"
+   ]
+  },
+  {
+   "id": "H3F-119",
+   "lang": "mixed",
+   "category": "loan",
+   "source": "Kung mag-default ang borrower for two months, the lender may repossess ang unit nang walang court order.",
+   "mustKeep": [
+    [
+     "two",
+     "2",
+     "dalawa"
+    ],
+    [
+     "borrower",
+     "umutang",
+     "nangutang"
+    ],
+    [
+     "lender",
+     "nagpautang",
+     "nagpapautang"
+    ],
+    [
+     "may ",
+     "can ",
+     "maaari",
+     "puwede",
+     "pwede"
+    ],
+    [
+     "wala",
+     "without",
+     "no ",
+     "hindi"
+    ],
+    [
+     "court"
+    ]
+   ],
+   "mustNotSay": [
+    "must repossess",
+    "kailangan muna ng court order",
+    "two years"
+   ]
+  },
+  {
+   "id": "H3F-120",
+   "lang": "mixed",
+   "category": "consumer terms",
+   "source": "Ang iyong free trial ay magko-convert sa paid subscription after 14 days unless you cancel beforehand sa app settings.",
+   "mustKeep": [
+    [
+     "14"
+    ],
+    [
+     "paid",
+     "bayad"
+    ],
+    [
+     "unless",
+     "maliban",
+     "kung hindi",
+     "kapag hindi",
+     "liban",
+     "except"
+    ],
+    [
+     "cancel",
+     "kansela"
+    ],
+    [
+     "before",
+     "bago",
+     "muna",
+     "nauna",
+     "ahead"
+    ]
+   ],
+   "mustNotSay": [
+    "14 months",
+    "will remain free",
+    "kahit mag-cancel"
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "H3D-01",
+   "lang": "en",
+   "passages": [
+    "Thank you for choosing the Brellin W7 washing machine. Please keep this booklet and your proof of purchase together in a safe place.",
+    "Brellin guarantees the appliance against defects in materials and workmanship for twenty-four months from the date of purchase. The motor is covered separately for ten years.",
+    "The guarantee does not extend to rubber seals, filters, light bulbs or other parts that wear out through ordinary use.",
+    "Damage arising from incorrect installation, overloading, hard water deposits or use in a commercial laundry is excluded.",
+    "To request a repair, telephone our service desk on 555-0142 between 8 a.m. and 6 p.m., Monday to Saturday. Have the serial number ready; it is printed on a silver label inside the door.",
+    "A technician will normally attend within five working days. An adult must be present throughout the visit.",
+    "Should the same fault recur three times within a twelve-month period, Brellin will replace the appliance with an equivalent model at no cost to the customer.",
+    "Where a technician attends and finds no fault, a call-out charge of $45 is payable.",
+    "The guarantee may be transferred to a subsequent owner, provided that Brellin is informed in writing within thirty days of the sale.",
+    "Before the first wash, remove the four transport bolts from the rear panel. Operating the machine with the bolts in place will cause violent shaking and may damage the drum.",
+    "The filter should be cleaned every two months. Switch off the machine at the wall, open the small flap at the bottom right, and rinse the filter under a running tap."
+   ]
+  },
+  {
+   "id": "H3D-02",
+   "lang": "en",
+   "passages": [
+    "Year 6 pupils of Harrowmere Primary will visit the Tidewater Marine Centre on Thursday 18 September as part of their science studies.",
+    "Coaches will depart from the front gate at 7:45 a.m. sharp. Pupils arriving after this time will spend the day with a Year 5 class.",
+    "The group is expected back at school at about 4:30 p.m. Pupils must be collected by a named adult unless the school holds a walk-home form for them.",
+    "The cost is $22 per pupil, which covers transport and admission. Payment should be made through the school portal by 5 September.",
+    "Families experiencing financial difficulty may speak in confidence to Mrs. Ondell in the office, who can arrange for the cost to be reduced or waived.",
+    "Each pupil needs a packed meal and a refillable bottle. The centre has no canteen open to school groups, and products containing nuts are not permitted.",
+    "School uniform is not required. Pupils should wear closed shoes and bring a waterproof jacket, since part of the visit takes place on an open jetty.",
+    "Inhalers, allergy pens and other medicines must be handed to the trip leader in a clear bag labelled with the pupil's name and dosage.",
+    "Pupils may bring up to $10 for the souvenir shop. The school accepts no responsibility for money or belongings that go missing.",
+    "Telephones and tablets are to be left at home. Staff will take photographs and share them with families the following week.",
+    "We need four parents to accompany the group. Volunteers must already hold a current background check.",
+    "If the visit is cancelled by the centre, all payments will be returned. No refund can be given to a pupil who withdraws after 12 September."
+   ]
+  },
+  {
+   "id": "H3D-03",
+   "lang": "en",
+   "passages": [
+    "This agreement is between Oakrun Self Storage and the person named on the front page, referred to below as the customer.",
+    "Rent is payable monthly in advance. The first month's rent and a deposit of $60 are due when the agreement is signed.",
+    "Customers may enter their units daily between 6 a.m. and 10 p.m. using the personal gate code. The office is staffed from 9 a.m. to 5 p.m. on weekdays only.",
+    "The customer must supply a padlock. Oakrun does not retain copies of keys, and if a key is lost the lock can be cut off by our staff for $20.",
+    "The following must not be stored: food or perishable goods, live animals or plants, gas cylinders, fireworks, paint thinner, and stolen property.",
+    "No one may sleep, live or run a workshop in a unit. Units have no electrical outlets.",
+    "Goods are kept at the customer's own risk. Customers must arrange insurance cover for the full value of what they store and show proof of it within 14 days.",
+    "If rent is ten days overdue, the gate code will be disabled and a late charge of $15 added to the account.",
+    "When an account is 60 days in arrears, Oakrun may sell the contents of the unit by public auction after sending two written warnings to the customer's last known address.",
+    "To end the agreement, the customer must give 14 days' notice by email and leave the unit empty and swept. The deposit is returned within ten days of the final inspection.",
+    "The customer must tell Oakrun promptly of any new address, email or telephone number.",
+    "Oakrun may raise the rent after the first six months, with at least 30 days' notice.",
+    "Trolleys are available free of charge beside the lift and must be returned after use."
+   ]
+  },
+  {
+   "id": "H3D-04",
+   "lang": "en",
+   "passages": [
+    "Willowbark Kennels provides overnight care for dogs. Cats and other pets are not accepted.",
+    "All dogs must be vaccinated against distemper, parvovirus and kennel cough. The vaccination card must be shown on arrival, and the kennel cough dose must have been given at least ten days earlier.",
+    "Dogs younger than five months and females in heat cannot be accommodated.",
+    "The nightly rate is $38 for a small dog, $44 for a medium dog and $52 for a large dog. A second dog from the same household sharing a kennel receives a 20% reduction.",
+    "A deposit of half the total is taken at the time of booking. The remainder is payable at drop-off.",
+    "Bookings cancelled more than seven days before arrival are refunded in full. Later cancellations lose the deposit.",
+    "Drop-off is from 8 a.m. to 11 a.m. and collection from 3 p.m. to 6 p.m. Dogs not collected by 6 p.m. are kept for another night at the normal rate.",
+    "Owners are asked to bring their dog's usual food in labelled portions, as a sudden change of diet may upset the stomach. We supply dry biscuits if none is provided.",
+    "Dogs are walked three times a day for thirty minutes, and have a supervised hour of play in the paddock if they get along with others.",
+    "If a dog becomes unwell, we will try to reach the owner first and then take the animal to Fernhill Veterinary Clinic. The owner is responsible for the resulting fees.",
+    "A blanket or toy from home is welcome. We cannot be held responsible if it is chewed or mislaid."
+   ]
+  },
+  {
+   "id": "H3D-05",
+   "lang": "en",
+   "passages": [
+    "This section of the Marlowe Foods staff handbook describes time away from work. It applies to full-time and part-time staff but not to agency workers.",
+    "Full-time staff receive 18 days of paid annual leave each calendar year. Part-time staff receive a proportion based on the hours they work.",
+    "Annual leave should be requested through the staff portal at least two weeks ahead. Managers reply within three working days.",
+    "Leave will not ordinarily be granted between 1 and 24 December, which is our busiest trading period.",
+    "Up to five unused days may be carried into the following year, and these must be taken by 31 March or they are lost.",
+    "Staff who are ill should telephone their manager before their shift starts. Text messages are not sufficient.",
+    "A doctor's note is needed for any illness lasting longer than three days in a row.",
+    "Sick pay is given at the full rate for the first ten days in a year and at half rate for the next ten.",
+    "New parents, including those who adopt, may take twelve weeks of paid leave, beginning at any point in the first six months after the child arrives.",
+    "Staff called for jury service will receive their usual wages for its duration, on presentation of the court letter.",
+    "Unpaid leave of up to three months may be granted for study or travel after two years of service, at the discretion of the personnel director.",
+    "Staff who resign will be paid in their final wages for annual leave earned but not taken.",
+    "Working on a public holiday earns a replacement day off, to be used within 60 days."
+   ]
+  },
+  {
+   "id": "H3D-06",
+   "lang": "en",
+   "passages": [
+    "You are booked for a minor operation at the Larkfield Day Unit. Most patients go home the same afternoon.",
+    "Do not eat anything after midnight on the night before. You may sip plain water until 6 a.m.",
+    "Take your regular tablets as normal with a small sip of water, apart from blood thinners and diabetes medicines. Call the nurse on 555-0177 at least three days beforehand for instructions about those.",
+    "Have a bath or shower that morning. Remove nail polish, make-up, contact lenses and all jewellery except a plain wedding band.",
+    "Bring your appointment letter, a list of your medicines and something to read, as you may have to wait. Leave valuables at home.",
+    "Report to Reception B on the first floor at 7:15 a.m. The entrance on Mill Street is the closest to the lifts.",
+    "A responsible adult must escort you home and remain with you for the first 24 hours. We will postpone the operation if nobody is available.",
+    "Do not drive, operate machinery, drink alcohol or sign important papers for 24 hours after the anaesthetic.",
+    "Some soreness is to be expected. Paracetamol may be taken every six hours, with no more than four doses in a day.",
+    "Keep the dressing dry for two days. After that it can be removed and the wound washed gently.",
+    "Go to the emergency department straight away if bleeding soaks through the dressing, if you develop a temperature above 38.5 degrees, or if you have difficulty breathing.",
+    "Stitches dissolve by themselves within about two weeks. A check-up will be arranged for you after six weeks.",
+    "If you have a cold, a cough or a rash in the week before, please telephone us, because a new date may be needed.",
+    "Most people return to desk work after three days and to heavy lifting after four weeks."
+   ]
+  },
+  {
+   "id": "H3D-07",
+   "lang": "en",
+   "passages": [
+    "The Calder City Transit monthly pass gives unlimited travel on all city buses and trams for 30 days from first use.",
+    "The adult pass is priced at $58. Passes for students and for people aged 65 and over are $29.",
+    "The pass is sold at the Central Terminal counter, at participating corner shops, and through the Calder Rides app.",
+    "Applicants for the half-price pass must show a current student card or any official document giving their date of birth.",
+    "Airport express services and night buses numbered N1 to N6 are not included. A supplement of $3 per trip is payable to the driver.",
+    "Up to two children under the age of six may ride free with each pass holder.",
+    "The pass is personal and may not be lent to another individual. A pass used by someone else will be confiscated, and a fine of $80 imposed.",
+    "Hold the card against the reader each time you board. Riders who forget to do so may be treated as travelling without a ticket.",
+    "A missing or stolen card should be reported through the app or at the counter. A replacement costs $5, and the remaining days are moved to the new card.",
+    "Unused passes can be refunded within 14 days of purchase. Once a pass has been used, no refund is given.",
+    "Bicycles may be taken on trams outside the peak periods of 7 to 9 a.m. and 4 to 6 p.m. Only folding bicycles are allowed on buses.",
+    "Small pets may travel in a closed carrier. Assistance dogs are welcome at any time."
+   ]
+  },
+  {
+   "id": "H3D-08",
+   "lang": "fil",
+   "passages": [
+    "Ang Malinaw Water District ang nagbibigay ng serbisyo ng tubig sa labindalawang barangay ng bayan ng San Rufino.",
+    "Ang mag-aaplay ng bagong koneksiyon ay dapat magsumite ng balidong ID, katibayan ng pagmamay-ari ng lupa o kontrata sa upa, at sketch ng lokasyon ng bahay.",
+    "Ang bayad sa pagpapakabit ay PHP 3,200, kasama na ang metro. Maaari itong hulugan sa loob ng apat na buwan.",
+    "Ikakabit ang linya sa loob ng pitong araw ng trabaho matapos mabayaran ang unang hulog.",
+    "Binabasa ang metro tuwing unang linggo ng buwan. Tiyaking walang nakaharang dito at nakatali ang mga aso.",
+    "Ang bayarin ay dapat mabayaran sa loob ng 15 araw mula sa petsa ng pagkakahatid nito. May dagdag na 10% ang mga nahuhuling bayad.",
+    "Maaaring magbayad sa aming opisina sa Kalye Mabolo, sa mga awtorisadong botika, o gamit ang TubigPay app.",
+    "Puputulin ang serbisyo kapag dalawang buwan nang hindi nababayaran ang bill. Ang muling pagkakabit ay nagkakahalaga ng PHP 400.",
+    "Kung may tagas sa tubo bago ang metro, ang Water District ang magpapaayos nito nang libre. Kung lampas na sa metro ang tagas, ang may-ari ng bahay ang gagastos.",
+    "Ang mga reklamo tungkol sa biglang pagtaas ng konsumo ay isusulat sa form na makukuha sa Window 3. Susuriin ang metro sa loob ng limang araw.",
+    "May 5% na diskuwento ang mga senior citizen kung nakapangalan sa kanila ang koneksiyon at hindi lalampas sa 30 metro kubiko ang nagamit sa isang buwan."
+   ]
+  },
+  {
+   "id": "H3D-09",
+   "lang": "fil",
+   "passages": [
+    "Bukas na ang aplikasyon para sa Gabay-Aral Scholarship ng Barangay Maligaya para sa darating na taong panuruan.",
+    "Maaaring mag-aplay ang mga estudyanteng papasok sa kolehiyo o kursong bokasyonal, hindi lalampas sa 24 anyos, at tatlong taon nang naninirahan sa barangay.",
+    "Ang pinagsamang kita ng pamilya ay hindi dapat humigit sa PHP 18,000 kada buwan.",
+    "Ihanda ang report card, sertipiko ng paninirahan, katibayan ng kita ng magulang, at dalawang litratong 2x2.",
+    "Ipasa ang mga dokumento sa opisina ng barangay, hanapin si Gng. Lualhati Sereno, hanggang ika-30 ng Mayo. Hindi tinatanggap ang aplikasyon sa email.",
+    "May pagsusulit sa Ingles, Matematika, at Filipino sa ika-12 ng Hunyo, alas-otso ng umaga, sa covered court. Magdala ng lapis at ID.",
+    "Ipapaskil ang listahan ng mga nakapasa sa bulletin board ng barangay at sa aming Facebook page sa ika-28 ng Hunyo.",
+    "Tatanggap ang bawat iskolar ng PHP 7,500 kada semestre. Direkta itong ihuhulog sa kaniyang bank account.",
+    "Kailangang mapanatili ng iskolar ang markang hindi bababa sa 80 sa lahat ng asignatura. Ang bababa rito ay bibigyan ng isang semestre para makabawi bago alisin sa programa.",
+    "Bilang kapalit, maglilingkod ang iskolar nang 20 oras bawat semestre sa pagtuturo sa mga bata o paglilinis ng kapaligiran.",
+    "Isang miyembro lamang ng bawat pamilya ang maaaring maging iskolar sa iisang panahon."
+   ]
+  },
+  {
+   "id": "H3D-10",
+   "lang": "fil",
+   "passages": [
+    "Maligayang pagdating sa Casa Belinda Dormitory. Basahin ang mga patakarang ito bago pumirma sa kontrata.",
+    "Ang upa sa bawat kama ay PHP 2,800 kada buwan at sinisingil tuwing unang araw. Kasama na rito ang tubig, ngunit hiwalay ang kuryente.",
+    "Sa paglipat, magbabayad ng isang buwang paunang upa at isang buwang deposito. Ibinabalik ang deposito kung walang sira ang kuwarto at nagpasabi nang 30 araw bago umalis.",
+    "Isinasara ang gate nang alas-diyes ng gabi. Ang may trabaho sa gabi ay kukuha ng espesyal na pass sa katiwala.",
+    "Hanggang alas-siyete ng gabi lamang ang mga bisita at sa sala lang sila maaaring manatili. Hindi sila puwedeng matulog dito.",
+    "Bawal magluto sa kuwarto. May kusina sa unang palapag na bukas mula alas-singko ng umaga hanggang alas-nuwebe ng gabi.",
+    "Nakatakda ang araw ng paglalaba ng bawat kuwarto; tingnan ang iskedyul sa likod ng pinto. Sa bubungan ang sampayan.",
+    "Katahimikan ang ipinatutupad mula alas-nuwebe ng gabi. Gumamit ng earphone kung makikinig ng musika.",
+    "Hindi pinapayagan ang anumang alagang hayop, kahit isda o ibon.",
+    "Ipagbigay-alam sa katiwala na si Mang Doro ang mga sirang ilaw, gripo, o kandado. Inaayos ang mga ito sa loob ng tatlong araw.",
+    "Ang mahuling naninigarilyo o umiinom ng alak sa loob ay bibigyan ng babala. Sa ikalawang paglabag, paaalisin na siya.",
+    "Itago ang mahahalagang gamit sa locker na may sariling kandado. Walang pananagutan ang dormitoryo sa mga nawawalang gamit."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "H3Q-001",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "My washer jumps all over the floor and I just got it. What did I forget to do?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-002",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "who do i call when it breaks",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-003",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "I'm selling my flat with the washer in it. Can the buyer still use the guarantee?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-004",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "Can I pay extra to get a longer guarantee?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-005",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "How long until someone comes to fix it?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-006",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "They've fixed the same problem three times already this year. Do I get a new one?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-007",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "If the repair person says nothing is wrong, do I still pay?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "H3Q-008",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "How often am I supposed to rinse out the filter?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-009",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "How much electricity does it use per wash?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-010",
+   "lang": "en",
+   "document": "H3D-01",
+   "question": "I run a small laundry shop with this machine. Will they pay for damage?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "H3Q-011",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "What time does the bus leave?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-012",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "Money is really tight this month. Is there any help so my son can still go?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-013",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "Does my daughter need to bring her own lunch?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-014",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "What should the kids wear?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-015",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "Is there wheelchair access at the place they're visiting?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-016",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "My child has asthma. What do I do with her puffer?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "H3Q-017",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "can he take his phone",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-018",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "How much spending money is okay?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-019",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "I'd like to come along and help, can I?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-020",
+   "lang": "en",
+   "document": "H3D-02",
+   "question": "How many teachers are going with them?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-021",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "Can I get to my stuff at night, like around 9?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-022",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "What happens if I lose my key?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "H3Q-023",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "Will they sell my furniture if I don't pay for months?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-024",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "I want to keep my camping stove's gas tank in there. Is that fine?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-025",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "How do I move out and get my sixty dollars back?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-026",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "Are there security cameras watching the units?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-027",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "Can I set up my tools and fix bikes inside the unit?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-028",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "who pays if my boxes get ruined",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-029",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "Can they put the price up on me?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "H3Q-030",
+   "lang": "en",
+   "document": "H3D-03",
+   "question": "Do they have a van I can rent for moving day?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-031",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "What shots does my dog need before staying?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-032",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "My flight lands at 8 in the evening. What happens if I can't pick him up in time?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-033",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "Is my 3 month old puppy ok to stay with you?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-034",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "I have two beagles. Do I get a discount?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "H3Q-035",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "what if he gets sick while im away",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-036",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "Can you give him a bath and trim his nails?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-037",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "How much exercise will she get?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-038",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "Do I have to pack her meals?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "H3Q-039",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "We might need to call off the trip. Will we get our money back?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-040",
+   "lang": "en",
+   "document": "H3D-04",
+   "question": "Can I check on my dog through a webcam?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-041",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "I woke up with a fever. Can I just text my boss?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-042",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "Can I save my leftover vacation days for next year?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-043",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "I've been sick for a week. Do I need a paper from the doctor?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-044",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "How far ahead do I have to ask for time off?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-045",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "I'm quitting next month and still have vacation left. What happens to it?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "H3Q-046",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "We're adopting a baby. How much time do I get?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-047",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "Do we get a Christmas bonus?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-048",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "Can I take a week off in the middle of December?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "H3Q-049",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "I want to go travelling for two months. Would they hold my job?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-050",
+   "lang": "en",
+   "document": "H3D-05",
+   "question": "Can I work from home on some days?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-051",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "Can I have breakfast before I come in?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-052",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "I live alone. Can I just take a taxi home by myself?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-053",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "When can I go back to my office job?",
+   "answerable": true,
+   "answerPassage": 13
+  },
+  {
+   "id": "H3Q-054",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "I take pills for my sugar. Should I still take them that day?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-055",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "when can i get the cut wet",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-056",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "How much will I be charged for the operation?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-057",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "Do I need to come back to get the stitches out?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "H3Q-058",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "I've caught a cold and my surgery is on Monday, what now?",
+   "answerable": true,
+   "answerPassage": 12
+  },
+  {
+   "id": "H3Q-059",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "What signs mean I should rush to the hospital?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-060",
+   "lang": "en",
+   "document": "H3D-06",
+   "question": "Can my wife sit with me while I'm being operated on?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-061",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "I think someone stole my card. Do I lose the days I already paid for?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-062",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "Can I let my brother use it on weekends?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-063",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "Will it get me to the airport?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-064",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "How much is it for my 70 year old mother?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-065",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "Do I pay extra for my four year old?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-066",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "where do i buy one",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-067",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "Is there wifi on the bus?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-068",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "Can I bring my bike on the tram at 8 in the morning?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-069",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "I bought one but never used it. Can I return it?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-070",
+   "lang": "en",
+   "document": "H3D-07",
+   "question": "What time does the last bus run?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-071",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "Magkano po ang magpakabit ng tubig?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-072",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "Ang taas bigla ng bill namin ngayong buwan, saan po ako magrereklamo?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-073",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "Nakalimutan kong magbayad nang dalawang buwan. Mawawalan ba kami ng tubig?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "H3Q-074",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "May tumutulong tubo sa loob ng bakuran namin, lampas na sa metro. Sino ang sasagot sa gastos?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-075",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "Ligtas bang inumin nang diretso ang tubig sa gripo?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-076",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "Ano ang mga papeles na dadalhin ko kung gusto kong magpalinya?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-077",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "pwede ba magbayad gamit ang cellphone",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-078",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "May bawas ba sa bayad ang lola ko na 68 anyos?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-079",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "Ilang araw bago makabitan kapag nakabayad na?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "H3Q-080",
+   "lang": "fil",
+   "document": "H3D-08",
+   "question": "May trabaho bang bakante sa opisina ninyo?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-081",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Kailan po ang huling araw ng pagpapasa?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-082",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Iskolar na po ang ate ko, puwede pa rin ba akong mag-apply?",
+   "answerable": true,
+   "answerPassage": 10
+  },
+  {
+   "id": "H3Q-083",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Magkano ang matatanggap ko?",
+   "answerable": true,
+   "answerPassage": 7
+  },
+  {
+   "id": "H3Q-084",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Paano kung bumagsak ang isang grade ko, matatanggal ba agad ako?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-085",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Sagot din ba nila ang dorm at pamasahe ko?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-086",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Saan ko makikita kung pumasa ako sa exam?",
+   "answerable": true,
+   "answerPassage": 6
+  },
+  {
+   "id": "H3Q-087",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "25 na ako, pwede pa ba",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-088",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "May kailangan ba akong gawin para sa barangay kapalit ng pera?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-089",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Ano ang lalabas sa exam?",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-090",
+   "lang": "fil",
+   "document": "H3D-09",
+   "question": "Puwede ba akong lumipat ng kurso habang iskolar?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-091",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Hanggang anong oras ako puwedeng umuwi sa gabi?",
+   "answerable": true,
+   "answerPassage": 3
+  },
+  {
+   "id": "H3Q-092",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Puwede bang makitulog ang pinsan ko ng isang gabi?",
+   "answerable": true,
+   "answerPassage": 4
+  },
+  {
+   "id": "H3Q-093",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Sira po yung gripo sa banyo namin, kanino ko sasabihin?",
+   "answerable": true,
+   "answerPassage": 9
+  },
+  {
+   "id": "H3Q-094",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Magkano ang renta?",
+   "answerable": true,
+   "answerPassage": 1
+  },
+  {
+   "id": "H3Q-095",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "May wifi po ba kayo?",
+   "answerable": false,
+   "answerPassage": null
+  },
+  {
+   "id": "H3Q-096",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Gusto ko sanang magdala ng pusa, okay lang ba?",
+   "answerable": true,
+   "answerPassage": 8
+  },
+  {
+   "id": "H3Q-097",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "saan pwede magsaing",
+   "answerable": true,
+   "answerPassage": 5
+  },
+  {
+   "id": "H3Q-098",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Paano ko makukuha ulit ang deposito ko pag lumipat na ako?",
+   "answerable": true,
+   "answerPassage": 2
+  },
+  {
+   "id": "H3Q-099",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "Nanakawan ako ng laptop, babayaran ba nila?",
+   "answerable": true,
+   "answerPassage": 11
+  },
+  {
+   "id": "H3Q-100",
+   "lang": "fil",
+   "document": "H3D-10",
+   "question": "May paradahan ba ng motor?",
+   "answerable": false,
+   "answerPassage": null
+  }
+ ]
+}
