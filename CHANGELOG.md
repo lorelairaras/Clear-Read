@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - Apache License 2.0 for everything except the `research/` folder.
 - Changed words are underlined in the simpler wording.
 - Short meanings in [brackets] after some hard words. Both can be turned off in Reading settings.
+- A page that checks your own writing with fixed rules and no AI. Nothing changes unless you choose it.
 - A page with the license of every package the app uses, made at each build.
 
 ### Fixed

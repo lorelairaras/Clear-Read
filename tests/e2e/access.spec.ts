@@ -31,7 +31,7 @@ for (const name of ['light', 'dark', 'contrast']) {
       await scan(page, tool);
       if (await page.locator('dialog[open]').count()) await page.keyboard.press('Escape');
     }
-    for (const place of ['saved', 'settings', 'help', 'licenses', 'research']) {
+    for (const place of ['saved', 'settings', 'help', 'write', 'licenses', 'research']) {
       await page.goto(`./#/${place}`);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await scan(page, place);

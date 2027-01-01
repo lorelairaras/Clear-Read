@@ -322,6 +322,15 @@ mark { background: var(--mark); color: var(--ink); padding: 0 0.25rem; }
 .help p + div { margin-top: 1.25rem; }
 .help summary { padding: 0.75rem 0; cursor: pointer; overflow-wrap: anywhere; }
 .license-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; padding-bottom: 1rem; }
+.writing { max-width: 46rem; }
+.writing > .field { margin-top: 1.5rem; }
+.writing > .muted { margin: 0.5rem 0 1rem; }
+.results { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.results h3 { margin: 1.75rem 0 0.5rem; }
+.findings { list-style: none; display: grid; gap: 1rem; margin: 1rem 0; }
+.findings li { display: grid; gap: 0.5rem; padding: 1rem 1.125rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.findings blockquote { overflow-wrap: anywhere; white-space: pre-wrap; }
+.finding-why { font-weight: 600; }
 .research details { border-bottom: 1px solid var(--line); }
 .research summary { padding: 0.875rem 0; cursor: pointer; font-weight: 550; }
 .research section > h2 { margin-bottom: 0.75rem; }

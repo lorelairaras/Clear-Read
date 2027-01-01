@@ -18,7 +18,7 @@ const any: Guard = () => true;
  * The hard word must stand alone as a noun. Before another noun it is often part of a name or a
  * longer term, such as "consent decree", "Beneficiary Designation Form" or "defendant corporation".
  */
-const ALONE = /^(?:\s*(?:$|[.,;:)])|\s+(?:shall|must|may|might|will|would|can|cannot|could|should|is|are|was|were|has|have|had|do|does|did|who|whose|that|as|not|also|and|or|of|to|for|in|on|at|by|from|under|over|with|within|without|against|if|upon|unless|until|before|after|during|when|where|except|first|agrees?|pays?|ng|ang|sa|na|ay|at|o)\b)/i;
+const ALONE = /^(?:\s*(?:$|[.,;:)])|\s+(?:shall|must|may|might|will|would|can|cannot|could|should|is|are|was|were|has|have|had|do|does|did|who|whose|that|as|not|also|and|or|of|to|for|in|on|at|by|from|under|over|with|within|without|against|if|upon|unless|until|before|after|during|when|where|except|first|prior|agrees?|pays?|ng|ang|sa|na|ay|at|o)\b)/i;
 /** In "third-party defendant" and similar terms the roles are different. */
 const party: Guard = (start, rest) => ALONE.test(rest) && !/-(?:party|claim|defendant|plaintiff)\s+$|\b(?:cross|counter|third|co)[- ]?\s*$/i.test(start);
 

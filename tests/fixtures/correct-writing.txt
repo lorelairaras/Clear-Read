@@ -1,0 +1,259 @@
+Dear Ms. Reyes, thank you for meeting with me on Tuesday.
+I am writing to apply for the position of office assistant.
+Please find attached my résumé and two letters of reference.
+I look forward to hearing from you.
+Yours sincerely, Maria Dela Cruz
+Mrs. dela Cruz will chair the meeting.
+Mr. and Mrs. de Leon live next door.
+Gov. de la Rosa signed the bill.
+Our office is open Mon. to Fri. from 8 a.m. to 5 p.m.
+The course runs from Jan. to Mar. every year.
+Classes start in Sept. and end in April.
+Turn left at Rizal Ave. and walk two blocks.
+The shop is on Quezon Blvd. near the church.
+123 Mabini St., Brgy. San Roque, Quezon City 1100
+Unit 4B, 22 Ayala Ave. corner Paseo de Roxas, Makati
+Mix 2 tbsp. of sugar with 1 cup of water.
+Add 1 tsp. salt and stir well.
+The box weighs 12 kgs. and the bag weighs 3 lbs. more.
+It took 3 hrs. and 20 mins. to finish.
+Order 50 pcs. of the blue folder.
+The avg. score was 82.
+Govt. offices will be closed on Monday.
+The Univ. of the Philippines is in Diliman.
+Pls. call me when you arrive.
+See the notes in Smith et al. for more.
+See Smith, ibid. at 45.
+Yahoo! has changed its home page.
+Jeopardy! is on at seven.
+Sales were flat last year. iPhone sales grew.
+I sold my bike online. eBay took a small fee.
+The judges reached a unanimous decision.
+It was a unanimous vote.
+He visited a Ukrainian bakery.
+She plays a ukulele at night.
+They dreamed of a utopia.
+It was a utopian idea.
+The scan showed a uterine cyst.
+The doctor examined a uterus model.
+It was an onerous task.
+The contract has an onerous clause.
+This is a unidirectional link.
+The data has a unimodal shape.
+We ate an éclair after lunch.
+He is an émigré from France.
+She studied at an école in Paris.
+We had an hors d'oeuvre before dinner.
+The film is an homage to her father.
+It is a European law and a one-off payment.
+She waited an hour for an honest answer.
+He is an heir to a union leader.
+It took a year to get a uniform.
+This is an umbrella, not a unicorn.
+An urgent call came from an usher.
+A eulogy was read by a euro-zone minister.
+Open the file as an html page.
+Please send me a url for the page.
+Plug in a usb drive.
+He said he saw a ufo.
+The app has a ui problem.
+I need an sms from you to confirm.
+Save it as an xlsx file.
+She has an mba from Ateneo.
+Get an mri scan next week.
+Ask for an nbi clearance at the mall.
+Choose a or b.
+Sides a and b are equal.
+The letter a is a vowel.
+Solve for a in the equation.
+A is for apple, and B is for ball.
+A and B are points on the line.
+A or B is the right answer.
+Question 5: A and C are both correct.
+Let i be the row number.
+The value of i is always positive.
+See parts i, ii and iii of the form.
+Items i and ii are required.
+for i in range(10):
+for (let i = 0; i < n; i++) { total += i; }
+if a == b: print("yes")
+Run git add . before you commit.
+Type cd .. to go up a folder.
+const size = wide ? 10 : 5;
+npm install && npm run build
+SELECT name,email,phone FROM users;
+name,email,phone
+Juan,,Cruz,Manila
+first_name,last_name,city
+Tags: food,travel,family
+The function takes max(first,second).
+Name  Age  City
+Juan  34  Cebu
+Rice		50
+Item		Qty		Price
+Coffee  ₱45
+Name:  Juan Cruz
+Signature          Date
+"We the People . . . do ordain and establish this Constitution."
+The report says the plan was "late . . . and over budget."
+He paused . . . then he spoke.
+Wait... I forgot my keys.
+What it was was a mistake.
+What they are are friends.
+All they were were excuses.
+He said that that was fine.
+She had had enough.
+The problem is is that we are late.
+Bring the OR or the receipt.
+Is it an AND or OR or NOT gate?
+The nurse works in the OR or the ICU.
+We went to see The The in London.
+Ay ay ay, ang init!
+Ay, ay, nahulog ako.
+The cheers grew loud: we, we, we!
+It is the one he looked at at noon.
+The man I spoke to to get the form was kind.
+The might of Rome was great.
+They feared the might of armies.
+You must of course bring an ID.
+We would of necessity close early.
+She might, of all people, agree.
+I have been busy as of late.
+Mr. Teh will meet you at noon.
+We ordered teh tarik and roti.
+Her name is Teh Hong Piow.
+The word "recieve" is a common misspelling of "receive".
+Write "definitely", not "definately".
+He wrote, "I will see you tommorow [sic]."
+The firm is called Acheive Fitness Ltd.
+Die Adresse lautet Hauptstrasse 5.
+An adjective modifies a noun.
+The term "a lot" is two words.
+Her favourite colour is grey, and she travelled to the theatre.
+The organisation has a programme for labour rights.
+The organization has a program for labor rights.
+He needs a driver's licence to practise.
+The cheque arrived whilst I was away.
+I realise the neighbours apologised.
+Pay PHP 1,500.50 on or before 5 June 2026.
+The total is ₱12,345.67, VAT included.
+The price rose 3.5% to $1,200.
+Call (02) 8123-4567 or 0917 123 4567.
+Meet me at 10:30 a.m. on 12/05/2026.
+The meeting is at 7 p.m. and ends at 9 p.m. sharp.
+Send it to juan.cruz@example.com, please.
+Visit https://www.example.com/a,b?x=1 for details.
+Open report_final_v2.docx and budget.xlsx.
+The file adress.csv holds the list.
+Edit the file index.html first.
+See www.example.org. Then call us.
+Node.js is a tool for running JavaScript.
+The .env file is private.
+I use .NET at work.
+1. Bring your ID.
+2. Fill out the form.
+a. the first item
+i. the first point
+ii. the second point
+(a) a copy of the lease
+- milk, eggs, bread
+* one dozen eggs
+| Name | Age |  City |
+| a | b | c |
+Garcia, J. (2019). The reading gap. Manila Press.
+Reyes, A., & Cruz, B. (2020). Water use. Journal of Farming, 12(3), 45–67.
+(Smith 45; Jones 12)
+Smith, J. et al. (2018) found the same result.
+See Fig. 2 and Table 3, pp. 12–15.
+Cf. Santos v. Cruz, G.R. No. 12345, June 5, 2001.
+No. 5 is missing. So is no. 7.
+The road not taken is a poem by Robert Frost.
+Roses are red, violets are blue.
+the fog comes on small feet
+i carry your words with me
+so much rain, so little time
+O wind, blow soft and low;
+"Stop!" he shouted. "Why?" she asked.
+"Are you coming?" she asked.
+She asked, 'May I go?' and left.
+Who? What? When? Nobody knew.
+Is it red? blue? green? We never knew.
+Oh no! not again!
+lol ok see you later :)
+See you there ;)
+Thanks!! See you soon.
+brb, gotta go
+Hmm... maybe later.
+k. see u at 5
+omg yes! can't wait
+Happy birthday 🎂 to you!
+The café is next to the naïve art museum.
+El Niño raised the heat in Parañaque.
+Let’s go to Peñafrancia in Naga.
+Magandang umaga po sa inyong lahat.
+Pumunta ka sa opisina bukas ng umaga.
+Ang mga bata ay naglalaro sa labas.
+Kumain na ba kayo ng almusal?
+Ito ang aklat na binili ko kahapon.
+Paki-send po ng form sa akin.
+Halo-halo ang paborito ko.
+Araw-araw akong naglalakad papunta sa trabaho.
+Hindi ko alam kung saan siya pupunta.
+Mag-aral kang mabuti para sa exam.
+Salamat po sa tulong ninyo.
+Si Ana ay guro at si Ben ay nars.
+Ano ba iyan? Hindi ko maintindihan.
+Ika-5 ng Hunyo ang huling araw ng pagpasa.
+Dapat isumite ang form bago mag-alas singko.
+Nasa Lungsod ng Maynila ang tanggapan.
+Sa a-uno ng Mayo ang simula.
+Sa a onse ng Hulyo ang alis namin.
+Nag-meeting kami kanina with the client.
+I-send mo na lang sa email ko, please.
+Sorry late ako, traffic sa EDSA.
+Mag-o-order ako ng lunch, sama ka?
+Pa-check naman ng report, thanks po.
+Let's meet sa mall, then kain tayo.
+Ok lang ba kung bukas na lang?
+An mga tawo sa Samar maupay.
+The results show a clear link between sleep and memory.
+In this study, we asked 120 students about their habits.
+The experiment was repeated three times.
+Water boils at 100 degrees Celsius at sea level.
+According to the survey, most people prefer tea.
+This essay argues that libraries matter.
+The war ended in 1945, and many cities were rebuilt.
+Photosynthesis turns light into energy.
+H2O is the formula for water.
+The quarterly report is due on Friday.
+Revenue fell by 4% in the third quarter.
+The committee agreed to meet again in May.
+All staff must submit their timesheets by noon.
+The manager approved a one-day leave.
+We will send an invoice once the order ships.
+Your account was credited on June 3.
+Please let me know if you have any questions.
+It was an honor to meet you.
+He has an M.A. in history and an LL.B. degree.
+She is an FBI agent and he is a NATO officer.
+He works for a U.S. company.
+We saw an 18th-century house and an 8-foot wall.
+It is a historic day for an historic town.
+She used a herb from the garden.
+The result is a x b.
+Vitamins A and E are good for you.
+He earned an A and a B.
+That is an "easy" one.
+The boy who cried "wolf" was not believed.
+Dinner is at six, isn't it? Yes, it is.
+I'd like a cup of tea, please.
+The students' books are on the teacher's desk.
+Rock 'n' roll will never die.
+Bring pen, paper, etc. to class.
+We sell fruits, e.g. mangoes, and nuts, i.e. cashews.
+Size: 10 x 12 in. and up.
+The max. load is 500 kg.
+Use approx. two cups.
+Dr. Jose P. Rizal was born in Calamba.
+Sto. Tomas and Sta. Ana are towns.
+Ph.D. students may apply.

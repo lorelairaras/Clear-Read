@@ -40,10 +40,14 @@ const lockedRanges = (text: string) => [
   ...addressRanges(text),
 ];
 
-function reword(text: string, language: 'en' | 'fil'): { text: string; changes: WordChange[] } {
+/** Each place where a rule applies, with its position in the text. */
+export interface Swap { at: number; from: string; to: string }
+
+export function reword(text: string, language: 'en' | 'fil'): { text: string; changes: WordChange[]; swaps: Swap[] } {
   const { pattern, lookup } = RULES[language];
   const locked = lockedRanges(text);
   const changes: WordChange[] = [];
+  const swaps: Swap[] = [];
   let result = text.replace(pattern, (match: string, offset: number) => {
     if (locked.some(([from, to]) => offset >= from && offset < to)) return match;
     const before = text.slice(0, offset);
@@ -53,7 +57,9 @@ function reword(text: string, language: 'en' | 'fil'): { text: string; changes: 
     const rule = lookup.get(match.toLowerCase().replace(/\s+/g, ' '));
     if (!rule || (rule.when && !rule.when(before, text.slice(offset + match.length)))) return match;
     changes.push([match, rule.to]);
-    return `\u0001${starts && /^\p{Lu}/u.test(match) ? capitalize(rule.to) : rule.to}`;
+    const to = starts && /^\p{Lu}/u.test(match) ? capitalize(rule.to) : rule.to;
+    swaps.push({ at: offset, from: match, to });
+    return `\u0001${to}`;
   });
   // Keep "a" and "an" right in front of a swapped word.
   result = result.replace(/\b(a|an)(\s+)\u0001(\p{L}+)/giu, (all: string, article: string, space: string, letter: string, offset: number) => {
@@ -62,7 +68,7 @@ function reword(text: string, language: 'en' | 'fil'): { text: string; changes: 
     const fixed = /^(?:[aeio]|u(?!s|ni))/i.test(letter) ? 'an' : 'a';
     return `${/^A/.test(article) ? capitalize(fixed) : fixed}${space}${letter}`;
   });
-  return { text: result.replaceAll('\u0001', ''), changes };
+  return { text: result.replaceAll('\u0001', ''), changes, swaps };
 }
 
 export function plainSentence(segment: Pick<Segment, 'id' | 'text' | 'kind'>, documentLanguage: Language, options: PlainOptions = {}): PlainSentence {

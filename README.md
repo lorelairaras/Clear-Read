@@ -14,6 +14,7 @@ Status: `1.0.0-rc.1`, a release candidate. It is a reading aid. It does not give
 - Shows the original and simpler wording side by side, or one at a time
 - Lists requirements, limits, exceptions, dates, amounts and contacts, each linked to its place
 - Finds passages that match a question, and says so when it finds nothing
+- Checks your own writing for common slips and hard wording, with fixed rules and no AI
 - Explains hard words, and keeps notes, bookmarks and highlights
 - Lets you correct text that was read wrongly from a scan, and keeps the older text
 - Works without a connection after the first visit
@@ -28,7 +29,7 @@ Status: `1.0.0-rc.1`, a release candidate. It is a reading aid. It does not give
 - Question search matches words. In testing it put the right passage first for 9 of 30 new questions, and in the first three for 16 of 30.
 - No study with readers has been done, so there is no proof yet that it improves understanding.
 
-Full results: [test report](docs/test-report_v1.1.0.md).
+Full results: [test report](docs/test-report_v1.2.0.md).
 
 ## Run it
 
@@ -50,7 +51,7 @@ Every push to `main` runs all checks. If they pass, the site is published to Git
 
 ## Documents
 
-[User guide](docs/user-guide_v1.1.0.md) · [Architecture](docs/architecture_v1.0.0.md) · [Privacy and threats](docs/privacy-and-threat-model_v1.1.0.md) · [Requirements](docs/requirements-and-traceability_v1.1.0.md) · [Test report](docs/test-report_v1.0.2.md) · [Status and handover](docs/status-and-handover_v1.0.2.md) · [Document register](docs/document-register_v1.0.1.md) · [Research](research/)
+[User guide](docs/user-guide_v1.2.0.md) · [Architecture](docs/architecture_v1.0.0.md) · [Privacy and threats](docs/privacy-and-threat-model_v1.1.0.md) · [Requirements](docs/requirements-and-traceability_v1.2.0.md) · [Test report](docs/test-report_v1.2.0.md) · [Status and handover](docs/status-and-handover_v1.0.2.md) · [Document register](docs/document-register_v1.0.1.md) · [Research](research/)
 
 ## License
 

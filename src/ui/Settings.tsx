@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { listModels, ModelError, type ModelErrorCode } from '../ai/local';
 import { makeBackup, restoreBackup } from '../storage/backup';
+import { setDraft } from './draft';
 import { deleteEverything, listDocuments, listReports } from '../storage/repository';
 import { cancelProcessing } from '../import/pipeline';
 import { isWorking } from '../domain/state';
@@ -68,7 +69,7 @@ function Data() {
       <div role="alert">{message?.bad && <Notice tone="warn">{message.text}</Notice>}</div>
       <button type="button" className="danger-text" onClick={() => setConfirming(true)}>{t('deleteAll')}</button>
       {confirming && <Confirm title={t('deleteAllTitle')} body={t('deleteAllBody')} action={t('deleteAll')} onClose={() => setConfirming(false)}
-        onConfirm={() => { setConfirming(false); void work(async () => { for (const document of await listDocuments()) if (isWorking(document.state)) await cancelProcessing(document.id); await deleteEverything(); announce(t('deletedAll')); return null; }, 'deleteFailed'); }} />}
+        onConfirm={() => { setConfirming(false); setDraft(''); void work(async () => { for (const document of await listDocuments()) if (isWorking(document.state)) await cancelProcessing(document.id); await deleteEverything(); announce(t('deletedAll')); return null; }, 'deleteFailed'); }} />}
     </section>
   );
 }

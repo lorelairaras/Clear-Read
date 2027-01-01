@@ -1,4 +1,4 @@
-import { Bookmark, CircleHelp, FileText, Settings2 } from 'lucide-react';
+import { Bookmark, CircleHelp, FileText, PenLine, Settings2 } from 'lucide-react';
 import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { recoverInterrupted } from '../import/pipeline';
 import { AnnounceProvider, Logo } from './components';
@@ -14,6 +14,7 @@ import { Saved } from './Saved';
 import { Settings } from './Settings';
 
 const Licenses = lazy(() => import('./Licenses'));
+const Writing = lazy(() => import('./Writing'));
 const Research = lazy(() => import('./Research').then((module) => ({ default: module.Research })));
 
 class ErrorBoundary extends Component<{ children: ReactNode; message: string; action: string }, { failed: boolean }> {
@@ -58,7 +59,7 @@ function Shell() {
     update?.postMessage('activate');
   };
 
-  const links = [['documents', FileText], ['saved', Bookmark], ['settings', Settings2], ['help', CircleHelp]] as const;
+  const links = [['documents', FileText], ['saved', Bookmark], ['write', PenLine], ['settings', Settings2], ['help', CircleHelp]] as const;
   const active = route.name === 'read' || route.name === 'review' ? 'documents' : route.name;
   const body = () => {
     switch (route.name) {
@@ -69,6 +70,7 @@ function Shell() {
       case 'help': return <Help />;
       case 'research': return <Suspense fallback={<p role="status">{t('loading')}</p>}><Research /></Suspense>;
       case 'licenses': return <Suspense fallback={<p role="status">{t('loading')}</p>}><Licenses /></Suspense>;
+      case 'write': return <Suspense fallback={<p role="status">{t('loading')}</p>}><Writing /></Suspense>;
       default: return <Documents />;
     }
   };
@@ -77,7 +79,7 @@ function Shell() {
       <button type="button" className="skip" onClick={() => main.current?.focus()}>{t('skip')}</button>
       <header className="app-head">
         <a href={href('documents')} className="home"><Logo /></a>
-        <nav aria-label={t('nav')}>{links.map(([name, Icon]) => <a key={name} href={href(name)} aria-current={active === name ? 'page' : undefined}><Icon aria-hidden /><span>{t(name)}</span></a>)}</nav>
+        <nav aria-label={t('nav')}>{links.map(([name, Icon]) => <a key={name} href={href(name)} aria-current={active === name ? 'page' : undefined}><Icon aria-hidden /><span>{t(name === 'write' ? 'writeNav' : name)}</span></a>)}</nav>
       </header>
       {!online && <p className="strip" role="status">{t('offline')}</p>}
       {update && <p className="strip" role="status">{t('updateReady')} <button type="button" className="link" onClick={applyUpdate}>{t('updateNow')}</button></p>}
