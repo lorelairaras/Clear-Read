@@ -36,6 +36,16 @@ non-refundable|You will not get this money back.|Hindi na maibabalik ang perang 
 non-transferable|You cannot give or sell it to another person.|Hindi maaaring ibigay o ibenta sa iba.
 residue|What is left over.|Ang natira.
 consent|Agreement to let something happen.|Pagpayag.
+remuneration|Pay for work.|Bayad sa trabaho.
+reimbursement|Money paid back to you for something you already paid.|Perang ibinabalik sa iyo para sa nabayaran mo na.
+revoked|Cancelled by the office that gave it.|Binawi ng tanggapang nagbigay nito.
+rescinded|Cancelled.|Binawi.
+moratorium|A temporary stop.|Pansamantalang pagtigil.
+next of kin|Your closest living relative.|Ang pinakamalapit mong kamag-anak na buhay.
+complainant|The person who makes a complaint.|Ang taong nagrereklamo.
+plaintiff|The person who files a case in court.|Ang taong nagsampa ng kaso sa korte.
+defendant|The person a court case is against.|Ang taong inihabla sa korte.
+concurrently|At the same time.|Sabay.
 data subject|The person whose personal information it is.|Ang taong may-ari ng personal na impormasyon.
 `;
 export const GLOSSARY: readonly GlossaryEntry[] = LIST.trim().split('\n').map((line) => {

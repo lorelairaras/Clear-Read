@@ -229,6 +229,9 @@ h3.doc-heading { font-size: calc(var(--reading-size) * 1.15); }
 .items { list-style: disc; padding-inline-start: 1.5rem; }
 .items .numbered { list-style: none; margin-inline-start: -1.5rem; }
 .highlight { background: var(--mark); box-shadow: 0 0 0 0.125rem var(--mark); border-radius: 0.125rem; }
+.changed-word { text-decoration: underline 2px var(--plum); text-underline-offset: 0.2em; text-decoration-skip-ink: none; }
+.hint { font-family: var(--text); font-size: 0.875em; color: var(--ink-soft); }
+.highlight .hint, .speaking .hint { color: var(--ink); }
 .bookmark { border-bottom: 2px solid var(--plum); }
 .speaking { background: var(--speak); box-shadow: 0 0 0 0.125rem var(--speak); }
 .source-button { min-height: 2rem; margin-top: 0.25rem; padding: 0.125rem 0.5rem; margin-inline-start: -0.5rem; border-color: transparent; background: none; color: var(--ink-soft); font-size: 0.9375rem; font-weight: 500; }
@@ -286,7 +289,7 @@ thead th { background: var(--sunken); }
 .picture { background: var(--sunken); padding: 0.5rem; border-radius: var(--radius); }
 .picture canvas, .picture img { display: block; width: 100%; height: auto; background: #fff; }
 .leave-focus { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 5; }
-[data-focus] :is(.app-head, .strip, .reader-head, .outline, .tool, .source-button, .simple-note) { display: none; }
+[data-focus] :is(.app-head, .strip, .reader-head, .outline, .tool, .source-button) { display: none; }
 [data-focus] .reader-grid { display: block; }
 [data-focus] .page { max-width: 68rem; margin: 0 auto; }
 [data-focus] .block.original, [data-focus] .block.simplified, [data-focus] .doc-heading { margin-inline: auto; max-width: var(--reading-width); }
@@ -338,7 +341,7 @@ mark { background: var(--mark); color: var(--ink); padding: 0 0.25rem; }
 @media (forced-colors: active) { .choice input:checked + span, button[aria-pressed='true'], .app-head nav a[aria-current] { outline: 2px solid Highlight; outline-offset: -4px; } }
 @media print {
   .app-head, .strip, .back, .toolbar, .tool-tabs, .outline, .tool, .pager, .source-button, .toast-area, .page-head button, .resumed, .leave-focus { display: none !important; }
-  :root { --paper: #fff; --surface: #fff; --ink: #000; --ink-soft: #333; --lilac: #fff; }
+  :root, :root[data-theme] { color-scheme: light; --paper: #fff; --surface: #fff; --ink: #000; --ink-soft: #333; --line: #999; --plum: #45244b; --lilac: #fff; --mark: #f8e3a1; --speak: #fff; }
   main { padding: 0; max-width: none; }
   .reader-grid { display: block; }
   .block { break-inside: avoid; }

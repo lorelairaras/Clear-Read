@@ -1,5 +1,6 @@
 import { ArrowLeft, ChevronLeft, ChevronRight, Focus, Printer, Settings2, Volume2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { changedRanges, definedWords, placeHints } from '../domain/hints';
 import { plainSentence } from '../domain/plain';
 import { segmentPages } from '../domain/segment';
 import type { DocumentRecord, MarkRecord, PositionRecord, ReadingView, VersionRecord } from '../domain/types';
@@ -10,6 +11,7 @@ import { useMedia, usePageTitle, useStored } from './hooks';
 import { useT, type Key } from './i18n';
 import { hasPictures, PagePicture } from './PagePicture';
 import { ReadingPrefs } from './ReadingPrefs';
+import { usePrefs } from './prefs';
 import { go, href, type Route } from './router';
 import { ToolBody, toolLabel, TOOLS, type Tool } from './Tools';
 import { useSpeech } from './useSpeech';
@@ -79,6 +81,10 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
   const pageSegments = useMemo(() => segments.filter((segment) => segment.page === page), [segments, page]);
   const blocks = useMemo(() => groupBlocks(pageSegments), [pageSegments]);
   const plain = useMemo(() => new Map(pageSegments.map((segment) => [segment.id, plainSentence(segment, record.language)])), [pageSegments, record.language]);
+  const { showChanges, showHints, language } = usePrefs();
+  const defined = useMemo(() => definedWords(segments.map((segment) => segment.text)), [segments]);
+  const hints = useMemo(() => (showHints ? placeHints(pageSegments.map(({ id, kind, block }) => ({ id, kind, block, text: plain.get(id)!.text })), language, defined) : new Map()), [showHints, pageSegments, plain, language, defined]);
+  const changes = useMemo(() => new Map(showChanges ? pageSegments.filter(({ id }) => plain.get(id)!.status === 'reworded').map(({ id, text }) => [id, changedRanges(text, plain.get(id)!.text)] as const) : []), [showChanges, pageSegments, plain]);
   const pageMarks = useMemo(() => marks.filter((mark) => mark.version === version.version && mark.page === page), [marks, version, page]);
   const outline = useMemo(() => segments.filter((segment) => segment.kind === 'heading'), [segments]);
   const anyChange = [...plain.values()].some((sentence) => sentence.status === 'reworded');
@@ -185,10 +191,10 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
           {pageRecord.status === 'read' && pageRecord.method === 'ocr' && <p className="muted">{t('fromPicture')} <a href={href('review', record.id, { page })}>{t('review')}</a></p>}
           {!showingPicture && hasPictures(record) && pageRecord.method !== 'corrected' && blocks.some((block) => block.kind === 'row') && <Notice actions={<button type="button" onClick={() => { setView('original'); setPicture(true); }}>{t('seePicture')}</button>}>{t('tableNote')}</Notice>}
           {pageRecord.status === 'blank' && <p className="muted">{t('blankPage')}</p>}
-          {view !== 'original' && blocks.length > 0 && <p className="simple-note">{t(anyChange ? 'simplifiedNote' : 'nothingChanged')}</p>}
+          {view !== 'original' && blocks.length > 0 && <p className="simple-note">{t(anyChange ? 'simplifiedNote' : hints.size ? 'noSimplerHere' : 'nothingChanged')}{anyChange && showChanges && ` ${t('changesLegend')}`}{hints.size > 0 && ` ${t('hintsLegend')}`}</p>}
           {view === 'compare' && <div className="compare-head" aria-hidden="true"><span>{t('original')}</span><span>{t('simplified')}</span></div>}
           {showingPicture ? <PagePicture document={record} page={page} />
-            : <div className="blocks"><PageBlocks blocks={blocks} document={record} version={version.version} view={view} plain={plain} marks={pageMarks} speaking={speaking} located={located} /></div>}
+            : <div className="blocks"><PageBlocks blocks={blocks} document={record} version={version.version} view={view} plain={plain} hints={hints} changes={changes} marks={pageMarks} speaking={speaking} located={located} /></div>}
           {pager}
         </div>
         {tool && wide && <aside className="tool" aria-label={t(toolLabel[tool])}><header><h2>{t(toolLabel[tool])}</h2><button type="button" className="icon" aria-label={t('close')} onClick={() => setTool(null)}><X aria-hidden /></button></header><ToolBody key={tool} tool={tool} {...toolProps} /></aside>}

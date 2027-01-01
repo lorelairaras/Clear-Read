@@ -1,6 +1,27 @@
 import { expect, test } from '@playwright/test';
 import { counts, GUIDE, openGuide, row } from './helpers';
 
+test('changed words are marked, hard words get a short meaning, and both can be turned off', async ({ page }) => {
+  await openGuide(page);
+  await page.getByRole('link', { name: 'Next' }).click();
+  const block = page.locator('.block').filter({ hasText: 'Any person residing' });
+  const simple = block.locator('.simple-text');
+  await expect(simple.locator('.changed-word')).toHaveText(['get', 'before']);
+  await expect(simple).toContainText('written consent [permission] from a parent');
+  await expect(block.locator('.source-text')).not.toContainText('[permission]');
+  await expect(page.locator('.simple-note')).toContainText('Small words in [brackets] were added by ClearRead');
+  await block.getByRole('button', { name: /^Source and notes/ }).click();
+  await expect(block.locator('.source-details')).toContainText('Meanings added by ClearRead: consent [permission]');
+  await page.getByRole('button', { name: 'Reading settings' }).click();
+  await page.getByLabel('Mark changed words').uncheck();
+  await page.getByLabel('Show short meanings').uncheck();
+  await expect(page.locator('.changed-word, .hint')).toHaveCount(0);
+  await expect(simple).toContainText('must get written consent from a parent or guardian before submitting the form.');
+  await page.reload();
+  await expect(simple).toContainText('before submitting');
+  await expect(page.locator('.changed-word, .hint')).toHaveCount(0);
+});
+
 test('compare, check the source, mark, resume and delete', async ({ page }) => {
   await openGuide(page);
   await page.getByRole('link', { name: 'Next' }).click();

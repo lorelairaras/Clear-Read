@@ -1,5 +1,6 @@
 import { Bookmark, Flag, Highlighter, Link2, StickyNote } from 'lucide-react';
 import { memo, useContext, useState, type FormEvent, type ReactNode } from 'react';
+import { sentenceParts, type PlacedHint } from '../domain/hints';
 import type { PlainSentence } from '../domain/plain';
 import { REPORT_KINDS, type DocumentRecord, type MarkKind, type MarkRecord, type ReadingView, type ReportKind, type Segment } from '../domain/types';
 import { deleteMark, saveMark, saveReport } from '../storage/repository';
@@ -25,6 +26,8 @@ interface Shared {
   version: number;
   view: ReadingView;
   plain: Map<string, PlainSentence>;
+  hints: Map<string, PlacedHint[]>;
+  changes: Map<string, [number, number][]>;
   marks: readonly MarkRecord[];
   speaking: string | null;
   located: string | null;
@@ -62,21 +65,25 @@ function Table({ rows, lang }: { rows: Segment[]; lang: string }) {
 function BlockRow({ block, ...shared }: Shared & { block: Block }) {
   const { t, language } = useContext(LanguageContext);
   const [open, setOpen] = useState(false);
-  const { view, plain, marks, speaking, located } = shared;
+  const { view, plain, hints, changes, marks, speaking, located } = shared;
   const lang = documentLang(shared.document);
   if (block.kind === 'heading') {
     const Tag = `h${Math.min(6, block.level + 1)}` as 'h2';
     const segment = block.segments[0]!;
     return <Tag className={`doc-heading ${located === segment.id ? 'located' : ''}`} data-segment={segment.id} tabIndex={-1} lang={lang}>{segment.text}</Tag>;
   }
-  const changed = block.segments.some((segment) => plain.get(segment.id)?.status === 'reworded');
+  const changed = block.segments.some((segment) => plain.get(segment.id)?.status === 'reworded' || hints.has(segment.id));
+  const simpler = (segment: Segment) => sentenceParts(plain.get(segment.id)!.text, changes.get(segment.id) ?? [], hints.get(segment.id) ?? []).map((part, index) => {
+    if (part.kind === 'hint') return <span key={index} className="hint" lang={language}> [{part.text}]</span>;
+    return part.kind === 'changed' ? <span key={index} className="changed-word">{part.text}</span> : part.text;
+  });
   const look = (segment: Segment) => [
     marks.some((mark) => mark.segmentId === segment.id && mark.kind === 'highlight') && 'highlight',
     marks.some((mark) => mark.segmentId === segment.id && mark.kind === 'bookmark') && 'bookmark',
     speaking === segment.id && 'speaking', located === segment.id && 'located',
   ].filter(Boolean).join(' ');
   const sentences = (simple: boolean, main: boolean) => block.segments.map((segment) => (
-    <span key={segment.id} data-segment={main ? segment.id : undefined} tabIndex={main ? -1 : undefined} className={look(segment)}>{simple ? plain.get(segment.id)!.text : segment.text}{' '}</span>
+    <span key={segment.id} data-segment={main ? segment.id : undefined} tabIndex={main ? -1 : undefined} className={look(segment)}>{simple ? simpler(segment) : segment.text}{' '}</span>
   ));
   const id = `source-${block.segments[0]!.id.replace('.', '-')}`;
   const count = marks.filter((mark) => block.segments.some((segment) => segment.id === mark.segmentId)).length;
@@ -93,7 +100,7 @@ function BlockRow({ block, ...shared }: Shared & { block: Block }) {
   );
 }
 
-function SourceDetails({ block, document, version, plain, marks }: Shared & { block: Block }) {
+function SourceDetails({ block, document, version, plain, hints, marks }: Shared & { block: Block }) {
   const t = useT();
   const announce = useAnnounce();
   const [noteFor, setNoteFor] = useState<Segment | null>(null);
@@ -116,6 +123,7 @@ function SourceDetails({ block, document, version, plain, marks }: Shared & { bl
               <blockquote lang={documentLang(document)}>{segment.text}</blockquote>
               {simple.status === 'reworded' && <p><strong>{t('shownAs')}:</strong> {simple.text}</p>}
               {simple.status === 'reworded' && simple.changes.length > 0 && <p className="changes"><strong>{t('changed')}:</strong> {simple.changes.map(([from, to], index) => <span key={index}>“{from}” {t('becomes')} “{to}”</span>)}</p>}
+              {hints.has(segment.id) && <p className="changes"><strong>{t('hintsAdded')}:</strong> {hints.get(segment.id)!.map((hint) => <span key={hint.at}>{hint.word} [{hint.text}]</span>)}</p>}
               <p className="muted">{t(`status_${simple.status}`, { problems: simple.problems.map((problem) => t(`p_${problem}`)).join(', ') })}</p>
               {marks.filter((mark) => mark.segmentId === segment.id && mark.kind === 'note').map((mark) => <p key={mark.id} className="note-text">{mark.note}</p>)}
               <div className="actions small">
@@ -129,7 +137,7 @@ function SourceDetails({ block, document, version, plain, marks }: Shared & { bl
         })}
       </ol>
       {noteFor && <NoteDialog quote={noteFor.text} onClose={() => setNoteFor(null)} onSave={async (note) => { await saveMark({ ...newMark(document.id, version, noteFor, 'note'), note }); setNoteFor(null); announce(t('noteSaved')); }} />}
-      {reportFor && <ReportDialog segment={reportFor} shown={plain.get(reportFor.id)!.text} documentId={document.id} version={version} onClose={() => setReportFor(null)} />}
+      {reportFor && <ReportDialog segment={reportFor} shown={sentenceParts(plain.get(reportFor.id)!.text, [], hints.get(reportFor.id) ?? []).map((part) => (part.kind === 'hint' ? ` [${part.text}]` : part.text)).join('')} documentId={document.id} version={version} onClose={() => setReportFor(null)} />}
     </div>
   );
 }

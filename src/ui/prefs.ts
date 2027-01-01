@@ -7,6 +7,8 @@ const shape = z.object({
   width: z.enum(['s', 'm', 'l']).catch('m'),
   face: z.enum(['serif', 'clear']).catch('serif'),
   theme: z.enum(['system', 'light', 'dark', 'contrast']).catch('system'),
+  showChanges: z.boolean().catch(true),
+  showHints: z.boolean().catch(true),
   language: z.enum(['en', 'fil']).catch('en'),
   modelOn: z.boolean().catch(false),
   model: z.string().max(200).catch(''),
@@ -45,7 +47,7 @@ export function setPrefs(change: Partial<Prefs>) {
   }
   tell();
 }
-export const resetReading = () => setPrefs({ size: 'm', spacing: 'm', width: 'm', face: 'serif', theme: 'system' });
+export const resetReading = () => setPrefs({ size: 'm', spacing: 'm', width: 'm', face: 'serif', theme: 'system', showChanges: true, showHints: true });
 export const usePrefs = () =>
   useSyncExternalStore((listener) => { listeners.add(listener); return () => void listeners.delete(listener); }, getPrefs);
 
