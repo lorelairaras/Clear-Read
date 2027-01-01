@@ -134,7 +134,7 @@ export default function Writing() {
         <Section wide title={t('writeText')}>
           <div className="editor">
             {/* Some browsers send text to an online spelling service, so the browser's own checker stays off. */}
-            <textarea ref={area} aria-label={t('writeText')} rows={12} autoComplete="off" aria-invalid={tooLong || undefined} value={text} placeholder={t('writeHint')} spellCheck={false} autoCorrect="off" autoCapitalize="sentences" data-gramm="false" aria-describedby={note} onChange={(event) => { write(event.target.value); }} />
+            <textarea ref={area} aria-label={t('writeText')} rows={8} autoComplete="off" aria-invalid={tooLong || undefined} value={text} placeholder={t('writeHint')} spellCheck={false} autoCorrect="off" autoCapitalize="sentences" data-gramm="false" aria-describedby={note} onChange={(event) => { write(event.target.value); }} />
             <div className="editor-bar">
               <p>{t('writeCounts', live)}</p>
               <div>

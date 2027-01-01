@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { addGuide, GUIDE } from './helpers';
+import { addGuide, GUIDE, row } from './helpers';
 
 test('a new document can be opened at once from the message that it is ready', async ({ page }) => {
   await addGuide(page);
@@ -67,4 +67,13 @@ test('printing with a tool open shows the document and not the tool', async ({ p
   await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
   await expect(page.locator('dialog[open]')).toBeHidden();
   await expect(page.getByText('This guide is a made-up example').first()).toBeVisible();
+});
+
+test('a document with unsure words is not called ready to read', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'text recognition is slow here, and the page is the same');
+  await page.goto('./');
+  await page.getByRole('button', { name: /Workshop Instructions/ }).click();
+  await expect(row(page, 'Workshop Instructions')).toContainText(/Ready|Needs review/, { timeout: 40_000 });
+  const ready = (await row(page, 'Workshop Instructions').innerText()).includes('Ready');
+  await expect(page.getByText('Ready to read')).toHaveCount(ready ? 1 : 0);
 });

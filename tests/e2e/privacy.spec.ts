@@ -37,7 +37,7 @@ async function withModel(page: Page, claims: unknown, delay = 0) {
   await models.selectOption('stand-in:test');
   await page.goto('./#/documents');
   await addFiles(page, [{ name: 'notice.txt', buffer: Buffer.from(SOURCE) }]);
-  await page.getByRole('link', { name: 'notice' }).click();
+  await page.getByRole('link', { name: 'notice', exact: true }).click();
   await page.getByRole('button', { name: 'Local AI' }).click();
   await page.getByRole('button', { name: 'Reword this page' }).click();
 }

@@ -4,8 +4,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+### Changed
+
+- A new look with lotus colors. Every page uses the same layout and the same parts.
+- Visual rules now aim for WCAG 2.2 Level AAA: stronger contrast, bigger buttons, shorter lines and a clear focus outline.
+- A roomier writing page, with suggestions beside the text on wide screens.
+- On a phone, the most used reading tools stay in view and the rest are under More.
+
 ### Added
 
+- Read now, for a document you just added. A bar that shows how far along you are. A card at the end with what to do next.
+- Ready-made questions in Ask, and an example on the writing page.
 - Apache License 2.0 for everything except the `research/` folder.
 - Changed words are underlined in the simpler wording.
 - Short meanings in [brackets] after some hard words. Both can be turned off in Reading settings.
@@ -17,6 +26,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Fixed
 
+- Printing with a tool open could cover the document.
+- Labels could overlap or break inside a word on small phones.
 - "Shall" is now shown as "will" where nobody has to act, and stays a duty where somebody does.
 - Question search claimed an answer for some questions the document does not answer.
 - On some servers, saved fonts and pages that load later did not open without a connection.

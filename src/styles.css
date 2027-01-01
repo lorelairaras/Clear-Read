@@ -131,7 +131,7 @@ textarea { max-width: 36em; padding: 0.875rem 1rem; font-size: 1.0625rem; line-h
 .editor { overflow: clip; max-width: 41rem; border: 2px solid var(--control); border-radius: var(--radius); background: var(--surface); }
 .editor:focus-within { border-color: var(--accent); }
 .editor:has([aria-invalid='true']) { border-color: var(--danger); }
-.editor textarea { display: block; max-width: none; min-height: 17rem; padding: var(--s4) 1.125rem; border: 0; border-radius: 0; font-size: 1.125rem; line-height: 1.7; }
+.editor textarea { display: block; max-width: none; min-height: 14rem; padding: var(--s4) 1.125rem; border: 0; border-radius: 0; font-size: 1.125rem; line-height: 1.7; }
 .editor textarea:focus-visible { outline-offset: -4px; }
 .editor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s4); padding: var(--s2); padding-inline-start: 1.125rem; border-top: 1px solid var(--line); background: var(--paper); }
 .editor-bar > div { display: flex; flex-wrap: wrap; gap: var(--s1); margin-inline-start: -0.75rem; }

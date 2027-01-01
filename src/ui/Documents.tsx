@@ -97,7 +97,7 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
   const review = visible.filter((document) => document.state === 'needs_review');
   const next = lastRead.map((place) => ({ place, document: documents.find((document) => document.id === place.id && document.currentVersion > 0 && !document.archived) })).find((entry) => entry.document);
   const selected = documents.find((document) => document.id === open);
-  const added = documents.find((document) => document.id === fresh && document.currentVersion > 0 && !isWorking(document.state) && !document.archived);
+  const added = documents.find((document) => document.id === fresh && document.state === 'ready' && !document.archived);
   /** With a few documents, a list is quicker to read than to search. */
   const searchable = documents.length > 3 || tags.length > 0 || documents.some((document) => document.archived);
   const filtered = query || show !== 'all' || active;
