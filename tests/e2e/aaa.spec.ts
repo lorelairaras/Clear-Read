@@ -67,7 +67,7 @@ const problems = async (page: Page, where: string) => {
 };
 const theme = (page: Page, name: string) => page.evaluate((value) => { document.documentElement.dataset.theme = value; }, name);
 
-for (const name of ['light', 'dark', 'contrast']) {
+for (const name of ['light', 'dark', 'contrast', 'own']) {
   test(`strictest visual rules, ${name} colors`, async ({ page }) => {
     test.slow();
     const found: string[] = [];

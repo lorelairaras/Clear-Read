@@ -53,6 +53,13 @@
   --water: #001a33; --water-line: #7fd0ff; --warn: #fff; --warn-paper: #000; --warn-line: #ffe600;
   --good: #7dffb0; --leaf: #000; --danger: #ffc4c4; --mark: #4a4200; --mark-line: #ffe600; --speak: #004d26;
 }
+/* The reader's own two colors. Everything is drawn from them, so one contrast check covers every screen. */
+:root[data-theme='own'] {
+  --paper: var(--own-paper); --surface: var(--own-paper); --sunken: var(--own-paper); --petal: var(--own-paper); --water: var(--own-paper); --warn-paper: var(--own-paper); --leaf: var(--own-paper); --mark: var(--own-paper); --speak: var(--own-paper); --on-accent: var(--own-paper);
+  --ink: var(--own-ink); --ink-soft: var(--own-ink); --control: var(--own-ink); --accent: var(--own-ink); --accent-deep: var(--own-ink); --petal-line: var(--own-ink); --water-line: var(--own-ink); --warn: var(--own-ink); --warn-line: var(--own-ink); --good: var(--own-ink); --danger: var(--own-ink); --mark-line: var(--own-ink);
+  --line: color-mix(in srgb, var(--own-ink) 40%, var(--own-paper));
+}
+:root[data-theme='own']:where([data-tone='dark']) { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-family: var(--text); background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding: 5rem 0; }
@@ -126,6 +133,9 @@ a.place { display: inline-flex; align-items: center; min-height: var(--touch); m
 input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea { width: 100%; min-height: var(--touch); padding: 0.5rem 0.75rem; border: 1px solid var(--control); border-radius: var(--radius); background: var(--surface); }
 /* Every large text box looks the same: roomy, with letters a little bigger than the labels around it. */
 textarea { max-width: 36em; padding: 0.875rem 1rem; font-size: 1.0625rem; line-height: 1.65; resize: vertical; min-height: 9rem; }
+.own-colors { display: grid; gap: var(--s4); justify-items: start; }
+.pickers { display: flex; flex-wrap: wrap; gap: var(--s5); }
+input[type='color'] { width: 6rem; height: var(--touch); padding: var(--s1); cursor: pointer; }
 ::placeholder { color: var(--ink-soft); opacity: 1; }
 /* The text box and its buttons share one frame, because they belong together. */
 .editor { overflow: clip; max-width: 41rem; border: 2px solid var(--control); border-radius: var(--radius); background: var(--surface); }
@@ -207,7 +217,7 @@ main { max-width: 66rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 2.75rem) cl
 .lily .pad { fill: var(--art-pad-a); } .lily .pad-far { fill: var(--art-pad-b); } .lily .petal { fill: var(--art-petal-c); }
 .pad-vein { stroke: var(--art-line); stroke-width: 1.5; opacity: 0.6; }
 .stem { stroke: var(--art-stem); stroke-width: 3; }
-[data-theme='contrast'] :is(.pond, .lily) { display: none; }
+:is([data-theme='contrast'], [data-theme='own']) :is(.pond, .lily) { display: none; }
 @media (max-width: 47.99rem) { .lily { display: none; } }
 
 .notice { display: flex; gap: 0.875rem; padding: 1rem 1.125rem; border: 1px solid var(--water-line); border-radius: var(--radius); background: var(--water); }

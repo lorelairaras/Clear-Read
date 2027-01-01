@@ -12,8 +12,8 @@ export default defineConfig({
   webServer: { command: 'npm run preview', url: 'http://localhost:4317/', reuseExistingServer: !process.env.CI },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: /(reading|access|writing|aaa|flow)\.spec/ },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(reading|files|writing)\.spec/ },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /(reading|files|writing)\.spec/ },
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: /(reading|access|writing|aaa|flow|own-colors)\.spec/ },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: /(reading|files|writing|own-colors)\.spec/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: /(reading|files|writing|own-colors)\.spec/ },
   ],
 });
