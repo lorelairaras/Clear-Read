@@ -7,7 +7,7 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   timeout: 45_000,
   expect: { timeout: 8_000 },
-  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://localhost:4317/', trace: 'retain-on-failure', serviceWorkers: 'block' },
   webServer: { command: 'npm run preview', url: 'http://localhost:4317/', reuseExistingServer: !process.env.CI },
   projects: [
