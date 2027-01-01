@@ -9,7 +9,7 @@
 
 - A wording rule must keep the meaning in **every** sentence where it can match. Add a test with a sentence that should change and one that should not.
 - Never weaken a meaning check to make a test pass.
-- Do not tune rules on `benchmark/heldout*.json`. Use `benchmark/dev.json`.
+- Do not open or tune rules on `benchmark/heldout_v3.0.0.json`. Use the `benchmark/dev*.json` files. `heldout.json` (sentences) and `heldout-questions_v2.0.0.json` are older sets that now belong to development.
 - Filipino wording needs review by someone who reads Filipino well.
 - Use made-up documents only. Never add a real person's document.
 - Keep interface text short and plain, in both languages.

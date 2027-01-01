@@ -99,6 +99,7 @@ describe('questions in everyday words', () => {
     ['Ayon sa batas, bawal manigarilyo sa loob.', 'May diskuwento ba ang mga bata?', 'not-found'],
     ['The office is open on Monday.', 'Is there a swimming pool?', 'not-found'],
   ])('%s %s %s', (text, question, status) => expect(find(text, question).status).toBe(status));
+  it('knows that renting out is subletting', () => expect(find('The Lessee shall pay the monthly rent on time.\n\nThe Lessor may terminate this lease if rent remains unpaid.\n\nSubletting is prohibited unless the Lessor agrees in writing.', 'Can I rent it out to someone else?').first).toContain('Subletting'));
   it('keeps what the reader wants back', () => expect(find('Lost cards must be returned to the desk.\n\nYour deposit is refunded within 30 days.', 'Can I get my deposit back?').first).toBe('Your deposit is refunded within 30 days.'));
   it('uses the sentence next to a match in the same paragraph', () => {
     const result = ask('What do I bring for the vaccine?', segmentPages([page('Children get a vaccine on Wednesday. Bring the yellow booklet.\n\nBring your own chair to the meeting.')]));

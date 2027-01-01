@@ -519,7 +519,7 @@ All notices shall be in writing and shall be deemed received three (3) days afte
 The Licensee shall not reproduce, modify or distribute the Software.
 > The Licensee shall not reproduce, modify or distribute the Software.
 The provisions of Sections 4 and 7 shall survive the termination of this Agreement.
-> The provisions of Sections 4 and 7 shall survive the end of this Agreement.
+> The provisions of Sections 4 and 7 shall survive the termination of this Agreement.
 The purchase price shall be payable in six (6) equal monthly installments commencing on 1 July 2026.
 > The purchase price shall be payable in 6 equal monthly installments commencing on 1 July 2026.
 Sponsors shall ascertain that the minor has the consent of both parents.
@@ -723,9 +723,9 @@ The purchased goods cannot be returned.
 The monthly rental income must be declared.
 > The monthly rental income must be declared.
 The following officers shall constitute the executive committee.
-> The following officers will count as the executive committee.
+> The following officers shall constitute the executive committee.
 A majority of the members shall constitute a quorum.
-> A majority of the members will count as a quorum.
+> A majority of the members shall constitute a quorum.
 Silence shall not constitute acceptance of the offer.
 > Silence will not count as acceptance of the offer.
 Nothing in this form shall be construed as a waiver of your rights.
@@ -921,7 +921,7 @@ The sum due or owing to the supplier is P40,000.
 The flight was cancelled owing to bad weather.
 > The flight was cancelled because of bad weather.
 He shall be reimbursed for all expenses.
-> He must be paid back for all expenses.
+> He must be reimbursed for all expenses.
 The loan must not be used for the purpose of gambling.
 > The loan must not be used for gambling.
 Coverage is contingent upon payment of the premium.
@@ -1040,3 +1040,455 @@ Ang aplikasyon ay dapat isumite kaagad sa tanggapan ng barangay.
 > Ang aplikasyon ay dapat isumite agad sa opisina ng barangay.
 Sapagkat huli ang bayad, may karagdagang multa na P200.
 > Dahil huli ang bayad, may dagdag na multa na P200.
+The Lessee shall remit the monthly rental on or before the fifth day of each calendar month.
+> The Lessee must pay the monthly rent on or before the fifth day of each calendar month.
+The Lessor may terminate this Agreement upon thirty (30) days' prior written notice to the Lessee.
+> The Lessor may end this Agreement upon 30 days' prior written notice to the Lessee.
+The security deposit shall be refunded within sixty days after the Lessee vacates the premises, less any deductions for unpaid utilities.
+> The security deposit must be refunded within sixty days after the Lessee vacates the premises, less any deductions for unpaid utilities.
+No alterations or additions to the premises shall be made without the prior written consent of the Lessor.
+> No alterations or additions to the premises shall be made without the prior written consent of the Lessor.
+The Tenant shall not sublet the unit or assign this lease in whole or in part.
+> The Tenant shall not sublet the unit or assign this lease in whole or in part.
+In the event that the Tenant fails to pay rent for two consecutive months, the Landlord may commence eviction proceedings.
+> If the Tenant fails to pay rent for two consecutive months, the Landlord may start eviction proceedings.
+The Landlord shall be responsible for major structural repairs, except those occasioned by the negligence of the Tenant.
+> The Landlord shall be responsible for major structural repairs, except those occasioned by the negligence of the Tenant.
+Pets are prohibited unless the Landlord has given written authorization.
+> Pets are not allowed unless the Landlord has given written authorization.
+The Lessee hereby acknowledges receipt of the keys and an inventory of the furnishings.
+> The Lessee acknowledges receipt of the keys and an inventory of the furnishings.
+Failure to vacate the premises upon expiration of the lease will result in a penalty of P1,000 per day.
+> Failure to vacate the premises upon expiration of the lease will result in a penalty of P1,000 per day.
+The Borrower promises to pay the principal amount together with interest at the rate of 2.5% per month.
+> The Borrower promises to pay the principal amount together with interest at the rate of 2.5% per month.
+Interest shall accrue on the outstanding balance from the date of disbursement until fully paid.
+> Interest will accrue on the unpaid balance from the date of disbursement until fully paid.
+A late payment charge equivalent to 5% of the amount due will be imposed on overdue installments.
+> A late payment charge equivalent to 5% of the amount due will be imposed on overdue installments.
+The Lender may, at its sole discretion, declare the entire unpaid balance immediately due and payable.
+> The Lender may, at its sole discretion, declare the entire unpaid balance immediately due and payable.
+The Borrower may prepay the loan in full at any time without incurring a prepayment penalty.
+> The Borrower may prepay the loan in full at any time without incurring a prepayment penalty.
+The co-maker shall be jointly and severally liable with the Borrower for the full amount of the loan.
+> The co-maker shall be jointly and severally liable with the Borrower for the full amount of the loan.
+Collateral shall be forfeited in favor of the Lender should the Borrower default on three installments.
+> Collateral will be forfeited in favor of the Lender should the Borrower default on three installments.
+Your application for a personal loan has been declined due to insufficient credit history.
+> Your application for a personal loan has been declined due to insufficient credit history.
+The annual percentage rate is subject to change without prior notice.
+> The annual percentage rate is subject to change without prior notice.
+Should you dispute a transaction, notify the bank within twenty calendar days from the statement date.
+> If you dispute a transaction, notify the bank within twenty calendar days from the statement date.
+Take one tablet orally twice daily with food for seven days.
+> Take one tablet by mouth twice daily with food for seven days.
+Discontinue use and consult a physician if symptoms persist for more than three days.
+> Stop use and consult a doctor if symptoms persist for more than three days.
+Do not operate heavy machinery while taking this medication, as it may cause drowsiness.
+> Do not operate heavy machinery while taking this medicine, as it may cause drowsiness.
+This medicine is contraindicated in patients with severe renal impairment.
+> This medicine is contraindicated in patients with severe renal impairment.
+Patients must refrain from eating or drinking for at least eight hours prior to the procedure.
+> Patients must refrain from eating or drinking for at least eight hours before the procedure.
+The patient was advised to return for a follow-up consultation after two weeks.
+> The patient was advised to return for a follow-up consultation after two weeks.
+Do not administer this vaccine to individuals with a known allergy to eggs.
+> Do not administer this vaccine to people with a known allergy to eggs.
+The physician will determine the appropriate dosage based on your weight and kidney function.
+> The doctor will determine the appropriate dosage based on your weight and kidney function.
+Adverse reactions may include nausea, dizziness, and elevated blood pressure.
+> Bad reactions may include nausea, dizziness, and elevated blood pressure.
+Do not exceed four doses in any twenty-four hour period.
+> Do not exceed four doses in any twenty-four hour period.
+I hereby authorize the hospital to release my medical records to my insurance provider.
+> I authorize the hospital to release my medical records to my insurance provider.
+You have the right to refuse treatment to the extent permitted by law.
+> You have the right to refuse treatment to the extent permitted by law.
+Seek immediate medical attention if you experience difficulty breathing or swelling of the face.
+> Seek immediate medical attention if you experience difficulty breathing or swelling of the face.
+The surgery was performed without complications and the patient tolerated the anesthesia well.
+> The surgery was performed without complications and the patient tolerated the anesthesia well.
+Keep the wound dry and change the dressing daily until the sutures are removed.
+> Keep the wound dry and change the dressing daily until the sutures are removed.
+Applicants must submit a duly accomplished application form together with two valid government-issued IDs.
+> Applicants must submit a completed application form together with two valid government-issued IDs.
+Incomplete applications will not be processed.
+> Incomplete applications will not be processed.
+The applicant must be a resident of the municipality for at least six months immediately preceding the date of application.
+> The applicant must be a resident of the municipality for at least six months immediately preceding the date of application.
+Any person who knowingly provides false information shall be subject to a fine, imprisonment, or both.
+> Any person who knowingly provides false information shall be subject to a fine, imprisonment, or both.
+The permit is valid for one year from the date of issuance and is renewable annually.
+> The permit is valid for one year from the date of issuance and is renewable yearly.
+Beneficiaries shall be entitled to a monthly stipend of P1,000, provided that they are not receiving any other pension.
+> Beneficiaries will have a right to a monthly stipend of P1,000, provided that they are not receiving any other pension.
+Claims filed after the prescribed period shall be denied.
+> Claims filed after the prescribed period will be denied.
+The agency reserves the right to verify the information submitted by the applicant.
+> The agency may verify the information submitted by the applicant.
+Payment of real property tax may be made in four equal quarterly installments.
+> Payment of real property tax may be made in four equal quarterly installments.
+Passport applicants must appear in person, except for minors below one year of age.
+> Passport applicants must appear in person, except for minors below one year of age.
+You are required to appear before the court on March 15, 2027 at 9:00 a.m.
+> You must appear before the court on March 15, 2027 at 9:00 a.m.
+The respondent is given fifteen days from receipt of the summons within which to file an answer.
+> The respondent is given fifteen days from receipt of the summons within which to file an answer.
+The decision shall become final and executory unless an appeal is filed within fifteen days.
+> The decision shall become final and executory unless an appeal is filed within fifteen days.
+Employees are entitled to five days of service incentive leave after rendering one year of service.
+> Employees have a right to five days of service incentive leave after rendering one year of service.
+The Employee shall not disclose confidential information during or after the term of employment.
+> The Employee must not disclose confidential information during or after the term of employment.
+Either party may terminate the employment contract by giving at least thirty days' notice.
+> Either party may end the employment contract by giving at least thirty days' notice.
+The probationary period shall not exceed six months.
+> The probationary period shall not exceed six months.
+Overtime work must be approved in advance by the immediate supervisor.
+> Overtime work must be approved in advance by the immediate supervisor.
+Employees who are absent without leave for five consecutive days shall be deemed to have abandoned their positions.
+> Employees who are absent without leave for five consecutive days shall be deemed to have abandoned their positions.
+Salaries are paid on the 15th and 30th of each month.
+> Salaries are paid on the 15th and 30th of each month.
+The Company shall reimburse reasonable travel expenses upon submission of official receipts.
+> The Company shall reimburse reasonable travel expenses upon submission of official receipts.
+The insurer shall not be liable for losses arising from war, flood, or intentional acts of the insured.
+> The insurer will not be liable for losses arising from war, flood, or intentional acts of the insured.
+Coverage commences on the effective date stated in the policy schedule.
+> Coverage starts on the effective date stated in the policy schedule.
+The policyholder must notify the company of any claim as soon as practicable.
+> The policyholder must tell the company of any claim as soon as possible.
+Premiums not paid within the grace period of thirty-one days will cause the policy to lapse.
+> Premiums not paid within the grace period of thirty-one days will cause the policy to lapse.
+Pre-existing conditions are excluded from coverage for the first twelve months.
+> Pre-existing conditions are excluded from coverage for the first twelve months.
+The beneficiary may be changed at any time by written request, unless the designation is irrevocable.
+> The beneficiary may be changed at any time by written request, unless the designation is irrevocable.
+Parents are requested to attend the orientation on June 3 at the school gymnasium.
+> Parents are asked to attend the orientation on June 3 at the school gymnasium.
+Students with outstanding balances will not be permitted to take the final examinations.
+> Students with unpaid balances will not be allowed to take the final examinations.
+Enrollment shall be deemed complete only upon payment of the required fees.
+> Enrollment will be considered complete only upon payment of the required fees.
+The school shall not be held responsible for the loss of personal belongings.
+> The school shall not be held responsible for the loss of personal belongings.
+Your electricity service will be disconnected if payment is not received by April 10.
+> Your electricity service will be disconnected if payment is not received by April 10.
+Water supply will be interrupted from 8:00 p.m. to 5:00 a.m. for pipe maintenance.
+> Water supply will be interrupted from 8:00 p.m. to 5:00 a.m. for pipe maintenance.
+Residents are advised to store sufficient water prior to the scheduled interruption.
+> Residents should store enough water before the scheduled interruption.
+Please disregard this notice if payment has already been made.
+> Please disregard this notice if payment has already been made.
+The subscriber must maintain the service for a minimum period of twenty-four months.
+> The subscriber must maintain the service for a minimum period of twenty-four months.
+Early termination will incur a fee equal to the remaining monthly charges.
+> Early termination will incur a fee equal to the remaining monthly charges.
+We collect personal data solely for the purpose of processing your order.
+> We collect personal data only for processing your order.
+You may withdraw your consent at any time by contacting our data protection officer.
+> You may withdraw your consent at any time by contacting our data protection officer.
+By continuing to use the service, you agree to be bound by these terms.
+> By continuing to use the service, you agree to be bound by these terms.
+The warranty does not cover damage caused by misuse, accident, or unauthorized repair.
+> The warranty does not cover damage caused by misuse, accident, or unauthorized repair.
+Defective items may be exchanged within seven days of purchase upon presentation of the receipt.
+> Defective items may be exchanged within seven days of purchase upon presentation of the receipt.
+Ensure that the appliance is unplugged before cleaning.
+> Make sure that the appliance is unplugged before cleaning.
+The Seller warrants that the property is free from all liens and encumbrances.
+> The Seller warrants that the property is free from all liens and encumbrances.
+The Buyer shall bear the cost of transfer taxes and registration fees.
+> The Buyer shall pay for transfer taxes and registration fees.
+This Agreement constitutes the entire understanding between the parties and supersedes all prior agreements.
+> This Agreement constitutes the entire understanding between the parties and replaces all prior agreements.
+Evacuate the building immediately and proceed to the designated assembly area.
+> Evacuate the building immediately and go to the designated assembly area.
+Hindi maaaring ipaupa ng nangungupahan ang yunit sa iba nang walang nakasulat na pahintulot ng may-ari.
+> Hindi puwedeng ipaupa ng umuupa ang yunit sa iba nang walang nakasulat na pahintulot ng may-ari.
+Ang deposito ay ibabalik sa loob ng tatlumpung araw matapos lisanin ang paupahan.
+> Ang deposito ay ibabalik sa loob ng tatlumpung araw matapos lisanin ang paupahan.
+Kung hindi makabayad sa takdang petsa, magkakaroon ng multa na 5% bawat buwan.
+> Kung hindi makabayad sa takdang petsa, magkakaroon ng multa na 5% bawat buwan.
+Ang nanghiram ay nangangakong babayaran ang buong halaga ng utang kasama ang interes.
+> Ang nanghiram ay nangangakong babayaran ang buong halaga ng utang kasama ang interes.
+Inumin ang gamot na ito dalawang beses sa isang araw pagkatapos kumain.
+> Inumin ang gamot na ito dalawang beses sa isang araw pagkatapos kumain.
+Huwag ihinto ang pag-inom ng gamot nang hindi kumukonsulta sa inyong doktor.
+> Huwag ihinto ang pag-inom ng gamot nang hindi kumukonsulta sa inyong doktor.
+Agad na magtungo sa pinakamalapit na ospital kung nahihirapang huminga.
+> Agad na pumunta sa pinakamalapit na ospital kung nahihirapang huminga.
+Ang pasyente ay kinakailangang mag-ayuno ng walong oras bago ang pagsusuri ng dugo.
+> Ang pasyente ay kailangang mag-ayuno ng walong oras bago ang pagsusuri ng dugo.
+Ang mga aplikante ay kinakailangang magsumite ng kumpletong dokumento bago ang ika-30 ng Hunyo.
+> Ang mga aplikante ay kailangang magpasa ng kumpletong dokumento bago ang ika-30 ng Hunyo.
+Hindi tatanggapin ang mga aplikasyong kulang sa kinakailangang dokumento.
+> Hindi tatanggapin ang mga aplikasyong kulang sa kailangang dokumento.
+Ang sinumang lumabag sa ordinansang ito ay papatawan ng multang P2,000 o pagkakakulong ng hindi hihigit sa tatlong buwan.
+> Ang sinumang lumabag sa ordinansang ito ay papatawan ng multang P2,000 o pagkakakulong ng hindi hihigit sa tatlong buwan.
+Ang benepisyaryo ay may karapatang tumanggap ng buwanang pensiyon na nagkakahalaga ng P1,000.
+> Ang benepisyaryo ay may karapatang tumanggap ng buwanang pensiyon na nagkakahalaga ng P1,000.
+Ang sertipiko ay may bisa sa loob ng anim na buwan mula sa petsa ng pagkakaloob.
+> Ang sertipiko ay may bisa sa loob ng anim na buwan mula sa petsa ng pagkakaloob.
+Inaanyayahan ang lahat ng magulang na dumalo sa pagpupulong sa darating na Biyernes.
+> Inaanyayahan ang lahat ng magulang na dumalo sa pagpupulong sa darating na Biyernes.
+Ang mag-aaral na may tatlong magkakasunod na pagliban ay ipatatawag kasama ang magulang.
+> Ang mag-aaral na may tatlong magkakasunod na pagliban ay ipatatawag kasama ang magulang.
+Mawawalan ng suplay ng tubig mula alas-otso ng gabi hanggang alas-singko ng umaga.
+> Mawawalan ng suplay ng tubig mula alas-otso ng gabi hanggang alas-singko ng umaga.
+Puputulin ang serbisyo ng kuryente kapag hindi nabayaran ang bill sa loob ng apatnapu't walong oras.
+> Puputulin ang serbisyo ng kuryente kapag hindi nabayaran ang bill sa loob ng apatnapu't walong oras.
+Ang empleyado ay hindi maaaring magbunyag ng kumpidensiyal na impormasyon ng kumpanya.
+> Ang empleyado ay hindi puwedeng magbunyag ng kumpidensiyal na impormasyon ng kumpanya.
+Ang kawani ay may karapatan sa limang araw na bakasyon na may bayad matapos ang isang taong paglilingkod.
+> Ang empleyado ay may karapatan sa limang araw na bakasyon na may bayad matapos ang isang taong paglilingkod.
+Maaaring wakasan ng alinmang panig ang kasunduang ito sa pamamagitan ng nakasulat na abiso.
+> Maaaring wakasan ng alinmang panig ang kasunduang ito sa pamamagitan ng nakasulat na abiso.
+Hindi mananagot ang kompanya sa anumang pinsalang dulot ng maling paggamit ng produkto.
+> Hindi mananagot ang kompanya sa anumang pinsalang dulot ng maling paggamit ng produkto.
+Ang mga residente ay pinapayuhang lumikas kaagad kapag tumaas ang tubig sa ilog.
+> Ang mga residente ay pinapayuhang lumikas agad kapag tumaas ang tubig sa ilog.
+Dalhin ang orihinal at dalawang kopya ng inyong sertipiko ng kapanganakan.
+> Dalhin ang orihinal at dalawang kopya ng inyong sertipiko ng kapanganakan.
+Ang pagbibigay ng maling impormasyon ay sapat na dahilan upang kanselahin ang inyong aplikasyon.
+> Ang pagbibigay ng maling impormasyon ay sapat na dahilan para kanselahin ang inyong aplikasyon.
+Itago ang gamot sa malamig at tuyong lugar na hindi naaabot ng mga bata.
+> Itago ang gamot sa malamig at tuyong lugar na hindi naaabot ng mga bata.
+Ang nagsasakdal ay binibigyan ng sampung araw upang magsumite ng kanyang sagot.
+> Ang nagsasakdal ay binibigyan ng sampung araw para magsumite ng kanyang sagot.
+Ipinababatid sa lahat na sarado ang tanggapan sa ika-25 ng Disyembre.
+> Ipinababatid sa lahat na sarado ang opisina sa ika-25 ng Disyembre.
+Ang hulog ay dapat bayaran tuwing ika-15 ng buwan hanggang sa ganap na mabayaran ang utang.
+> Ang hulog ay dapat bayaran tuwing ika-15 ng buwan hanggang sa ganap na mabayaran ang utang.
+Please submit the requirements sa Barangay Hall bago mag-5 p.m. upang maproseso ang inyong application.
+> Please submit the requirements sa Barangay Hall bago mag-5 p.m. para maproseso ang inyong application.
+Ang Borrower ay dapat mag-remit ng monthly amortization on or before the due date.
+> Ang Borrower ay dapat mag-remit ng monthly amortization on or before the due date.
+Hindi refundable ang reservation fee kung i-cancel ng buyer ang kontrata.
+> Hindi refundable ang reservation fee kung i-cancel ng buyer ang kontrata.
+Your application is pending dahil kulang po ang inyong supporting documents.
+> Your application is pending dahil kulang po ang inyong supporting documents.
+Ang Tenant shall not make any alterations sa unit nang walang written consent ng Lessor.
+> Ang Tenant shall not make any alterations sa unit nang walang written consent ng Lessor.
+Mag-fasting ng eight hours prior to the laboratory test at huwag uminom ng kape.
+> Mag-fasting ng eight hours before the laboratory test at huwag uminom ng kape.
+Additional documents are requested to verify your identity.
+> Extra documents are requested to check your identity.
+Proof of income is requested to complete your application.
+> Proof of income is requested to complete your application.
+The tenant must furnish the landlord with a copy of the insurance policy.
+> The tenant must furnish the landlord with a copy of the insurance policy.
+You must furnish the school with proof of vaccination.
+> You must furnish the school with proof of vaccination.
+You may be seen by a physician assistant instead of a specialist.
+> You may be seen by a physician assistant instead of a specialist.
+A physician's assistant may give you the injection.
+> A physician's assistant may give you the injection.
+Proper attire is required at the graduation ceremony.
+> Proper clothing is required at the graduation ceremony.
+Formal attire is not provided by the school.
+> Formal clothing is not provided by the school.
+This medicine may exacerbate your asthma symptoms.
+> This medicine may worsen your asthma symptoms.
+The hearing will be held at a later date to be announced by the court.
+> The hearing will be held at a later date to be announced by the court.
+The balance may be paid at a later date agreed upon by both parties.
+> The balance may be paid at a later date agreed upon by both parties.
+Travel expenses shall be reimbursed within thirty days.
+> Travel expenses shall be reimbursed within thirty days.
+Your medical expenses will be reimbursed after the claim is approved.
+> Your medical expenses will be reimbursed after the claim is approved.
+Unless either party objects, the lease shall be renewed automatically for another year.
+> Unless either party objects, the lease shall be renewed automatically for another year.
+The contract shall be renewed automatically every twelve months.
+> The contract shall be renewed automatically every twelve months.
+Vehicles parked in the driveway shall be removed at the owner's expense.
+> Vehicles parked in the driveway shall be removed at the owner's expense.
+Belongings left in the unit after the lease ends shall be disposed of.
+> Belongings left in the unit after the lease ends shall be disposed of.
+Payment must be made in the amount of P5,000 on or before June 30.
+> Payment must be made in the amount of P5,000 on or before June 30.
+The borrower will be billed in the amount of P2,500 each month.
+> The borrower will be billed in the amount of P2,500 each month.
+Termination of this contract by either party requires thirty days' notice.
+> Termination of this contract by either party requires thirty days' notice.
+Non-payment of rent is a ground for termination of the lease.
+> Non-payment of rent is a ground for termination of the lease.
+The deposit will be returned after termination of the lease.
+> The deposit will be returned after termination of the lease.
+A fuel surcharge of 3% will be added to your bill.
+> A fuel surcharge of 3% will be added to your bill.
+The late payment surcharge is computed daily.
+> The late payment surcharge is computed daily.
+Late payments shall incur a surcharge of 5% of the amount due.
+> Late payments shall incur an extra charge of 5% of the amount due.
+The Tenant hereby and irrevocably waives the right to a jury trial.
+> The Tenant hereby and irrevocably waives the right to a jury trial.
+The patient does hereby and by this form consent to the treatment.
+> The patient does hereby and by this form consent to the treatment.
+The lender may proceed to the foreclosure of the property without further notice.
+> The lender may proceed to the foreclosure of the property without further notice.
+The court will proceed to the merits of the case on Monday.
+> The court will proceed to the merits of the case on Monday.
+The following officers shall constitute the committee for the year.
+> The following officers shall constitute the committee for the year.
+Transfers of goods deemed sale are subject to value-added tax.
+> Transfers of goods deemed sale are subject to value-added tax.
+The deemed date of delivery is three days after mailing.
+> The deemed date of delivery is three days after mailing.
+With the exception of Sundays, the clinic is open daily.
+> Except for Sundays, the clinic is open daily.
+Approval given orally is not binding on the company.
+> Approval given orally is not binding on the company.
+Any permission given orally must be confirmed by the manager.
+> Any permission given orally must be confirmed by the manager.
+All forms of smoking are prohibited inside the building.
+> All forms of smoking are prohibited inside the building.
+Any use of mobile phones is prohibited during the examination.
+> Any use of mobile phones is prohibited during the examination.
+If a request is urgent, the office will expedite it.
+> If a request is urgent, the office will expedite it.
+The bank will approve the loan and disburse it within five days.
+> The bank will approve the loan and disburse it within five days.
+Beneficiaries shall not carry any liability for the debts of the deceased.
+> Beneficiaries shall not carry any liability for the debts of the deceased.
+The Tenant shall not carry the cost of structural repairs.
+> The Tenant shall not carry the cost of structural repairs.
+Active military personnel are exempt from the travel tax.
+> Active military staff are exempt from the travel tax.
+Members shall elect to the board three representatives from each district.
+> Members shall elect to the board three representatives from each district.
+The remainder of P5,000 is payable upon delivery of the goods.
+> The remainder of P5,000 is payable upon delivery of the goods.
+Interest rates in the vicinity of 5% are expected next year.
+> Interest rates near 5% are expected next year.
+Patients on this medication should not drink alcoholic beverages.
+> Patients on this medicine should not drink alcoholic drinks.
+Employees are entitled to an additional day off for every ten hours of overtime.
+> Employees have a right to an extra day off for every ten hours of overtime.
+You may cancel the service at any time, provided that you notify us in writing.
+> You may cancel the service at any time, as long as you notify us in writing.
+The borrower shall pay not less than ten percent (10%) of the outstanding balance each month.
+> The borrower must pay at least 10% of the unpaid balance each month.
+Applicants shall submit not more than three (3) letters of recommendation no later than May 15.
+> Applicants must submit at most 3 letters of recommendation on or before May 15.
+The tenant shall not be required to pay for an initial inspection.
+> The tenant shall not be required to pay for an initial inspection.
+Any person deemed eligible shall be notified by mail within a period of ten (10) working days.
+> Any person deemed eligible shall be notified by mail within 10 working days.
+Subletting is strictly prohibited unless the lessor agrees in writing.
+> Subletting is not allowed unless the lessor agrees in writing.
+The premises may be inspected by personnel of the company with prior notice.
+> The premises may be inspected by staff of the company with prior notice.
+Your claim was denied on the grounds that the injury was not work-related.
+> Your claim was denied because the injury was not work-related.
+Taking this medicine in conjunction with alcohol may cause severe drowsiness.
+> Taking this medicine together with alcohol may cause severe drowsiness.
+Should you fail to appear, the case shall be dismissed.
+> If you fail to appear, the case shall be dismissed.
+The employer shall provide protective equipment free of charge to all workers.
+> The employer must provide protective equipment free to all workers.
+In the event of a conflict, the English version shall prevail.
+> In case of a conflict, the English version shall prevail.
+Persons or corporations that fail to file a return shall be liable for a fine.
+> Persons or corporations that fail to file a return shall be liable for a fine.
+Huwag gamitin muli ang botelyang wala nang lamang gamot.
+> Huwag gamitin muli ang botelyang wala nang lamang gamot.
+Ang kahon ay walang lamang dokumento nang ito ay buksan.
+> Ang kahon ay walang lamang dokumento nang ito ay buksan.
+Ang seksiyong ito ay ukol sa tanggapan lamang.
+> Ang seksiyong ito ay ukol sa opisina lang.
+Ang buwanang upa ay dapat bayaran upang maiwasan ang multa.
+> Ang buwanang upa ay dapat bayaran para maiwasan ang multa.
+Ang nasabing lagda ay dapat tumugma sa lagda sa inyong ID.
+> Ang binanggit na pirma ay dapat tumugma sa pirma sa inyong ID.
+Hindi maaaring ipagkaloob ang benepisyo kung walang katibayan ng paninirahan.
+> Hindi puwedeng ibigay ang benepisyo kung walang patunay ng paninirahan.
+Ang mga kawani ng tanggapan ay hindi kinakailangang magsuot ng uniporme tuwing Biyernes.
+> Ang mga empleyado ng opisina ay hindi kailangang magsuot ng uniporme tuwing Biyernes.
+Sakaling lumala ang karamdaman, magtungo sa pinakamalapit na klinika.
+> Kung lumala ang sakit, pumunta sa pinakamalapit na klinika.
+Nararapat na ipaalam sa nangungupahan ang pagtaas ng upa tatlumpung (30) araw bago ito ipatupad.
+> Dapat ipaalam sa umuupa ang pagtaas ng upa 30 araw bago ito ipatupad.
+Kalakip ang liham na ito ng dalawang (2) kopya ng kontrata.
+> Kasama ang sulat na ito ng 2 kopya ng kontrata.
+Ang mga kasapi lamang ang maaaring humiram ng salapi sa kooperatiba.
+> Ang mga miyembro lang ang maaaring humiram ng pera sa kooperatiba.
+Ipagbigay-alam kaagad sa doktor kung may karagdagang sintomas.
+> Ipaalam agad sa doktor kung may dagdag na sintomas.
+Isauli ang aklat sa silid-aklatan bago ang takdang petsa ngunit hindi kailangang magbayad ng deposito.
+> Ibalik ang aklat sa silid-aklatan bago ang takdang petsa pero hindi kailangang magbayad ng deposito.
+Ang aplikante ay hindi na kinakailangang magsumite ng bagong sertipiko.
+> Ang aplikante ay hindi na kailangang magpasa ng bagong sertipiko.
+Ang mga mag-aaral ay pinapayagang umuwi nang maaga bunsod ng masamang panahon.
+> Ang mga estudyante ay pinapayagang umuwi nang maaga dahil sa masamang panahon.
+Magharap ng dalawang valid ID at lagdaan ang form sa harap ng kawani.
+> Magpakita ng dalawang valid ID at pirmahan ang form sa harap ng empleyado.
+Kindly settle your outstanding balance bago mag-expire ang contract upang hindi maputol ang serbisyo.
+> Kindly settle your outstanding balance bago mag-expire ang contract para hindi maputol ang serbisyo.
+Ang employee shall submit a duly accomplished form sa HR at least three (3) days prior to the leave.
+> Ang employee shall submit a completed form sa HR at least 3 days before the leave.
+Mag-avail of the discount hanggang May 30 lamang para sa mga bagong kasapi.
+> Mag-avail of the discount hanggang May 30 lang para sa mga bagong miyembro.
+Ang mga personnel ay required to wear proper attire sa loob ng tanggapan.
+> Ang mga personnel ay required to wear proper attire sa loob ng opisina.
+The travel expenses of the employee shall be reimbursed within 30 days.
+> The travel expenses of the employee must be reimbursed within 30 days.
+Illegally parked vehicles in the lot shall be removed and the owner shall pay a fee.
+> Illegally parked vehicles in the lot shall be removed and the owner shall pay a fee.
+Any cash in the unit that is left by the tenant will be reimbursed.
+> Any cash in the unit that is left by the tenant will be reimbursed.
+The policy shall be renewed for another year unless you cancel it in writing.
+> The policy shall be renewed for another year unless you cancel it in writing.
+Students who cheat shall be marked absent for the day and given a failing grade.
+> Students who cheat shall be marked absent for the day and given a failing grade.
+Applications shall be approved automatically if the office does not respond in ten days.
+> Applications shall be approved automatically if the office does not respond in ten days.
+Parents shall not carry the cost of the field trip.
+> Parents shall not carry the cost of the field trip.
+Employees shall not leave the premises during the shift.
+> Employees must not leave the premises during the shift.
+The company shall not increase the fee during the term of the contract.
+> The company must not increase the fee during the term of the contract.
+Notice of termination of this agreement must be sent to the office.
+> Notice of termination of this agreement must be sent to the office.
+The use of this device is not exclusively for patients of the clinic.
+> The use of this device is not only for patients of the clinic.
+In addition to the rent, the tenant must pay the water bill.
+> As well as the rent, the tenant must pay the water bill.
+The amount is payable thereafter.
+> The amount is payable after that.
+The tenant will cease to be a member after the end of the year.
+> The tenant will cease to be a member after the end of the year.
+You must comply with the following instructions for the safety of all.
+> You must follow the following instructions for the safety of all.
+Medical clearance is mandatory for all of the athletes.
+> Medical clearance is required for all of the athletes.
+The fee is mandatory and is paid annually by the members.
+> The fee is required and is paid yearly by the members.
+The seller may terminate the contract by reason of the failure of the buyer to pay.
+> The seller may end the contract because of the failure of the buyer to pay.
+We await the result of the test and will notify you by mail.
+> We wait for the result of the test and will notify you by mail.
+Your signature on this form constitutes consent to the surgery.
+> Your signature on this form counts as consent to the surgery.
+You must obtain a permit from the city and retain the original receipt.
+> You must get a permit from the city and retain the original receipt.
+The tenant may not incur a fee for the repairs of the unit.
+> The tenant may not incur a fee for the repairs of the unit.
+The deposit must be settled and the fees must be settled before the release of the card.
+> The deposit must be settled and the fees must be paid before the release of the card.
+Employees who possess a valid license may drive the company vehicle.
+> Employees who possess a valid license may drive the company vehicle.
+To obtain the loan, you must demonstrate that you are able to pay the debt.
+> To get the loan, you must show that you are able to pay the debt.
+The employee may elect to the health plan or to a cash benefit.
+> The employee may elect to the health plan or to a cash benefit.
+Payment is due immediately if the loan is in default.
+> Payment is due right away if the loan is in default.
+An additional person may occupy the room for a period of not more than three nights.
+> An extra person may occupy the room for at most three nights.
+Guests are requested to proceed to the front desk and accomplish the form.
+> Guests are asked to proceed to the front desk and accomplish the form.
+The medicine is to be taken orally and not by injection.
+> The medicine is to be taken by mouth and not by injection.

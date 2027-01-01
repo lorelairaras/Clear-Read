@@ -13,6 +13,7 @@ for (const name of ['light', 'dark', 'contrast']) {
     // About twelve full-page scans and one text recognition. Slow machines need more than the usual limit.
     test.slow();
     await page.goto('./');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await theme(page, name);
     await scan(page, 'empty library');
     await addGuide(page);

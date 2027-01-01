@@ -10,10 +10,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - Changed words are underlined in the simpler wording.
 - Short meanings in [brackets] after some hard words. Both can be turned off in Reading settings.
 - A page that checks your own writing with fixed rules and no AI. Nothing changes unless you choose it.
+- Many more formal phrases get simpler wording. In testing, 57 of 120 new sentences changed, up from 22.
+- Numbers written twice, such as "thirty (30) days", are shown once when both are equal.
+- Questions can use everyday words, in English and Filipino. The right passage came first for 44 of 80 new questions, up from 33.
 - A page with the license of every package the app uses, made at each build.
 
 ### Fixed
 
+- "Shall" is now shown as "will" where nobody has to act, and stays a duty where somebody does.
+- Question search claimed an answer for some questions the document does not answer.
 - On some servers, saved fonts and pages that load later did not open without a connection.
 - Pages printed from the dark or high contrast theme could come out pale.
 

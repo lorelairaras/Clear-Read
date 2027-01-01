@@ -6,6 +6,7 @@
 
 /** Sayings of two or more words, read as one word. Used on questions and on documents. */
 export const PHRASES: readonly (readonly [RegExp, string])[] = ([
+  ['(?:rent(?:ed|ing|s)?|leas(?:e|ed|ing|es)) (?:it |this |them |(?:my|the|a|our) (?:\\w+ ){1,2})?out', 'sublet'], ['sublett?(?:ing)?|sublease[sd]?|subleasing', 'sublet'],
   ['payable (?:on or before|on|in advance)', 'payable due'], ['(?:on or before|not later than|no later than)', 'due'],   ['lin(?:e|es|ing) up|stand in line', 'queue'], ['cut(?:ting)? off|shut off', 'disconnected'], ['(?:mov(?:e|es|ed|ing)|move-?) ?out', 'vacate'], ['mov(?:e|ed|ing) in(?:to)?', 'occupancy'],
   ['turn(?:ed|s)? (?:me |us |him |her )down|(?:was|were|got|been|be) turned down', 'refused'], ['hand(?:ed|ing)? in|turn(?:ed|ing)? in', 'submit'], ['(?:us(?:e|ed|ing)|run|ran|running) (?:up|out)(?: of)?', 'consumed'],
   ['pick(?:ed|ing|s)? (?:it |them |him |her )?up|pickup', 'collect'], ['show(?:ed|ing|s)? up|turn(?:ed|ing|s)? up', 'attend'], ['sign(?:ed|ing|s)? up', 'register'],
