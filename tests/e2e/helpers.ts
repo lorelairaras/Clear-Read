@@ -32,3 +32,12 @@ export const counts = (page: Page) =>
         };
       }),
   );
+/** Opens a reading tool by name. On a phone the less common ones are inside "More". */
+export async function pressTool(page: Page, name: string) {
+  const more = page.getByRole('button', { name: 'More', exact: true });
+  const direct = page.getByRole('button', { name, exact: true });
+  await expect(direct.or(more).first()).toBeVisible();
+  if (await direct.first().isVisible()) return direct.first().press('Enter');
+  await more.press('Enter');
+  await page.getByRole('dialog').getByRole('button', { name: new RegExp(`^${name}`) }).press('Enter');
+}

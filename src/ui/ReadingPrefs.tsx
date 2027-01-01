@@ -8,6 +8,7 @@ export function ReadingPrefs({ preview = true }: { preview?: boolean }) {
   const prefs = usePrefs();
   return (
     <div className="prefs">
+      {preview && <p className="reading-text preview">{t('preview')}</p>}
       <Choice label={t('textSize')} value={prefs.size} onChange={(size) => setPrefs({ size })} options={(['s', 'm', 'l', 'xl'] as const).map((value) => ({ value, label: t(`size_${value}`), show: <span className={`letter ${value}`}>A</span> }))} />
       <Choice label={t('spacing')} value={prefs.spacing} onChange={(spacing) => setPrefs({ spacing })} options={(['s', 'm', 'l'] as const).map((value) => ({ value, label: t(`space_${value}`) }))} />
       <Choice label={t('width')} value={prefs.width} onChange={(width) => setPrefs({ width })} options={(['s', 'm', 'l'] as const).map((value) => ({ value, label: t(`width_${value}`) }))} />
@@ -15,7 +16,6 @@ export function ReadingPrefs({ preview = true }: { preview?: boolean }) {
       <Choice label={t('theme')} value={prefs.theme} onChange={(theme) => setPrefs({ theme })} options={(['system', 'light', 'dark', 'contrast'] as const).map((value) => ({ value, label: t(`theme_${value}`) }))} />
       <Check><input type="checkbox" checked={prefs.showChanges} onChange={(event) => setPrefs({ showChanges: event.target.checked })} /><span>{t('showChanges')}<small>{t('showChangesHelp')}</small></span></Check>
       <Check><input type="checkbox" checked={prefs.showHints} onChange={(event) => setPrefs({ showHints: event.target.checked })} /><span>{t('showHints')}<small>{t('showHintsHelp')}</small></span></Check>
-      {preview && <p className="reading-text preview">{t('preview')}</p>}
       <Field label={t('appLanguage')}>
         <select value={prefs.language} onChange={(event) => setPrefs({ language: event.target.value as 'en' | 'fil' })}><option value="en" lang="en">English</option><option value="fil" lang="fil">Filipino</option></select>
         <small>{t('appLanguageHelp')}</small>

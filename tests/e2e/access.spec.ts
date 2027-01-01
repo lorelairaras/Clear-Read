@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { addGuide, GUIDE, openGuide, row } from './helpers';
+import { addGuide, GUIDE, openGuide, row, pressTool } from './helpers';
 
 const scan = async (page: Page, where: string) => {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -28,7 +28,7 @@ for (const name of ['light', 'dark', 'contrast']) {
     await page.locator('.block').first().getByRole('button', { name: /^Source and notes/ }).click();
     await scan(page, 'reader');
     for (const tool of ['Key details', 'Practice']) {
-      await page.getByRole('button', { name: tool, exact: true }).click();
+      await pressTool(page, tool);
       await scan(page, tool);
       if (await page.locator('dialog[open]').count()) await page.keyboard.press('Escape');
     }
@@ -73,7 +73,7 @@ test('works with the keyboard only', async ({ page, isMobile }) => {
   await page.getByRole('radio', { name: 'Compare' }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Simplified' })).toBeChecked();
-  await page.getByRole('button', { name: 'Focus' }).press('Enter');
+  await pressTool(page, 'Focus');
   await expect(page.getByRole('button', { name: 'Leave focus' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Reading settings' })).toBeVisible();
@@ -82,7 +82,7 @@ test('works with the keyboard only', async ({ page, isMobile }) => {
 
 test('Filipino menus set the page language and keep document text in its own language', async ({ page }) => {
   await openGuide(page);
-  await page.getByRole('button', { name: 'Reading settings' }).click();
+  await pressTool(page, 'Reading settings');
   await page.getByLabel('App language').selectOption('fil');
   await page.getByRole('button', { name: 'Tapos' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'fil');
@@ -96,6 +96,6 @@ test('headings, tables and key details of a Filipino document are marked as Fili
   await page.getByRole('link', { name: /^Gabay sa/ }).click();
   await expect(page.locator('.doc-heading').first()).toHaveAttribute('lang', 'fil');
   await expect(page.locator('.outline ol')).toHaveAttribute('lang', 'fil');
-  await page.getByRole('button', { name: 'Key details', exact: true }).click();
+  await pressTool(page, 'Key details');
   await expect(page.locator('.passages li p').first()).toHaveAttribute('lang', 'fil');
 });

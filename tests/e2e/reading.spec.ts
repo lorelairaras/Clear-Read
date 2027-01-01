@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { counts, GUIDE, openGuide, row } from './helpers';
+import { counts, GUIDE, openGuide, row, pressTool } from './helpers';
 
 test('changed words are marked, hard words get a short meaning, and both can be turned off', async ({ page }) => {
   await openGuide(page);
@@ -12,7 +12,7 @@ test('changed words are marked, hard words get a short meaning, and both can be 
   await expect(page.locator('.simple-note')).toContainText('Small words in [brackets] were added by ClearRead');
   await block.getByRole('button', { name: /^Source and notes/ }).click();
   await expect(block.locator('.source-details')).toContainText('Meanings added by ClearRead: consent [permission]');
-  await page.getByRole('button', { name: 'Reading settings' }).click();
+  await pressTool(page, 'Reading settings');
   await page.getByLabel('Mark changed words').uncheck();
   await page.getByLabel('Show short meanings').uncheck();
   await expect(page.locator('.changed-word, .hint')).toHaveCount(0);
@@ -64,7 +64,7 @@ test('compare, check the source, mark, resume and delete', async ({ page }) => {
 
 test('key details lead to the right passage, and questions admit when nothing is found', async ({ page }) => {
   await openGuide(page);
-  await page.getByRole('button', { name: 'Key details', exact: true }).click();
+  await pressTool(page, 'Key details');
   const fee = page.locator('.passages li').filter({ hasText: 'A late fee of PHP 5 per day' });
   await fee.first().getByRole('button').click();
   await expect(page.locator('.page-label')).toHaveText('Part 3 of 4');
@@ -72,7 +72,7 @@ test('key details lead to the right passage, and questions admit when nothing is
   await expect(page.locator('.source-text .located')).toBeInViewport();
 
   if (!(await page.getByRole('button', { name: 'Ask', exact: true }).isVisible())) await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Ask', exact: true }).click();
+  await pressTool(page, 'Ask');
   await page.getByLabel('What do you want to know?').fill('How much is a replacement card?');
   await page.getByRole('button', { name: 'Search the document' }).click();
   await expect(page.locator('.passages li').first()).toContainText('A replacement card costs PHP 50.');
@@ -86,7 +86,7 @@ test('reading settings apply at once and stay after a reload', async ({ page }) 
   await openGuide(page);
   const size = () => page.locator('.reading-text').first().evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
   const before = await size();
-  await page.getByRole('button', { name: 'Reading settings' }).click();
+  await pressTool(page, 'Reading settings');
   await page.getByRole('radio', { name: 'Extra large' }).check({ force: true });
   await page.getByRole('radio', { name: 'High contrast' }).check({ force: true });
   await page.getByRole('dialog').getByRole('button', { name: 'Done' }).click();
@@ -98,7 +98,7 @@ test('reading settings apply at once and stay after a reload', async ({ page }) 
 
 test('practice gives feedback from the source', async ({ page }) => {
   await openGuide(page);
-  await page.getByRole('button', { name: 'Practice', exact: true }).click();
+  await pressTool(page, 'Practice');
   const question = page.locator('.practice').first();
   await question.getByRole('button', { name: 'Check' }).click();
   await expect(question).toContainText('Choose an answer first.');

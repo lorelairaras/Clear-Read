@@ -24,6 +24,8 @@ const LINES: Record<string, string[]> = { control: ['paper', 'surface', 'sunken'
 
 it('prints dark text on white paper, whatever the theme', () => {
   const color = tokens(':root, :root[data-theme]');
+  expect(ratio(color.get('on-accent')!, color.get('accent')!)).toBeGreaterThanOrEqual(7);
+  expect(ratio(color.get('control')!, color.get('paper')!)).toBeGreaterThanOrEqual(3);
   for (const front of ['ink', 'ink-soft', 'accent', 'warn', 'good', 'danger']) for (const back of ['paper', 'surface', 'sunken', 'petal', 'water', 'warn-paper', 'leaf']) expect(ratio(color.get(front)!, color.get(back)!), `${front} on ${back}`).toBeGreaterThanOrEqual(7);
 });
 

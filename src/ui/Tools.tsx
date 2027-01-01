@@ -3,7 +3,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent } from '
 import { explainWithModel, ModelError, type ModelErrorCode } from '../ai/local';
 import { PROMPT_VERSION, type CheckedReply } from '../ai/contract';
 import { ask, findText, type AskResult } from '../domain/ask';
-import { DETAIL_KINDS, findDetails } from '../domain/details';
+import { DETAIL_KINDS, findDetails, type DetailKind } from '../domain/details';
 import { findTerms } from '../domain/glossary';
 import { makePractice } from '../domain/practice';
 import type { DocumentRecord, MarkRecord, Segment } from '../domain/types';
@@ -55,8 +55,14 @@ function Details({ segments, document, onShow }: ToolProps) {
   );
 }
 
+/** Questions most readers have. Each stands for one kind of key detail, and is offered only when this document has some. */
+const STARTERS = ['requirement', 'deadline', 'fee', 'contact'] as const satisfies readonly DetailKind[];
 function Ask({ segments, document, onShow }: ToolProps) {
   const t = useT();
+  const details = useMemo(() => findDetails(segments), [segments]);
+  const starters = STARTERS.filter((kind) => details.some((detail) => detail.kind === kind));
+  const [starter, setStarter] = useState<(typeof STARTERS)[number] | null>(null);
+  const byId = useMemo(() => new Map(segments.map((segment) => [segment.id, segment])), [segments]);
   const [question, setQuestion] = useState('');
   const [result, setResult] = useState<AskResult | null>(null);
   const submit = (event: FormEvent) => { event.preventDefault(); setResult(ask(question, segments)); };
@@ -64,11 +70,18 @@ function Ask({ segments, document, onShow }: ToolProps) {
   return (
     <>
       <form onSubmit={submit}>
-        <Field label={t('askLabel')}><input value={question} maxLength={300} onChange={(event) => { setQuestion(event.target.value); setResult(null); }} /></Field>
+        <Field label={t('askLabel')}><input value={question} maxLength={300} onChange={(event) => { setQuestion(event.target.value); setResult(null); setStarter(null); }} /></Field>
         <button type="submit" className="primary">{t('askButton')}</button>
       </form>
+      {!question && starters.length > 0 && (
+        <div className="starters">
+          <p>{t('askStarters')}</p>
+          <ul className="choices">{starters.map((kind) => <li key={kind}><button type="button" aria-pressed={starter === kind} onClick={() => { setStarter(starter === kind ? null : kind); setResult(null); }}>{t(`start_${kind}`)}</button></li>)}</ul>
+        </div>
+      )}
       <p className="muted">{t('askIntro')}</p>
       <div role="status">{result && <p className={result.status === 'found' ? '' : 'unsure'}>{t(message[result.status])}</p>}</div>
+      {starter && <ul className="passages">{details.filter((detail) => detail.kind === starter).slice(0, 5).map((detail) => <li key={detail.segmentId}><p lang={documentLang(document)}>{detail.text}</p><Place segment={byId.get(detail.segmentId)!} document={document} onShow={onShow} /></li>)}</ul>}
       <ul className="passages">{result?.passages.map(({ segment }) => <li key={segment.id}><p>{segment.text}</p><Place segment={segment} document={document} onShow={onShow} /></li>)}</ul>
     </>
   );

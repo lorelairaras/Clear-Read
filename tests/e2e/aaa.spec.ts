@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { addGuide, GUIDE, row } from './helpers';
+import { addGuide, GUIDE, row, pressTool } from './helpers';
 
 /**
  * The visual rules of WCAG 2.2 at level AAA that software can measure:
@@ -90,7 +90,7 @@ for (const name of ['light', 'dark', 'contrast']) {
     await check('compare');
     for (const view of ['Original', 'Simplified']) { await page.getByRole('radio', { name: view }).check({ force: true }); await check(view); }
     for (const tool of ['Key details', 'Ask', 'Find', 'Words', 'Notes', 'Practice', 'Local AI']) {
-      await page.getByRole('button', { name: tool, exact: true }).click();
+      await pressTool(page, tool);
       if (tool === 'Ask') {
         await page.getByLabel('What do you want to know?').fill('How much is a replacement card?');
         await page.getByRole('button', { name: 'Search the document' }).click();
@@ -98,14 +98,14 @@ for (const name of ['light', 'dark', 'contrast']) {
       await check(tool);
       if (await page.locator('dialog[open]').count()) await page.keyboard.press('Escape');
     }
-    await page.getByRole('button', { name: 'Reading settings' }).click();
+    await pressTool(page, 'Reading settings');
     await page.getByRole('radio', { name: 'Wide' }).check({ force: true });
     await page.getByRole('radio', { name: 'Small', exact: true }).check({ force: true });
     await page.getByRole('radio', { name: 'Close' }).check({ force: true });
     await check('reading settings');
     await page.keyboard.press('Escape');
     await check('widest, smallest and closest text');
-    await page.getByRole('button', { name: 'Focus' }).click();
+    await pressTool(page, 'Focus');
     await check('focus mode');
     for (const place of ['saved', 'settings', 'help', 'write', 'licenses', 'research']) {
       await page.goto(`./#/${place}`);
@@ -209,9 +209,9 @@ test('the focus outline is never cut off or covered', async ({ page, isMobile })
   await page.keyboard.press('Escape');
   await page.getByRole('link', { name: GUIDE, exact: true }).click();
   found.push(...(await walk('reader', 45)));
-  await page.getByRole('button', { name: 'Practice', exact: true }).click();
+  await pressTool(page, 'Practice');
   found.push(...(await walk('practice', 40)));
-  await page.getByRole('button', { name: 'Focus', exact: true }).click();
+  await pressTool(page, 'Focus');
   found.push(...(await walk('focus mode', 12)));
   await page.goto('./#/write');
   await page.getByRole('button', { name: 'Try an example' }).click();

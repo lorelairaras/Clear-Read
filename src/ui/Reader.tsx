@@ -1,4 +1,4 @@
-import { ArrowLeft, Focus, Printer, Settings2, Volume2, X } from 'lucide-react';
+import { ArrowLeft, CircleCheckBig, Ellipsis, FileText, Focus, ListChecks, Printer, Settings2, Volume2, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { changedRanges, definedWords, placeHints } from '../domain/hints';
 import { plainSentence } from '../domain/plain';
@@ -6,7 +6,7 @@ import { segmentPages } from '../domain/segment';
 import type { DocumentRecord, MarkRecord, PositionRecord, ReadingView, VersionRecord } from '../domain/types';
 import { getDocument, getPosition, getVersion, listMarks, savePosition, updateDocument } from '../storage/repository';
 import { documentLang, groupBlocks, PageBlocks } from './Blocks';
-import { Await, Choice, Dialog, Empty, Fold, Notice, Pager, PageTop, StatusBadge, useAnnounce } from './components';
+import { Await, Choice, Dialog, Empty, Fold, Notice, Pager, PageTop, Section, StatusBadge, useAnnounce } from './components';
 import { useMedia, usePageTitle, useStored } from './hooks';
 import { useT, type Key } from './i18n';
 import { hasPictures, PagePicture } from './PagePicture';
@@ -15,6 +15,9 @@ import { usePrefs } from './prefs';
 import { go, href, type Route } from './router';
 import { ToolBody, toolIcon, toolLabel, TOOLS, type Tool } from './Tools';
 import { useSpeech } from './useSpeech';
+
+/** What people need most often. On a phone these stay in view and the other tools are one press away. */
+const FIRST_TOOLS: readonly Tool[] = ['details', 'ask'];
 
 export function Reader({ route }: { route: Route }) {
   const t = useT();
@@ -51,6 +54,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
   const announce = useAnnounce();
   usePageTitle(record.title);
   const wide = useMedia('(min-width: 70rem)');
+  const small = useMedia('(max-width: 40rem)');
   const segments = useMemo(() => segmentPages(version.pages), [version]);
   const total = version.pages.length;
   const isCurrent = version.version === record.currentVersion;
@@ -67,6 +71,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
   const [picture, setPicture] = useState(false);
   const [tool, setTool] = useState<Tool | null>(null);
   const [settings, setSettings] = useState(false);
+  const [more, setMore] = useState(false);
   const [focus, setFocus] = useState(false);
   const [resumed, setResumed] = useState(opened.resumed);
   const [located, setLocated] = useState<string | null>(null);
@@ -162,14 +167,18 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
         {record.warnings.map((warning) => <Notice key={warning}>{t(`warn_${warning}` as Key)}</Notice>)}
         <div className="toolbar">
           <Choice label={t('view')} hideLabel className="tabs" value={view} onChange={setView} options={(['original', 'compare', 'simplified'] as const).map((value) => ({ value, label: t(value) }))} />
-          <div className="toolbar-actions">
+          {!small && <div className="toolbar-actions">
             <button type="button" onClick={() => setSettings(true)}><Settings2 aria-hidden />{t('readingSettings')}</button>
             <button type="button" aria-pressed={Boolean(speaking)} onClick={listen}><Volume2 aria-hidden />{t(speaking ? 'stopListening' : 'listen')}</button>
             <button type="button" ref={enterFocus} onClick={() => setFocus(true)}><Focus aria-hidden />{t('focus')}</button>
             <button type="button" className="print-button" onClick={() => window.print()}><Printer aria-hidden />{t('print')}</button>
-          </div>
+          </div>}
         </div>
-        <div className="tool-tabs" role="group" aria-label={t('tools')}>{TOOLS.map((name) => { const Icon = toolIcon[name]; return <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}><Icon aria-hidden />{t(toolLabel[name])}</button>; })}</div>
+        <div className="tool-tabs" role="group" aria-label={t('tools')}>
+          {(small ? FIRST_TOOLS : TOOLS).map((name) => { const Icon = toolIcon[name]; return <button key={name} type="button" aria-pressed={tool === name} onClick={() => setTool(tool === name ? null : name)}><Icon aria-hidden />{t(toolLabel[name])}</button>; })}
+          {small && <button type="button" aria-pressed={Boolean(speaking)} onClick={listen}><Volume2 aria-hidden />{t(speaking ? 'stopListening' : 'listen')}</button>}
+          {small && <button type="button" ref={enterFocus} aria-haspopup="dialog" onClick={() => setMore(true)}><Ellipsis aria-hidden />{t('more')}</button>}
+        </div>
       </div>
       {focus && <div className="focus-bar"><h1>{record.title}</h1><button type="button" ref={leaveFocus} onClick={() => setFocus(false)}><X aria-hidden />{t('leaveFocus')}</button></div>}
       <div className="reader-grid">
@@ -179,6 +188,7 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
         <div className="page" ref={content}>
           <div className="page-head"><p className="page-label" ref={heading} tabIndex={-1}>{t('pageOf', { label, n: page, total })}</p>
             {view === 'original' && hasPictures(record) && <button type="button" onClick={() => setPicture(!picture)}>{t(picture ? 'pageText' : 'pagePicture')}</button>}</div>
+          {total > 1 && <progress className="progress" max={total} value={page} aria-hidden="true" />}
           {pageRecord.status === 'uncertain' && <Notice tone="warn" actions={<a className="button" href={href('review', record.id, { page })}>{t('review')}</a>}>{t('uncertainPage')}</Notice>}
           {pageRecord.status === 'unread' && <Notice tone="warn" actions={<a className="button" href={href('review', record.id, { page })}>{t('review')}</a>}>{t('unreadPage')}</Notice>}
           {pageRecord.status === 'read' && pageRecord.method === 'ocr' && <p className="muted">{t('fromPicture')} <a href={href('review', record.id, { page })}>{t('review')}</a></p>}
@@ -194,10 +204,29 @@ function ReaderPage({ route, document: record, version, marks, position }: { rou
           {showingPicture ? <PagePicture document={record} page={page} />
             : <div className="blocks"><PageBlocks blocks={blocks} document={record} version={version.version} view={view} plain={plain} hints={hints} changes={changes} marks={pageMarks} speaking={speaking} located={located} /></div>}
           {pager}
+          {page === total && blocks.length > 0 && (
+            <Section wide className="the-end" title={t('endTitle')}>
+              <p>{t('endBody')}</p>
+              <div className="actions">
+                <button type="button" onClick={() => setTool('details')}><ListChecks aria-hidden />{t('endDetails')}</button>
+                <button type="button" onClick={() => setTool('practice')}><CircleCheckBig aria-hidden />{t('endPractice')}</button>
+                <a className="button" href={href('documents')}><FileText aria-hidden />{t('endNext')}</a>
+              </div>
+            </Section>
+          )}
         </div>
         {tool && wide && <aside className="tool" aria-label={t(toolLabel[tool])}><header><h2>{t(toolLabel[tool])}</h2><button type="button" className="icon" aria-label={t('close')} onClick={() => setTool(null)}><X aria-hidden /></button></header><ToolBody key={tool} tool={tool} {...toolProps} /></aside>}
       </div>
       {tool && !wide && <Dialog title={t(toolLabel[tool])} onClose={() => setTool(null)}><ToolBody key={tool} tool={tool} {...toolProps} /></Dialog>}
+      {more && (
+        <Dialog title={t('more')} onClose={() => setMore(false)}>
+          <ul className="menu">
+            {TOOLS.filter((name) => !FIRST_TOOLS.includes(name)).map((name) => { const Icon = toolIcon[name]; return <li key={name}><button type="button" onClick={() => { setMore(false); setTool(name); }}><Icon aria-hidden />{t(toolLabel[name])}<small>{t(`about_${name}` as Key)}</small></button></li>; })}
+            <li><button type="button" onClick={() => { setMore(false); setSettings(true); }}><Settings2 aria-hidden />{t('readingSettings')}<small>{t('about_settings')}</small></button></li>
+            <li><button type="button" onClick={() => { setMore(false); setFocus(true); }}><Focus aria-hidden />{t('focus')}<small>{t('about_focus')}</small></button></li>
+          </ul>
+        </Dialog>
+      )}
       {settings && <Dialog title={t('readingSettings')} onClose={() => setSettings(false)}><ReadingPrefs /><div className="actions"><button type="button" className="primary" onClick={() => setSettings(false)}>{t('done')}</button></div></Dialog>}
     </div>
   );

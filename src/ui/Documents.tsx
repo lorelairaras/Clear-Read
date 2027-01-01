@@ -42,6 +42,8 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
   const [problems, setProblems] = useState<Problem[]>([]);
   const [busy, setBusy] = useState(false);
   const [pasting, setPasting] = useState(false);
+  /** The document added last, so that it can be opened without looking for it. */
+  const [fresh, setFresh] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -55,7 +57,8 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
     void navigator.storage?.persist?.().catch(() => false);
     for (const { file, ...options } of files) {
       try {
-        const { duplicate } = await addFile(file, options);
+        const { id, duplicate } = await addFile(file, options);
+        setFresh(id);
         announce(t(duplicate ? 'duplicate' : 'added', { name: options.title ?? file.name }));
       } catch (error) {
         failed.push({ name: file.name, code: error instanceof ImportError ? error.code : 'unexpected' });
@@ -94,6 +97,9 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
   const review = visible.filter((document) => document.state === 'needs_review');
   const next = lastRead.map((place) => ({ place, document: documents.find((document) => document.id === place.id && document.currentVersion > 0 && !document.archived) })).find((entry) => entry.document);
   const selected = documents.find((document) => document.id === open);
+  const added = documents.find((document) => document.id === fresh && document.currentVersion > 0 && !isWorking(document.state) && !document.archived);
+  /** With a few documents, a list is quicker to read than to search. */
+  const searchable = documents.length > 3 || tags.length > 0 || documents.some((document) => document.archived);
   const filtered = query || show !== 'all' || active;
 
   const adder = (
@@ -126,16 +132,17 @@ function Library({ documents, lastRead }: { documents: DocumentRecord[]; lastRea
         <Page title={t('documents')} lead={t('libraryLead')}>
           {adder}
           <Failures problems={problems} />
-          {next && !filtered && (
+          <div role="status">{added && <a className="continue" href={href('read', added.id)}><BookOpen aria-hidden /><span><small>{t('readyToRead')}</small><strong>{added.title}</strong></span><span className="button primary">{t('readNow')}</span></a>}</div>
+          {next && !filtered && next.document!.id !== added?.id && (
             <a className="continue" href={href('read', next.document!.id)}><BookOpen aria-hidden /><span><small>{t('continueReading')}</small><strong>{next.document!.title}</strong></span>
               <span className="muted">{t('pageOf', { label: t(next.document!.hasRealPages ? 'page' : 'part'), n: Math.min(next.place.page, next.document!.pageCount), total: next.document!.pageCount })}</span></a>
           )}
-          <search className="filters">
+          {searchable && <search className="filters">
             <Field className="grow" label={t('searchLibrary')}><span className="with-icon"><Search aria-hidden /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></span></Field>
             <Field label={t('show')}><select value={show} onChange={(event) => setShow(event.target.value as typeof show)}><option value="all">{t('showAll')}</option><option value="favorites">{t('showFavorites')}</option><option value="review">{t('showReview')}</option><option value="archived">{t('showArchived')}</option></select></Field>
             {tags.length > 0 && <Field label={t('tag')}><select value={active} onChange={(event) => setTag(event.target.value)}><option value="">{t('anyTag')}</option>{tags.map((name) => <option key={name}>{name}</option>)}</select></Field>}
             <Field label={t('sort')}><select value={sort} onChange={(event) => setSort(event.target.value as typeof sort)}><option value="recent">{t('sortRecent')}</option><option value="opened">{t('sortOpened')}</option><option value="title">{t('sortTitle')}</option></select></Field>
-          </search>
+          </search>}
           <p className="muted count" role="status">{visible.length === 1 ? t('documentCountOne') : t('documentCount', { n: visible.length })}</p>
           {visible.length === 0 ? (
             <Empty action={<button type="button" onClick={() => { setQuery(''); setShow('all'); setTag(''); }}>{t('clearFilters')}</button>}><p>{t('noResults')}</p></Empty>
