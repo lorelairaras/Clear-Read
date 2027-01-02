@@ -1,4 +1,4 @@
-import { addressRanges } from './meaning';
+import { addressRanges, unreadable } from './meaning';
 
 /**
  * Short meanings shown in brackets after a hard word, and marks on words that were swapped.
@@ -86,6 +86,13 @@ function lockedRanges(text: string, open: boolean): { ranges: [number, number][]
     ...[...text.matchAll(/(?<![\p{L}\p{N}])['‘].*?['’](?!\p{L})|\[[^\]]*(?:\]|$)|^[^[]*\]/gu)].map((match): [number, number] => [match.index, match.index + match[0].length]),
     ...addressRanges(text).map(([from, to]): [number, number] => [from, to]),
   ];
+  const quoted = quotes(text, open);
+  return { ranges: [...ranges, ...quoted.ranges], open: quoted.open };
+}
+
+/** What stands between double quote marks. `open` says whether a quote of the sentence before is still going on. */
+function quotes(text: string, open: boolean): { ranges: [number, number][]; open: boolean } {
+  const ranges: [number, number][] = [];
   let from = open ? 0 : -1;
   for (const match of text.matchAll(/["“”]/g)) {
     const closes = match[0] === '”' || (match[0] === '"' && from >= 0);
@@ -104,6 +111,12 @@ export function placeHints(sentences: readonly { id: string; text: string; kind:
   let open = false;
   let last: number | undefined;
   for (const { id, text, kind, block } of sentences) {
+    if (unreadable(text)) {
+      // No hints here, but a quote that begins in it can go on in the next sentence.
+      open = quotes(text, open && block === last).open;
+      last = block;
+      continue;
+    }
     const locked = lockedRanges(text, open && block === last);
     open = locked.open;
     last = block;

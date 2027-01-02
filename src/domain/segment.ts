@@ -10,7 +10,7 @@ const SOFT = new Set(['no', 'nos', 'etc', 'inc', 'corp', 'co', 'ltd', 'jr', 'sr'
 export function splitSentences(text: string): string[] {
   const out: string[] = [];
   let start = 0;
-  const boundary = /[.!?]+["'”’)\]]*\s+/g;
+  const boundary = /(?<![.!?])[.!?]+["'”’)\]]*\s+/g;
   let match: RegExpExecArray | null;
   while ((match = boundary.exec(text))) {
     const end = match.index + match[0].length;
@@ -18,7 +18,8 @@ export function splitSentences(text: string): string[] {
     if (next === undefined) break;
     if (!/[\p{Lu}\p{N}"'“‘([¿¡₱]/u.test(next)) continue;
     if (match[0].startsWith('.')) {
-      const before = text.slice(start, match.index).match(/([\p{L}\p{N}.]+)$/u)?.[1] ?? '';
+      // Only the last word matters. Looking at all of a very long sentence each time would take too long.
+      const before = text.slice(Math.max(start, match.index - 40), match.index).match(/([\p{L}\p{N}.]+)$/u)?.[1] ?? '';
       const key = before.toLowerCase();
       if (ABBREVIATIONS.has(key) && !(SOFT.has(key) && /\p{Lu}/u.test(next))) continue;
       if (/^\p{Lu}$/u.test(before)) continue; // an initial, as in "J. Cruz"

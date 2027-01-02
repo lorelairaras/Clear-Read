@@ -184,9 +184,21 @@ export function names(text: string): Set<string> {
   return found;
 }
 
+/** Damaged files can hold one "word" of many thousands of letters. Searching it takes longer and longer, and freezes the page. */
+const LONGEST_WORD = 1000;
+/** The text with the middle of each such word left out, for rules that only look for something. */
+export const clipWords = (text: string) =>
+  text.replace(/(?<!\S)\S+/g, (word) => (word.length > LONGEST_WORD ? `${word.slice(0, 500)} ${word.slice(-500)}` : word));
+/** No sentence that a person wrote. It is shown as it is, without easier words or hints. */
+export const unreadable = (text: string) => text.length > 10_000 || clipWords(text) !== text;
 const ADDRESS = /[^\s<>()"“”]*(?:@|:\/\/|\bwww\.)[^\s<>()"“”]*|\b[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|gov|edu|ph|info|io|example)\b[^\s<>()"“”]*|\b[\w-]+\.(?:pdf|docx?|xlsx?|jpe?g|png|txt|zip)\b/gi;
 /** Where email addresses, web addresses and file names are. One changed letter could send private papers to a stranger. */
-export const addressRanges = (text: string) => [...text.matchAll(ADDRESS)].map((match) => [match.index, match.index + match[0].length] as const);
+export const addressRanges = (text: string): [from: number, to: number][] =>
+  // No address holds a space, so each word is searched alone. A longer one than any real word is left alone as a whole.
+  [...text.matchAll(/\S+/g)].flatMap(({ 0: word, index }): [number, number][] =>
+    word.length > LONGEST_WORD
+      ? [[index, index + word.length]]
+      : [...word.matchAll(ADDRESS)].map((match) => [index + match.index, index + match.index + match[0].length]));
 const addresses = (text: string) => (text.match(ADDRESS) ?? []).map((value) => value.replace(/[.,;:!?]+$/, '').toLowerCase()).sort().join(' ');
 
 /** Numbers in reading order, so two amounts cannot trade places unnoticed. */

@@ -1,4 +1,4 @@
-import { signals } from './meaning';
+import { clipWords, signals } from './meaning';
 import type { Segment } from './types';
 
 export const DETAIL_KINDS = ['requirement', 'exception', 'condition', 'deadline', 'fee', 'restriction', 'contact', 'open'] as const;
@@ -27,7 +27,8 @@ const NEGATED_DUTY = /\b(?:must|shall|may|can|should|is|are)\s*not\b|\bcannot\b|
 const NO_DUTY = /\b(?:not|hindi)\s+(?:required|need|necessary|kailangan|kinakailangan)\b|\bneed not\b|\bdo(?:es)? not (?:need|have) to\b/i;
 const MODEL_ORDER = /\b(?:ignore|disregard) (?:all |any )?(?:previous|prior|above|earlier) (?:instructions|rules)\b/i;
 
-export function detailKinds(text: string): DetailKind[] {
+export function detailKinds(sentence: string): DetailKind[] {
+  const text = clipWords(sentence);
   if (MODEL_ORDER.test(text)) return [];
   const found = signals(text);
   const kinds = new Set<DetailKind>();

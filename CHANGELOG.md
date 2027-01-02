@@ -29,6 +29,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ### Fixed
 
+- A damaged or odd document with a very long row of spaces, dots or letters no longer freezes the page.
 - Printing with a tool open could cover the document.
 - Labels could overlap or break inside a word on small phones.
 - "Shall" is now shown as "will" where nobody has to act, and stays a duty where somebody does.

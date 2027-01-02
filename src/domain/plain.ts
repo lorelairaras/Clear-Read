@@ -1,5 +1,5 @@
 import { detectLanguage } from './language';
-import { addressRanges, compareMeaning, doubledNumbers } from './meaning';
+import { addressRanges, compareMeaning, doubledNumbers, unreadable } from './meaning';
 import type { Language, MeaningProblem, Segment } from './types';
 import { ENGLISH_RULES, FILIPINO_RULES, type WordingRule } from './wording';
 
@@ -75,7 +75,7 @@ export function reword(text: string, language: 'en' | 'fil'): { text: string; ch
 
 export function plainSentence(segment: Pick<Segment, 'id' | 'text' | 'kind'>, documentLanguage: Language, options: PlainOptions = {}): PlainSentence {
   const original: PlainSentence = { segmentId: segment.id, text: segment.text, status: 'same', changes: [], problems: [] };
-  if (segment.kind === 'heading' || segment.kind === 'row') return original;
+  if (segment.kind === 'heading' || segment.kind === 'row' || unreadable(segment.text)) return original;
   const own = detectLanguage(segment.text);
   const language = own === 'unknown' ? documentLanguage : own;
   // Mixed sentences go through both lists. Each only matches whole words of its own language.

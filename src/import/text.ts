@@ -8,7 +8,7 @@ const count = (text: string) => text.split(/\s+/).filter(Boolean).length;
  * The app calls them "Part", never "Page", because the file itself has no page numbers.
  */
 export function toParts(text: string): PageRecord[] {
-  const blocks = text.replace(/\r\n?/g, '\n').split(/\n{2,}/).map((block) => block.replace(/\s+$/, '')).filter((block) => block.trim());
+  const blocks = text.replace(/\r\n?/g, '\n').split(/\n{2,}/).map((block) => block.trimEnd()).filter((block) => block.trim());
   const parts: string[][] = [[]];
   let size = 0;
   for (const block of blocks) {
