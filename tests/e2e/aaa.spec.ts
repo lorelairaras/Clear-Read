@@ -83,6 +83,8 @@ for (const name of ['light', 'dark', 'contrast', 'own']) {
     await check('options');
     await page.keyboard.press('Escape');
     await page.getByRole('link', { name: GUIDE, exact: true }).click();
+  // While a document opens there is nothing to reach, and the page itself holds the focus.
+  await expect(page.getByRole('main')).not.toContainText('Opening…');
     await page.getByRole('link', { name: 'Next' }).click();
     await expect(page.locator('.page-label')).toHaveText('Part 2 of 4');
     await page.locator('.block').first().getByRole('button', { name: /^Source and notes/ }).click();
